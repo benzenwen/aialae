@@ -13,9 +13,7 @@
             [clojure.string :as str]
             [clojure.walk :as walk]))
 
-(def repo-url
-  "Set this once the public repository exists, and the footer links to it."
-  nil)
+(def repo-url "https://github.com/benzenwen/aialae")
 
 (def line-names {:wc "Workers' comp" :gl "General liability" :cd "Construction defect"})
 
@@ -363,7 +361,8 @@
    [:div.inner
     [:p "AIALAE is a public working notebook. It isn't legal, actuarial or accounting advice, and using it doesn't make anyone your lawyer."]
     [:p "What you type stays in your browser. " (link ctx :method "How the calculators work")
-     (when repo-url (list ". " [:a {:href repo-url} "Source and corrections"]))]]])
+     ". " [:a {:href repo-url} "Source code"]
+     ". " [:a {:href (str repo-url "/issues")} "Report a mistake"] "."]]])
 
 (defn page
   "The whole page body for `page-id`. Unknown ids get the home page."

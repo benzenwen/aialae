@@ -1,0 +1,47 @@
+# Tests every push and pull request, and puts main online with GitHub Pages.
+name: Site
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '21'}
+      - uses: actions/setup-node@v7
+        with: {node-version: '22', cache: npm}
+      - uses: DeLaGuardo/setup-clojure@e6e77cdf6873b7af18609cf29f24bee054c5be72 # 13.5
+        with: {cli: 1.12.8.1686}
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.gitlibs
+          key: clojure-${{ hashFiles('deps.edn') }}
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:js
+      - run: npm run build
+      - run: rm -f dist/js/manifest.edn
+      - uses: actions/upload-pages-artifact@v5
+        with: {path: dist}
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    concurrency: {group: pages, cancel-in-progress: false}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

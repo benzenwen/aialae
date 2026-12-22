@@ -18,9 +18,10 @@ npm run build       # writes the whole site to dist/
 npm run dev         # then open http://localhost:8080 (run build once first)
 ```
 
-To deploy, run `npm run build` and serve `dist/`. Links start at `/`, so it needs
-its own domain or subdomain, not a subfolder. `npm run preview` also writes
-`preview/index.html`, the whole site in one file.
+Every push to `main` is tested, built and put online with GitHub Pages
+(`.github/workflows/site.yml`). Links start at `/`, so the site needs its own domain
+or subdomain, not a subfolder. The domain is set in the repository's Pages settings.
+`npm run preview` also writes `preview/index.html`, the whole site in one file.
 
 ## How it fits together
 
