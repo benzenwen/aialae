@@ -42,7 +42,7 @@
     (is (str/includes? page "Fix the marked fields"))))
 
 (deftest florida-shows-its-numbers-and-every-florida-rule
-  (let [page (html "/florida/")]
+  (let [page (html "/states/florida/")]
     (is (str/includes? page "$309,626,446"))
     (is (str/includes? page "$271,873,825"))
     (is (str/includes? page "13.5%"))
@@ -67,3 +67,11 @@
     (is (= "Law" (label :fl-rule-2-515)))
     (doseq [{:rule/keys [id status]} catalog/rules :when status]
       (is (#{"Dead bill" "Under discussion"} (label id)) id))))
+
+(deftest every-page-reaches-every-state-from-the-menu
+  (doseq [[path page] html
+          :let [menu (second (re-find #"(?s)<details class=\"menu\"[^>]*>(.*?)</details>" page))]]
+    (is (= (map #(str "/states/" (name (:id %)) "/") views/state-pages)
+           (all #"href=\"([^\"]+)\"" menu))
+        path)
+    (is (= (str/starts-with? path "/states/") (str/includes? menu "aria-current")) path)))
