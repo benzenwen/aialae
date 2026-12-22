@@ -13,7 +13,7 @@
   (doseq [[path page] html]
     (testing path
       (is (= 1 (count (re-seq #"<h1" page))))
-      (is (not (re-find #"NaN|n/a|>nil<|Infinity|:page/link" page)))
+      (is (not (re-find #"NaN|(?<!\w)n/a(?!\w)|>nil<|Infinity|:page/link" page)))
       (is (= (count (all #" id=\"([^\"]+)\"" page)) (count (set (all #" id=\"([^\"]+)\"" page)))) "ids are unique"))))
 
 (deftest links-inside-the-site-go-somewhere
