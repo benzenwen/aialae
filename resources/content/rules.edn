@@ -17,10 +17,10 @@
   :rule/kind :ethics
   :rule/where "National, advisory"
   :rule/when "July 29, 2024"
-  :rule/says "A lawyer who bills by the hour bills the time actually spent, including time checking AI output, and not the time AI saved. General-purpose tools are overhead. A flat fee may become unreasonable if AI makes the work much faster. Time spent learning a tool usually isn't billable."
-  :rule/so-what "This is why hourly savings go to the payer. It also limits how long a flat fee can hold the savings for the firm."
-  :rule/source {:label "ABA Law Practice Today on Opinion 512 and fees" :url "https://www.americanbar.org/groups/law_practice/resources/law-practice-today/2024/december-2024/the-reasonableness-of-fees-when-using-ai/"}
-  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+  :rule/says "A lawyer who bills by the hour bills the time actually spent, including time checking AI output, and not the time AI saved. A tool that works like office equipment is overhead unless the client was told otherwise in advance. A per-use charge from an outside AI service for one client's work can ordinarily be passed on at cost. If AI makes the work much faster, charging the same flat fee may be unreasonable. Time spent learning a tool the lawyer will use regularly isn't billable."
+  :rule/so-what "This is why hourly savings go to the payer. It also limits how long a flat fee can hold the savings for the firm. Before adding any AI charge, explain the basis for it to the client, preferably in writing."
+  :rule/source {:label "ABA Formal Opinion 512, pages 11 to 14" :url "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
 
  {:rule/id :hartford-panel
   :rule/title "The Hartford's AI rules for panel counsel"
@@ -87,19 +87,19 @@
   :rule/kind :data
   :rule/where "California, private insurers"
   :rule/when "July 2026"
-  :rule/says "The Department of Insurance charts the expected final ALAE for each claim with lost-time benefits. Reading the bars by eye, it goes from about $9,900 for 2021 injuries to about $13,900 for 2025, or roughly 9% a year. The rating bureau now projects ALAE at 20.2% of losses, up from 18.3% a year earlier, and expects it to grow 5.5% a year."
+  :rule/says "The rating bureau puts average ALAE at $13,860 for each claim with lost-time benefits in 2025, up from $9,862 in 2021, or about 9% a year. It gives three reasons: claims stay open longer, more of them are litigated, and more involve cumulative trauma. California's ALAE is 22.6% of losses, the highest of any state shown, against a median of 10.4%. The report's notes disagree on whether the average includes medical cost containment, about $2,400 a claim. One line lists it as part of ALAE and another says the figures leave it out."
   :rule/so-what "This is the trend AI has to beat. A 10% saving is about one recent year of growth. The average includes claims that were never litigated, so a litigated file should cost more."
-  :rule/source {:label "Department of Insurance proposed decision, pages 11 to 13" :url "https://www.insurance.ca.gov/0400-news/0100-press-releases/2026/upload/Workers-Comp-Proposed-Decision-7-10-26.pdf"}
+  :rule/source {:label "WCIRB 2026 State of the System, charts 35 to 37 and notes on page 72" :url "https://www.wcirb.com/content/report-state-workers-compensation-insurance-system"}
   :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
 
  {:rule/id :medical-legal
-  :rule/title "Records review is driving medical-legal cost"
+  :rule/title "Why medical-legal cost keeps rising"
   :rule/kind :data
   :rule/where "California workers' comp"
   :rule/when "July 2026"
-  :rule/says "Medical-legal costs rose 50% under the fee schedule that took effect April 1, 2021, mainly because of records review and more services per claim. The state's rate analysis counts them as medical cost, not ALAE."
+  :rule/says "Medical-legal costs rose 50% under the fee schedule that took effect April 1, 2021, according to the Department of Insurance, mainly because of records review and more services per claim. The rating bureau says higher fees drove the early increase and more services per claim drove the recent one, especially on cumulative trauma claims. Both count these costs as medical, not ALAE."
   :rule/so-what "Defense time spent sorting records before they go to the evaluator raises ALAE and may lower medical cost. Look at both, or the good work will look like a bad result."
-  :rule/source {:label "Department of Insurance proposed decision, page 18" :url "https://www.insurance.ca.gov/0400-news/0100-press-releases/2026/upload/Workers-Comp-Proposed-Decision-7-10-26.pdf"}
+  :rule/source {:label "Department of Insurance decision, page 18; WCIRB 2026 report, chart 42" :url "https://www.insurance.ca.gov/0400-news/0100-press-releases/2026/upload/Workers-Comp-Proposed-Decision-7-10-26.pdf"}
   :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
 
  {:rule/id :lawyering-trial
