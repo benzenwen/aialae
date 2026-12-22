@@ -1,0 +1,66 @@
+;; What insurers reported for 2024, before reinsurance. Losses and LAE (claim
+;; expense) are shares of premium earned, stored as fractions.
+;;
+;; The NAIC adds two things to get :lae. Defense cost (DCC) is reported by state.
+;; Adjusting cost (A&O) isn't: the NAIC takes the national amount and spreads it
+;; by losses. So `aialae.jurisdiction/defense-cost` can take it back out, using
+;; the national amounts in :adjusting. Those come from Texas's compilation of
+;; the same insurers' expense exhibits, in thousands of dollars. It leaves out
+;; companies that don't sell in Texas, so the general liability split is
+;; the least certain of the three.
+;;
+;; :gl is the annual statement's "Other Liability". It also holds umbrella, D&O,
+;; E&O and cyber, so it's wider than general liability as lawyers use the term.
+;; :cmp is Commercial Multiple Peril, property and liability together.
+;;
+;; The NAIC reserves its rights and asks that its disclaimers travel with its
+;; numbers. Keep this to a short excerpt and keep the :disclaimer with it.
+{:year 2024
+ :source {:label "NAIC, Report on Profitability by Line by State in 2024 (July 2026)"
+          :url "https://content.naic.org/sites/default/files/publication-pbl-pb-profitability-line-state.pdf"}
+ :disclaimer "The NAIC calls these approximations, doesn't guarantee their accuracy, and warns against drawing conclusions from one year."
+ :adjusting-source {:label "Texas Department of Insurance, Insurance Expense Exhibits 2024, national direct business"
+                    :url "https://www.tdi.texas.gov/reports/pc/documents/2024ieereport.pdf"}
+ :adjusting {:gl  {:adjusting-k 3024596 :losses-k 53784766}
+             :cmp {:adjusting-k 2000604 :losses-k 24917157}
+             :wc  {:adjusting-k 2662421 :losses-k 21632793}}
+ ;; Defense cost as a share of premium, published by others. Tests hold our split to these.
+ :checks [{:state "CA" :line :wc :dcc 0.131} {:state "IL" :line :wc :dcc 0.053}
+          {:state "FL" :line :wc :dcc 0.065} {:state "NY" :line :wc :dcc 0.058}
+          {:state "PA" :line :wc :dcc 0.039} {:state "TX" :line :wc :dcc 0.064}
+          {:state "TX" :line :cmp :dcc 0.0596}]
+ :check-sources [{:label "Florida Office of Insurance Regulation, 2025 Workers' Compensation Annual Report, page 12"
+                  :url "https://floir.gov/docs-sf/default-source/property-and-casualty/workers'-compensation-annual-report/workerscomp2025annualreport888347aaa2fc4a08b9fbc8b4d4072464.pdf"}
+                 {:label "Texas Department of Insurance, 2024 Experience by Coverage and Carrier, page 1"
+                  :url "https://www.tdi.texas.gov/reports/pc/documents/pc2024pg14.pdf"}]
+ :rows
+ [{:state "FL" :line :gl  :premium-k   8226071 :losses 0.700 :lae 0.186 :page 217}
+  {:state "CA" :line :gl  :premium-k  15727054 :losses 0.728 :lae 0.188 :page 217}
+  {:state "TX" :line :gl  :premium-k  10529209 :losses 0.788 :lae 0.172 :page 218}
+  {:state "NY" :line :gl  :premium-k  13601577 :losses 0.748 :lae 0.175 :page 218}
+  {:state "IL" :line :gl  :premium-k   5910585 :losses 0.702 :lae 0.116 :page 217}
+  {:state "PA" :line :gl  :premium-k   4530085 :losses 0.772 :lae 0.175 :page 218}
+  {:state "NV" :line :gl  :premium-k   1013207 :losses 1.252 :lae 0.208 :page 218}
+  {:state "AZ" :line :gl  :premium-k   1909415 :losses 0.610 :lae 0.122 :page 217}
+  {:state "CO" :line :gl  :premium-k   2435063 :losses 0.611 :lae 0.137 :page 217}
+  {:state "US" :line :gl  :premium-k 116756367 :losses 0.712 :lae 0.157 :page 218}
+  {:state "FL" :line :cmp :premium-k   4077780 :losses 0.535 :lae 0.121 :page 207}
+  {:state "CA" :line :cmp :premium-k   7218274 :losses 0.575 :lae 0.142 :page 207}
+  {:state "TX" :line :cmp :premium-k   5128560 :losses 0.565 :lae 0.103 :page 208}
+  {:state "NY" :line :cmp :premium-k   5609236 :losses 0.579 :lae 0.130 :page 208}
+  {:state "IL" :line :cmp :premium-k   2558966 :losses 0.640 :lae 0.113 :page 207}
+  {:state "PA" :line :cmp :premium-k   2527239 :losses 0.468 :lae 0.099 :page 208}
+  {:state "NV" :line :cmp :premium-k    529567 :losses 0.508 :lae 0.129 :page 208}
+  {:state "AZ" :line :cmp :premium-k    973373 :losses 0.514 :lae 0.106 :page 207}
+  {:state "CO" :line :cmp :premium-k   1371056 :losses 0.542 :lae 0.083 :page 207}
+  {:state "US" :line :cmp :premium-k  64573494 :losses 0.544 :lae 0.104 :page 208}
+  {:state "FL" :line :wc  :premium-k   3303601 :losses 0.482 :lae 0.123 :page 221}
+  {:state "CA" :line :wc  :premium-k  11849321 :losses 0.448 :lae 0.183 :page 221}
+  {:state "TX" :line :wc  :premium-k   2654794 :losses 0.384 :lae 0.110 :page 222}
+  {:state "NY" :line :wc  :premium-k   5254168 :losses 0.474 :lae 0.116 :page 222}
+  {:state "IL" :line :wc  :premium-k   2595647 :losses 0.473 :lae 0.109 :page 221}
+  {:state "PA" :line :wc  :premium-k   2672062 :losses 0.452 :lae 0.094 :page 222}
+  {:state "NV" :line :wc  :premium-k    494141 :losses 0.661 :lae 0.141 :page 222}
+  {:state "AZ" :line :wc  :premium-k    883285 :losses 0.338 :lae 0.104 :page 221}
+  {:state "CO" :line :wc  :premium-k   1088827 :losses 0.461 :lae 0.101 :page 221}
+  {:state "US" :line :wc  :premium-k  58515223 :losses 0.460 :lae 0.125 :page 222}]}

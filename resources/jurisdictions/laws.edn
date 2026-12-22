@@ -1,0 +1,147 @@
+;; State rules that change what counts as ALAE or who ends up paying it.
+;; Same conventions as content/rules.edn: :law/read :primary = we read the source,
+;; :reported = we read excerpts or summaries. :draft until an attorney checks it.
+;; Rules on using AI live elsewhere.
+[{:law/id :fl-wc-fees
+  :law/state "FL" :law/lines #{:wc} :law/topic :who-pays-the-other-side
+  :law/title "Section 440.34, claimant fees" :law/when "2026 statutes"
+  :law/says "Claimants pay their own lawyer unless one of four things happens. The carrier pays if the claimant wins a petition for medical benefits only, wins after the carrier filed a response denying benefits, wins on compensability after the carrier denied the accident, or wins under sections 440.24 or 440.28. Fees don't attach until 30 days after the carrier receives the petition. The statute still prints a sliding fee schedule, though the Florida Supreme Court held the mandatory schedule unconstitutional in Castellanos in 2016."
+  :law/so-what "A denial can put two lawyers on the carrier's bill. The 30 days after a petition arrives are when fast review is worth the most."
+  :law/source {:label "Florida Senate, section 440.34 (2026)" :url "https://www.flsenate.gov/Laws/Statutes/2026/440.34"}
+  :law/read :primary :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :fl-wc-defense-fee-reporting
+  :law/state "FL" :law/lines #{:wc} :law/topic :what-counts
+  :law/title "Rule 60Q-6.124, defense fees are reported" :law/when "Every September 1"
+  :law/says "Carriers, administrators and self-insured employers must report all fees paid to their defense attorneys for the year ending June 30. The judges' office has asked for the underlying data since 2024-25."
+  :law/so-what "Florida publishes a yearly total for defense fees, 24 years of it. If AI cuts defense hours across the state, this is where it would show."
+  :law/source {:label "Rule 60Q-6.124, Florida Administrative Code" :url "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-60Q-6-124"}
+  :law/read :primary :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :ca-wc-depositions
+  :law/state "CA" :law/lines #{:wc} :law/topic :who-pays-the-other-side
+  :law/title "Labor Code 5710, deposition fees" :law/when "Current"
+  :law/says "When the employer or insurer deposes an injured worker who has a lawyer, the Appeals Board can allow that lawyer a reasonable fee, and the employer or insurer pays it."
+  :law/so-what "Each defense deposition can carry the other side's fee as well. Count both when deciding whether to take one."
+  :law/source {:label "Labor Code 5710" :url "https://california.public.law/codes/labor_code_section_5710"}
+  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :ca-independent-counsel
+  :law/state "CA" :law/lines #{:gl :cd} :law/topic :who-pays-the-defense
+  :law/title "Civil Code 2860, independent counsel" :law/when "Current"
+  :law/says "When a conflict gives the insured a right to independent counsel, the insurer's duty is limited to the rates it actually pays its own lawyers for similar cases in the community. Fee disputes go to arbitration. Courts have held that an insurer that wrongly refused to defend loses that limit."
+  :law/so-what "If AI lowers what a carrier pays panel counsel per task, expect arguments about what rate it actually pays."
+  :law/source {:label "Civil Code 2860 (2018 text)" :url "https://law.justia.com/codes/california/2018/code-civ/division-3/part-4/title-13.5/section-2860/"}
+  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :tx-closed-claim-alae
+  :law/state "TX" :law/lines #{:gl :cd} :law/topic :what-counts
+  :law/title "How Texas closed claims counted ALAE" :law/when "2007 report"
+  :law/says "Insurers split claim expense three ways: outside defense counsel, in-house defense counsel, and other. Cost containment wasn't collected, and the report says that understates the expense."
+  :law/so-what "Staff counsel counted as ALAE here. That makes the old Texas ratios closer to today's DCC than their age suggests, but still short of it."
+  :law/source {:label "Texas Closed Claim Annual Report 2007, pages 6 and 7" :url "https://webarchive.library.unt.edu/web/20091005174947/http:/www.tdi.state.tx.us/reports/pc/documents/taccar2007.pdf"}
+  :law/read :primary :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :tx-wc-fees
+  :law/state "TX" :law/lines #{:wc} :law/topic :who-pays-the-other-side
+  :law/title "Labor Code 408.221, claimant fees" :law/when "2024 text"
+  :law/says "The claimant's fee normally comes out of the claimant's recovery. The carrier pays it when the carrier takes a decision to court and the claimant wins on an issue the carrier appealed."
+  :law/so-what "Fee exposure starts at judicial review, much later than in Florida."
+  :law/source {:label "Labor Code 408.221" :url "https://law.justia.com/codes/texas/labor-code/title-5/subtitle-a/chapter-408/subchapter-l/section-408-221"}
+  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :tx-anti-indemnity
+  :law/state "TX" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "Insurance Code 151.102 to 151.104" :law/when "Contracts from January 1, 2012"
+  :law/says "A construction contract can't make one party indemnify or defend another for the other's own negligence, except for injuries to the indemnitor's own workforce. Additional insured coverage is void to the same extent. A law firm summary says single-family homes, townhouses and duplexes are outside the rule."
+  :law/so-what "On covered projects, a tender has to be sorted by whose fault is alleged. On houses it may not, so the project type decides who carries the defense."
+  :law/source {:label "Texas H.B. 2093, enrolled" :url "https://capitol.texas.gov/tlodocs/82R/billtext/html/HB02093F.htm"}
+  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :ny-reg-107
+  :law/state "NY" :law/lines #{:gl :cd} :law/topic :defense-in-limits
+  :law/title "Regulation 107, defense cost and policy limits" :law/when "Current"
+  :law/says "A liability policy generally can't reduce its limit by defense cost. Exceptions cover lines such as D&O, E&O, pollution and employment practices, plus large commercial insureds, primary limits of $5 million or more, some excess policies, and deductibles or retentions of $100,000 or more. In several of those, defense cost can use up no more than half the limit unless the insured controls the defense."
+  :law/so-what "For most small contractors in New York, defense spending doesn't shrink what is left to settle with. For large ones it can."
+  :law/source {:label "11 NYCRR 71.2 and 71.3" :url "https://www.law.cornell.edu/regulations/new-york/11-NYCRR-71.3"}
+  :law/read :primary :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :ny-what-counts
+  :law/state "NY" :law/lines #{:gl :cd} :law/topic :what-counts
+  :law/title "Regulation 107, what a legal defense cost is" :law/when "Current"
+  :law/says "Legal defense costs are attorney and other litigation expenses that can be separately identified as arising from the defense of a specific claim."
+  :law/so-what "A company-wide AI subscription doesn't fit this wording easily, and a per-claim charge might. That is our reading, not a ruling."
+  :law/source {:label "11 NYCRR 71.1" :url "https://www.law.cornell.edu/regulations/new-york/11-NYCRR-71.1"}
+  :law/read :primary :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :ny-anti-indemnity
+  :law/state "NY" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "General Obligations Law 5-322.1" :law/when "Current"
+  :law/says "A construction contract can't make one party indemnify another for the other's own negligence, in whole or in part. Indemnity for someone else's negligence is still allowed, and insurance contracts aren't affected."
+  :law/so-what "Whether the owner or contractor was itself negligent decides who ends up paying for the defense."
+  :law/source {:label "General Obligations Law 5-322.1" :url "https://codes.findlaw.com/ny/general-obligations-law/gob-sect-5-322-1/"}
+  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :il-no-recoupment
+  :law/state "IL" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "General Agents v. Midwest Sporting Goods" :law/when "March 24, 2005"
+  :law/says "The Illinois Supreme Court held that an insurer can't recover defense costs through a reservation of rights letter when the policy doesn't give it that right."
+  :law/so-what "In Illinois, defense money spent on an uncovered claim is usually gone. Early coverage analysis matters more."
+  :law/source {:label "Illinois Supreme Court, 215 Ill. 2d 146" :url "https://caselaw.findlaw.com/il-supreme-court/1343669.html"}
+  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :il-anti-indemnity
+  :law/state "IL" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "740 ILCS 35, construction indemnity" :law/when "Current"
+  :law/says "In construction contracts, a promise to indemnify someone for that person's own negligence is void. Bonds and insurance contracts are outside the act."
+  :law/so-what "Contract tenders fail more often, so additional insured coverage carries more of the load."
+  :law/source {:label "740 ILCS 35" :url "https://codes.findlaw.com/il/chapter-740-civil-liabilities/il-st-sect-740-35-1/"}
+  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :nv-defense-outside-limits
+  :law/state "NV" :law/lines #{:gl :cd} :law/topic :defense-in-limits
+  :law/title "AB 398, defense outside limits" :law/when "Policies issued or renewed from October 1, 2023"
+  :law/says "Liability policies can't reduce the limit by defense cost, apply defense cost to the deductible, or otherwise limit defense coverage. The emergency regulation confined the law to authorized insurers and let insureds choose a separate defense limit, even zero. We haven't confirmed the permanent regulation or any later change."
+  :law/so-what "Surplus lines policies, common in construction, may still erode. Read the policy instead of assuming."
+  :law/source {:label "Nevada AB 398 (2023)" :url "https://archive.leg.state.nv.us/Session/82nd2023/Bills/AB/AB398.pdf"}
+  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :nv-recoupment
+  :law/state "NV" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "Nautilus v. Access Medical" :law/when "March 11, 2021"
+  :law/says "The Nevada Supreme Court held, 4 to 3, that an insurer can recover defense costs if a court finds it never owed a defense and it reserved that right in writing, even when the policy is silent."
+  :law/so-what "The opposite of Illinois. The wording and timing of the reservation letter carry real money."
+  :law/source {:label "137 Nev. Adv. Op. 10" :url "https://law.justia.com/cases/nevada/supreme-court/2021/79130.html"}
+  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :nv-cd-fees
+  :law/state "NV" :law/lines #{:cd} :law/topic :who-pays-the-other-side
+  :law/title "AB 125, fees in defect cases" :law/when "February 24, 2015"
+  :law/says "Homeowners used to recover attorney's fees as part of their damages in a construction defect case. This act removed that."
+  :law/so-what "Nevada defect data from before 2015 describes a different fee system. Don't use it as a baseline."
+  :law/source {:label "Nevada Statutes 2015, AB 125" :url "https://www.leg.state.nv.us/Statutes/78th2015/Stats201501.html"}
+  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :az-anti-indemnity
+  :law/state "AZ" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "A.R.S. 32-1159 and 32-1159.01" :law/when "Current"
+  :law/says "In private construction contracts generally, indemnity is void only for the other party's sole negligence. For work on dwellings it is void to the extent of the other party's own negligence."
+  :law/so-what "Arizona leaves broader indemnity standing on commercial jobs than Texas, New York or Illinois do, so more defense cost can move by contract."
+  :law/source {:label "A.R.S. 32-1159" :url "https://law.justia.com/codes/arizona/title-32/section-32-1159"}
+  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :co-notice-triggers-defense
+  :law/state "CO" :law/lines #{:cd} :law/topic :who-pays-the-defense
+  :law/title "C.R.S. 13-20-808, notice triggers a defense" :law/when "2022 text"
+  :law/says "A construction professional's insurer must defend once a notice of claim describes a potentially covered liability, even if another insurer may owe a defense too. During the notice stage it must investigate and cooperate but needn't hire counsel. It can't seek its defense costs back unless the law allows it and it reserved the right in writing."
+  :law/so-what "Claim expense starts with the notice, before any lawsuit. Fast document review has the most room to help here."
+  :law/source {:label "C.R.S. 13-20-808" :url "https://colorado.public.law/statutes/crs_13-20-808"}
+  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :co-anti-indemnity
+  :law/state "CO" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "C.R.S. 13-21-111.5(6)" :law/when "2016 text"
+  :law/says "A construction agreement can't make one party indemnify, insure or defend another for the other's own fault. An obligation limited to the first party's own share of fault is still allowed."
+  :law/so-what "Defense cost follows percentages of fault, so the evidence for those percentages is worth organizing early."
+  :law/source {:label "C.R.S. 13-21-111.5" :url "https://law.justia.com/codes/colorado/2016/title-13/damages-and-limitations-on-actions/article-21/part-1/section-13-21-111.5/index.html"}
+  :law/read :reported :law/checked "2026-12-22" :law/review :draft}]

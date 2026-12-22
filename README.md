@@ -30,6 +30,8 @@ or subdomain, not a subfolder. The domain is set in the repository's Pages setti
 | `src/aialae/schema.cljc` | The shape of all the data. Start here. |
 | `resources/calculators/*.edn` | One file per calculator |
 | `resources/content/rules.edn` | Laws, cases, carrier rules and studies, each with a source |
+| `resources/jurisdictions/*.edn` | ALAE by state: published figures, NAIC results and state rules |
+| `src/aialae/jurisdiction.cljc` | Splits defense cost out of the NAIC's combined claim expense. Its shapes are in `jurisdiction/schema.cljc`. |
 | `src/aialae/expr.cljc` | The formula language: value, unit check, readable form |
 | `src/aialae/engine.cljc` | Runs a calculator on what someone typed |
 | `src/aialae/state.cljc` | Events in, next state and effects out |
@@ -66,6 +68,13 @@ Formulas are prefix EDN over inputs and other formulas, in any order:
 `:rule/review` stays `:draft` until an attorney has checked the entry. The page
 currently says that all of them are drafts, so change that note in
 `views/rules-page` when it stops being true.
+
+## State data
+
+- `:figure/definition` says what a number counts. Never compare two figures whose definitions differ.
+- `:figure/how` is `:worked-out` when the arithmetic is ours, and a test repeats that arithmetic.
+- The NAIC, WCIRB and others reserve their rights. Keep to short excerpts, credit them, and show the NAIC's `:disclaimer` with its numbers.
+- No page uses this data yet.
 
 ## Fonts
 
