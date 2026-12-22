@@ -38,6 +38,16 @@ nav{display:flex;flex-wrap:wrap;gap:0 18px}
 nav a{color:var(--ink);text-decoration:none;font-size:15px;line-height:44px;border-bottom:2px solid transparent}
 nav a:hover{border-color:var(--line)}
 nav a[aria-current]{border-color:var(--rule);font-weight:640}
+.menu{position:relative}
+.menu summary{cursor:pointer;list-style:none;font-size:15px;line-height:44px;border-bottom:2px solid transparent}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.menu[open] summary::after{transform:rotate(225deg);margin-bottom:-1px}
+.menu summary:hover{border-color:var(--line)}
+.menu summary.current{border-color:var(--rule);font-weight:640}
+.menu-items{position:absolute;z-index:3;left:-14px;top:100%;min-width:150px;padding:6px 0;background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--rule)}
+.menu-items a{display:block;padding:0 14px;border:0}
+.menu-items a:hover{text-decoration:underline}
 
 .conclusion{font-size:clamp(19px,2.2vw,25px);line-height:1.36;max-width:46ch;margin:22px 0 0;text-wrap:pretty}
 .conclusion strong{font-weight:760;white-space:nowrap}

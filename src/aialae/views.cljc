@@ -27,8 +27,13 @@
    {:id :workers-comp :nav "Workers' comp" :doc content/workers-comp}
    {:id :general-liability :nav "General liability" :doc content/general-liability}
    {:id :construction-defect :nav "Construction defect" :doc content/construction-defect}
-   {:id :florida :nav "Florida" :doc content/florida}
    {:id :method :nav "Method" :doc content/method}])
+
+(def state-pages
+  "One page per state, all listed in the States menu. Add a state here."
+  [{:id :florida :nav "Florida" :doc content/florida}])
+
+(def ^:private state-page? (set (map :id state-pages)))
 
 (def pages
   "Every page: its id, path, title and the description search engines show."
@@ -41,7 +46,9 @@
          {:id :rules :path "/rules/" :title "Rules and evidence"
           :description "The laws, ethics opinions, carrier rules and studies that shape AI and defense cost, each with its source."}]
         (for [{:keys [id doc]} reading-pages]
-          {:id id :path (str "/" (name id) "/") :title (:title doc) :description (:intro doc)}))))
+          {:id id :path (str "/" (name id) "/") :title (:title doc) :description (:intro doc)})
+        (for [{:keys [id doc]} state-pages]
+          {:id id :path (str "/states/" (name id) "/") :title (:title doc) :description (:intro doc)}))))
 
 (def page-by-id (into {} (map (juxt :id identity)) pages))
 
@@ -452,15 +459,29 @@
 
 ;; --- Frame ------------------------------------------------------------------
 
+(defn- nav-link [ctx id text current?]
+  [:a {:replicant/key (name id) :href (href ctx id) :aria-current (when current? "page")} text])
+
+(defn- states-menu
+  "A plain <details>, so it opens on pages that load no script. The key gives
+  each page a fresh, closed one."
+  [ctx page-id]
+  [:details.menu {:replicant/key (str "states-" (name page-id))}
+   [:summary {:class (when (state-page? page-id) "current")} "States"]
+   [:div.menu-items
+    (for [{:keys [id nav]} state-pages]
+      (nav-link ctx id nav (= id page-id)))]])
+
 (defn- header [ctx page-id]
   [:header.top
    [:div.inner
     [:a.brand {:href (href ctx :home)} "AIALAE"]
     [:nav {:aria-label "Main"}
-     (for [[id text] (concat [[:home "Calculators"] [:rules "Rules"]] (map (juxt :id :nav) reading-pages))]
-       [:a {:replicant/key (name id) :href (href ctx id)
-            :aria-current (when (or (= id page-id) (and (= :home id) (catalog/by-id page-id))) "page")}
-        text])]]])
+     (nav-link ctx :home "Calculators" (or (= :home page-id) (catalog/by-id page-id)))
+     (nav-link ctx :rules "Rules" (= :rules page-id))
+     (states-menu ctx page-id)
+     (for [{:keys [id nav]} reading-pages]
+       (nav-link ctx id nav (= id page-id)))]]])
 
 (defn- footer [ctx]
   [:footer
@@ -473,7 +494,7 @@
 (defn page
   "The whole page body for `page-id`. Unknown ids get the home page."
   [ctx page-id state]
-  (let [doc (some #(when (= page-id (:id %)) (:doc %)) reading-pages)]
+  (let [doc (some #(when (= page-id (:id %)) (:doc %)) (concat reading-pages state-pages))]
     [:div.page
      [:a.skip {:href "#main"} "Skip to content"]
      (header ctx page-id)
