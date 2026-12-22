@@ -40,7 +40,7 @@
    :sections
    [[:section
      [:h2 "Where the hours are"]
-     [:p "Medical records come first: reading them, putting them in date order, and writing to the medical evaluator. After that come the applicant's deposition, conferences, and settlement papers. Hearings and testimony are the part AI can't shorten."]]
+     [:p "Medical records come first: reading them, putting them in date order, and writing to the medical evaluator. After that come the claimant's deposition, conferences, and settlement papers. Hearings and testimony are the part AI can't shorten."]]
     [:section
      [:h2 "What AI changes"]
      [:ul
@@ -104,6 +104,7 @@
     [:section
      [:h2 "What to watch"]
      [:ul
+      [:li "In some states the clock starts before any lawsuit. " [:page/link :florida "Florida"] " gives a contractor 45 days to answer a notice of claim."]
       [:li "How carriers divide the defense can move more money than AI saves. Try " [:page/link :defense-share "sharing defense cost among carriers"] "."]
       [:li "Plans, photos and handwritten daily logs are where document tools fail most. Check a sample of those first."]
       [:li "A share of defense cost has to be explained. An allocation nobody can trace back to documents won't hold up."]]]
@@ -113,6 +114,35 @@
       [:li "Could the parties share one AI-built document index, the way they share a depository?"]
       [:li "Who owns that index when a carrier leaves the case?"]
       [:li "Can expert cost come down if experts start from a sorted file?"]]]]})
+
+(def florida
+  "The state page. `aialae.views/florida-page` adds the numbers and the rules
+  from the state data."
+  {:title "AI and defense cost in Florida"
+   :intro "Florida sets short deadlines and attaches money to them. An AI tool that saves ten hours is worth something. One that gets the answer in before the deadline can be worth a great deal more."
+   :sections
+   [[:section
+     [:h2 "Three deadlines where speed pays"]
+     [:div.scroll
+      [:table.reading
+       [:thead [:tr [:th "The deadline"] [:th "What's at stake"] [:th "What to have ready"]]]
+       [:tbody
+        [:tr [:td "Workers' comp: 30 days after the carrier gets a petition for benefits"] [:td "The claimant's lawyer's fee can't attach before then."] [:td "A read of the file good enough to pay or deny with confidence."]]
+        [:tr [:td "Liability: 90 days after notice of a claim with enough evidence behind it"] [:td "Tendering the limits or the demand, whichever is less, shuts off a bad faith action."] [:td "Records reviewed, damages valued, coverage checked."]]
+        [:tr [:td "Construction defect: 10 days to pass a notice of claim to subcontractors, 45 to answer it. Large associations get 30 and 75."] [:td "Who shares the repair and the defense."] [:td "Each defect matched to a trade, a contract and a policy."]]]]]
+     [:p "Our calculators count hours and dollars, and they don't value a deadline met. That's a gap we want to fill."]]]
+   :more
+   [[:section
+     [:h2 "What to run"]
+     [:ul
+      [:li "Florida lets a defending carrier recover from the others, but sets no formula. Compare three in " [:page/link :defense-share "sharing defense cost among carriers"] "."]
+      [:li "Before trimming hours from a case with a comparative fault defense, try " [:page/link :settle-or-defend "defense savings against the settlement"] "."]]]
+    [:section
+     [:h2 "What we're still looking for"]
+     [:ul
+      [:li "Any figure for construction defect defense cost in Florida. We found none."]
+      [:li "How often a chapter 558 claim ends before a lawsuit, and what it costs to get there."]
+      [:li "Hours on real Florida files, with and without AI."]]]]})
 
 (def method
   {:title "How the calculators work"
@@ -130,7 +160,7 @@
       [:li "The calculation tests run twice, in Clojure and again in the JavaScript your browser uses."]]]
     [:section
      [:h2 "What the numbers are not"]
-     [:p "Starting values are made up so the page has something to show. They aren't benchmarks. We found one solid public average, for California workers' comp, and it's on the rules page. We found none for general liability or construction defect. Put in your own."]
+     [:p "Starting values are made up so the page has something to show. They aren't benchmarks. Public averages exist for workers' comp in several states. For general liability there are only rough estimates by state, and we found no state figure for construction defect. See " [:page/link :rules "the rules page"] " and " [:page/link :florida "the Florida page"] ". Put in your own."]
      [:p "Nothing here is legal, actuarial or accounting advice. Entries on the rules page stay marked as drafts until an attorney has checked them."]]
     [:section
      [:h2 "Your numbers stay with you"]

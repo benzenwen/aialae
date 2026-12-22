@@ -10,6 +10,7 @@
             [aialae.engine :as engine]
             [aialae.expr :as expr]
             [aialae.format :as fmt]
+            [aialae.jurisdiction :as jurisdiction]
             [clojure.string :as str]
             [clojure.walk :as walk]))
 
@@ -26,6 +27,12 @@
    {:id :construction-defect :nav "Construction defect" :doc content/construction-defect}
    {:id :method :nav "Method" :doc content/method}])
 
+(def state-pages
+  "One page per state, all listed in the States menu. Add a state here."
+  [{:id :florida :nav "Florida" :doc content/florida}])
+
+(def ^:private state-page? (set (map :id state-pages)))
+
 (def pages
   "Every page: its id, path, title and the description search engines show."
   (vec (concat
@@ -36,7 +43,9 @@
         [{:id :rules :path "/rules/" :title "Rules and evidence"
           :description "The laws, ethics opinions, carrier rules and studies that shape AI and defense cost, each with its source."}]
         (for [{:keys [id doc]} reading-pages]
-          {:id id :path (str "/" (name id) "/") :title (:title doc) :description (:intro doc)}))))
+          {:id id :path (str "/" (name id) "/") :title (:title doc) :description (:intro doc)})
+        (for [{:keys [id doc]} state-pages]
+          {:id id :path (str "/states/" (name id) "/") :title (:title doc) :description (:intro doc)}))))
 
 (def page-by-id (into {} (map (juxt :id identity)) pages))
 
@@ -271,11 +280,37 @@
      (when line
        [:section [:h2 "Calculators for this line"] (calculators-for ctx line)])]]])
 
+;; --- Sourced entries --------------------------------------------------------
+
 (def ^:private kind-names
   {:law "Law" :ethics "Ethics opinion" :carrier "Carrier rule" :court "Case"
    :standard "Standard" :data "Evidence"})
 
-(defn- rules-page [_ctx]
+(def ^:private draft-note
+  [:p.draft [:strong "These are drafts."] " No attorney has reviewed them. Each one says whether we read the source itself or only reports about it. Follow the source before you rely on it."])
+
+(defn- entry
+  "One sourced entry. `facts` go down the side, the first one in bold."
+  [{:keys [id facts title says so-what source read checked]}]
+  [:article.rule {:id id :replicant/key id}
+   [:div.facts [:strong (first facts)] (for [f (rest facts)] [:span {:replicant/key f} f])]
+   [:div
+    [:h2 title]
+    [:p says]
+    [:p.so-what [:strong "For defense cost: "] so-what]
+    [:p.source "Source: " [:a {:href (:url source)} (:label source)] ". "
+     (if (= :primary read) "We read the source." "We've read only reports or excerpts.")
+     " Checked " checked "."]]])
+
+(defn- rule-entry [{:rule/keys [id title kind where when says so-what source checked read]}]
+  (entry {:id (str "rule-" (name id)) :facts [(kind-names kind) where when]
+          :title title :says says :so-what so-what :source source :read read :checked checked}))
+
+(defn- law-entry [{:law/keys [id lines title when says so-what source checked read]}]
+  (entry {:id (str "law-" (name id)) :facts [(str/join ", " (map line-names (filter lines [:wc :gl :cd]))) when]
+          :title title :says says :so-what so-what :source source :read read :checked checked}))
+
+(defn- rules-page [ctx]
   [:main
    [:div.band.blue
     [:div.inner
@@ -283,17 +318,52 @@
      [:p.lead "What has been decided, what has been measured, and what each one means for the defense bill."]]]
    [:div.band
     [:div.inner
-     [:p.draft [:strong "These are drafts."] " No attorney has reviewed them. Each one says whether we read the source itself or only reports about it. Follow the source before you rely on it."]
-     (for [{:rule/keys [id title kind where when says so-what source checked read]} catalog/rules]
-       [:article.rule {:id (str "rule-" (name id)) :replicant/key (name id)}
-        [:div.facts [:strong (kind-names kind)] [:span where] [:span when]]
-        [:div
-         [:h2 title]
-         [:p says]
-         [:p.so-what [:strong "For defense cost: "] so-what]
-         [:p.source "Source: " [:a {:href (:url source)} (:label source)] ". "
-          (if (= :primary read) "We read the source." "We've read only reports or excerpts.")
-          " Checked " checked "."]]])]]])
+     draft-note
+     [:p "Rules on who pays for a defense in Florida are on " (link ctx :florida "the Florida page") "."]
+     (map rule-entry catalog/rules)]]])
+
+(defn- figure-row [[what amount counts source]]
+  [:tr {:replicant/key what}
+   [:td what] [:td [:strong amount]]
+   [:td counts " " [:a {:href (:url source)} (:label source)] "."]])
+
+(defn- florida-costs
+  "Florida's numbers. Every amount comes from the state data, none from prose."
+  []
+  (let [figure  (into {} (map (juxt :figure/id identity)) jurisdiction/figures)
+        row     (fn [id what]
+                  (let [{:figure/keys [value unit caution source period]} (figure id)]
+                    [(str what ", " period) (fmt/number unit value) caution source]))
+        naic    jurisdiction/naic
+        gl      (:of-losses (jurisdiction/defense-cost-in naic "FL" :gl))]
+    [:div.scroll
+     [:table.reading
+      [:thead [:tr [:th "What"] [:th "Amount"] [:th "Read this first"]]]
+      [:tbody
+       (map figure-row
+            [(row :fl-wc-defense-fees "Workers' comp defense lawyers' fees")
+             (row :fl-wc-claimant-fees "Workers' comp claimants' lawyers' fees")
+             (row :fl-wc-dcc "Workers' comp defense cost against losses")
+             [(str "General liability defense cost against losses, " (:year naic))
+              (str "About " (fmt/number :percent (/ (Math/round (* 100.0 gl)) 100.0)))
+              (str "Our estimate, and the least certain number here. The line also holds umbrella, D&O, E&O and cyber. " (:disclaimer naic))
+              (:source naic)]])]]]))
+
+(defn- florida-page [ctx {:keys [title intro sections more]}]
+  [:main
+   [:div.band.blue [:div.inner [:h1 title] [:p.lead intro]]]
+   [:div.band
+    [:div.inner
+     [:article.reading
+      [:section [:h2 "What defense costs here"] (florida-costs)]
+      (resolve-links ctx (seq sections))]]]
+   [:div.band.lines
+    [:div.inner
+     [:section
+      [:h2 "The rules behind the bill"]
+      draft-note
+      (map law-entry (filter #(= "FL" (:law/state %)) jurisdiction/laws))]]]
+   [:div.band [:div.inner [:article.reading (resolve-links ctx (seq more))]]]])
 
 (defn- home-page [ctx state]
   (let [calc    (catalog/by-id :savings-split)
@@ -335,6 +405,10 @@
         [:p "From January 1, 2027, a California lawyer has to personally verify every citation in a court filing. That's checking time AI can't remove."]
         [:p (link ctx :rules "Read the rules and evidence")]]
        [:section
+        [:h2 "Working in Florida?"]
+        [:p "Three deadlines there make fast file review worth more than the hours it saves."]
+        [:p (link ctx :florida "See Florida's costs and rules")]]
+       [:section
         [:h2 "Is it a saving, or did it move?"]
         [:p "The same AI work can show up as defense cost, firm overhead or a carrier's technology budget. Only one of those is ALAE."]
         [:p (link ctx :where-it-lands "See where an AI dollar lands")]]]]]))
@@ -346,15 +420,29 @@
 
 ;; --- Frame ------------------------------------------------------------------
 
+(defn- nav-link [ctx id text current?]
+  [:a {:replicant/key (name id) :href (href ctx id) :aria-current (when current? "page")} text])
+
+(defn- states-menu
+  "A plain <details>, so it opens on pages that load no script. The key gives
+  each page a fresh, closed one."
+  [ctx page-id]
+  [:details.menu {:replicant/key (str "states-" (name page-id))}
+   [:summary {:class (when (state-page? page-id) "current")} "States"]
+   [:div.menu-items
+    (for [{:keys [id nav]} state-pages]
+      (nav-link ctx id nav (= id page-id)))]])
+
 (defn- header [ctx page-id]
   [:header.top
    [:div.inner
     [:a.brand {:href (href ctx :home)} "AIALAE"]
     [:nav {:aria-label "Main"}
-     (for [[id text] (concat [[:home "Calculators"] [:rules "Rules"]] (map (juxt :id :nav) reading-pages))]
-       [:a {:replicant/key (name id) :href (href ctx id)
-            :aria-current (when (or (= id page-id) (and (= :home id) (catalog/by-id page-id))) "page")}
-        text])]]])
+     (nav-link ctx :home "Calculators" (or (= :home page-id) (catalog/by-id page-id)))
+     (nav-link ctx :rules "Rules" (= :rules page-id))
+     (states-menu ctx page-id)
+     (for [{:keys [id nav]} reading-pages]
+       (nav-link ctx id nav (= id page-id)))]]])
 
 (defn- footer [ctx]
   [:footer
@@ -367,7 +455,7 @@
 (defn page
   "The whole page body for `page-id`. Unknown ids get the home page."
   [ctx page-id state]
-  (let [doc (some #(when (= page-id (:id %)) (:doc %)) reading-pages)]
+  (let [doc (some #(when (= page-id (:id %)) (:doc %)) (concat reading-pages state-pages))]
     [:div.page
      [:a.skip {:href "#main"} "Skip to content"]
      (header ctx page-id)
@@ -375,6 +463,7 @@
       (cond
         (catalog/by-id page-id) (calculator-page ctx (catalog/by-id page-id) state)
         (= :rules page-id)      (rules-page ctx)
+        (= :florida page-id)    (florida-page ctx doc)
         doc                     (reading-page ctx doc)
         (= :not-found page-id)  (not-found-page ctx)
         :else                   (home-page ctx state))]

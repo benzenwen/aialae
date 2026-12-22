@@ -1,0 +1,176 @@
+;; Published ALAE figures by state. Percentages are fractions, as in calculators.
+;; :figure/definition says what is being counted. Never compare across two of them.
+;;   :alae                    the publisher's own ALAE
+;;   :dcc                     defense and cost containment, from annual statements
+;;   :alae-counsel-and-other  Texas closed claims: outside counsel, staff counsel
+;;                            and other, with cost containment left out
+;;   :attorney-fees           defense or claimant lawyers' fees alone
+;; :figure/how  :published = the source prints it; :worked-out = our arithmetic
+;; :figure/read :primary = we read the source; :reported = excerpts or a second source
+[{:figure/id :fl-wc-defense-fees
+  :figure/state "FL" :figure/line :wc :figure/measure :defense-fees-paid
+  :figure/value 309626446 :figure/unit :usd :figure/period "July 2025 to June 2026"
+  :figure/definition :attorney-fees :figure/how :published
+  :figure/caution "Carriers, administrators and self-insured employers report this in total. Some may include defense costs as well as fees. It leaves out experts and medical cost containment, so it's narrower than ALAE."
+  :figure/source {:label "Florida Judges of Compensation Claims, 2025-26 Annual Report, page 49" :url "https://www.fljcc.org/JCC/publications/reports/OJCC_AnnualReport2025-26.pdf"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :fl-wc-claimant-fees
+  :figure/state "FL" :figure/line :wc :figure/measure :claimant-fees-approved
+  :figure/value 271873825 :figure/unit :usd :figure/period "July 2025 to June 2026"
+  :figure/definition :attorney-fees :figure/how :published
+  :figure/caution "Fees approved by the judges. Costs aren't included."
+  :figure/source {:label "Florida Judges of Compensation Claims, 2025-26 Annual Report, page 49" :url "https://www.fljcc.org/JCC/publications/reports/OJCC_AnnualReport2025-26.pdf"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :fl-wc-defense-fees-per-petition
+  :figure/state "FL" :figure/line :wc :figure/measure :defense-fees-per-petition
+  :figure/value 3639 :figure/unit :usd :figure/period "July 2025 to June 2026"
+  :figure/definition :attorney-fees :figure/how :worked-out
+  :figure/caution "Our division: $309,626,446 by 85,086 petitions filed. One claim can have many petitions, and fees also pay for older ones, so this shows scale and isn't the price of a petition."
+  :figure/source {:label "Florida Judges of Compensation Claims, 2025-26 Annual Report, page 49" :url "https://www.fljcc.org/JCC/publications/reports/OJCC_AnnualReport2025-26.pdf"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :fl-wc-dcc
+  :figure/state "FL" :figure/line :wc :figure/measure :expense-to-loss
+  :figure/value 0.135 :figure/unit :percent :figure/period "2024"
+  :figure/definition :dcc :figure/how :worked-out
+  :figure/caution "Our arithmetic: 54.5% of premium for losses and defense cost, less 48.0% for losses alone, over 48.0%. Insurers only, so self-insured employers are missing."
+  :figure/source {:label "Florida Office of Insurance Regulation, 2025 Workers' Compensation Annual Report, page 9" :url "https://floir.gov/docs-sf/default-source/property-and-casualty/workers'-compensation-annual-report/workerscomp2025annualreport888347aaa2fc4a08b9fbc8b4d4072464.pdf"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :fl-wc-alae-map
+  :figure/state "FL" :figure/line :wc :figure/measure :expense-to-loss
+  :figure/value 0.133 :figure/unit :percent :figure/period "Published July 2026"
+  :figure/definition :alae :figure/how :published
+  :figure/caution "Read off a small map label. Includes the medical cost containment that can be charged to a claim. The report doesn't state the period."
+  :figure/source {:label "WCIRB 2026 State of the System, chart 37" :url "https://www.wcirb.com/content/report-state-workers-compensation-insurance-system"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :ca-wc-alae-map
+  :figure/state "CA" :figure/line :wc :figure/measure :expense-to-loss
+  :figure/value 0.226 :figure/unit :percent :figure/period "Published July 2026"
+  :figure/definition :alae :figure/how :published
+  :figure/caution "Read off a small map label. Includes the medical cost containment that can be charged to a claim. The report doesn't state the period."
+  :figure/source {:label "WCIRB 2026 State of the System, chart 37" :url "https://www.wcirb.com/content/report-state-workers-compensation-insurance-system"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :tx-wc-alae-map
+  :figure/state "TX" :figure/line :wc :figure/measure :expense-to-loss
+  :figure/value 0.11 :figure/unit :percent :figure/period "Published July 2026"
+  :figure/definition :alae :figure/how :published
+  :figure/caution "Read off a small map label. Includes the medical cost containment that can be charged to a claim. The report doesn't state the period."
+  :figure/source {:label "WCIRB 2026 State of the System, chart 37" :url "https://www.wcirb.com/content/report-state-workers-compensation-insurance-system"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :ny-wc-alae-map
+  :figure/state "NY" :figure/line :wc :figure/measure :expense-to-loss
+  :figure/value 0.151 :figure/unit :percent :figure/period "Published July 2026"
+  :figure/definition :alae :figure/how :published
+  :figure/caution "Read off a small map label. Includes the medical cost containment that can be charged to a claim. The report doesn't state the period."
+  :figure/source {:label "WCIRB 2026 State of the System, chart 37" :url "https://www.wcirb.com/content/report-state-workers-compensation-insurance-system"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :il-wc-alae-map
+  :figure/state "IL" :figure/line :wc :figure/measure :expense-to-loss
+  :figure/value 0.109 :figure/unit :percent :figure/period "Published July 2026"
+  :figure/definition :alae :figure/how :published
+  :figure/caution "Read off a small map label. Includes the medical cost containment that can be charged to a claim. The report doesn't state the period."
+  :figure/source {:label "WCIRB 2026 State of the System, chart 37" :url "https://www.wcirb.com/content/report-state-workers-compensation-insurance-system"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :nv-wc-alae-map
+  :figure/state "NV" :figure/line :wc :figure/measure :expense-to-loss
+  :figure/value 0.096 :figure/unit :percent :figure/period "Published July 2026"
+  :figure/definition :alae :figure/how :published
+  :figure/caution "Read off a small map label. Includes the medical cost containment that can be charged to a claim. The report doesn't state the period."
+  :figure/source {:label "WCIRB 2026 State of the System, chart 37" :url "https://www.wcirb.com/content/report-state-workers-compensation-insurance-system"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :az-wc-alae-map
+  :figure/state "AZ" :figure/line :wc :figure/measure :expense-to-loss
+  :figure/value 0.147 :figure/unit :percent :figure/period "Published July 2026"
+  :figure/definition :alae :figure/how :published
+  :figure/caution "Read off a small map label. Includes the medical cost containment that can be charged to a claim. The report doesn't state the period."
+  :figure/source {:label "WCIRB 2026 State of the System, chart 37" :url "https://www.wcirb.com/content/report-state-workers-compensation-insurance-system"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :co-wc-alae-map
+  :figure/state "CO" :figure/line :wc :figure/measure :expense-to-loss
+  :figure/value 0.082 :figure/unit :percent :figure/period "Published July 2026"
+  :figure/definition :alae :figure/how :published
+  :figure/caution "Read off a small map label. Includes the medical cost containment that can be charged to a claim. The report doesn't state the period."
+  :figure/source {:label "WCIRB 2026 State of the System, chart 37" :url "https://www.wcirb.com/content/report-state-workers-compensation-insurance-system"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :us-wc-alae-median
+  :figure/state "US" :figure/line :wc :figure/measure :expense-to-loss
+  :figure/value 0.104 :figure/unit :percent :figure/period "Published July 2026"
+  :figure/definition :alae :figure/how :published
+  :figure/caution "The report's own median. Several states have no figure on the map."
+  :figure/source {:label "WCIRB 2026 State of the System, chart 37" :url "https://www.wcirb.com/content/report-state-workers-compensation-insurance-system"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :ca-wc-alae-per-claim
+  :figure/state "CA" :figure/line :wc :figure/measure :expense-per-claim
+  :figure/value 13860 :figure/unit :usd :figure/period "2025 injuries"
+  :figure/definition :alae :figure/how :published
+  :figure/caution "Claims with lost-time benefits, private insurers, projected to final cost. The report's notes disagree on whether medical cost containment is included."
+  :figure/source {:label "WCIRB 2026 State of the System, chart 35" :url "https://www.wcirb.com/content/report-state-workers-compensation-insurance-system"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :ca-wc-defense-fees
+  :figure/state "CA" :figure/line :wc :figure/measure :defense-fees-paid
+  :figure/value 1070000000 :figure/unit :usd :figure/period "2025"
+  :figure/definition :attorney-fees :figure/how :published
+  :figure/caution "Florida's report quotes this from a California source we haven't read. The $4.4 billion friction total and 25% defense share in the WCIRB report give about $1.1 billion, which agrees."
+  :figure/source {:label "Florida Judges of Compensation Claims, 2025-26 Annual Report, page 50, citing California" :url "https://www.fljcc.org/JCC/publications/reports/OJCC_AnnualReport2025-26.pdf"}
+  :figure/read :reported :figure/checked "2026-12-22"}
+
+ {:figure/id :tx-gl-dcc-2024
+  :figure/state "TX" :figure/line :gl :figure/measure :expense-to-loss
+  :figure/value 0.121 :figure/unit :percent :figure/period "2024"
+  :figure/definition :dcc :figure/how :worked-out
+  :figure/caution "Our division of incurred amounts, occurrence and claims-made together. Smaller than the NAIC's Texas business, probably because surplus lines insurers aren't in it."
+  :figure/source {:label "Texas Department of Insurance, 2024 Experience by Coverage and Carrier, page 1" :url "https://www.tdi.texas.gov/reports/pc/documents/pc2024pg14.pdf"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :tx-gl-dcc-2025
+  :figure/state "TX" :figure/line :gl :figure/measure :expense-to-loss
+  :figure/value 0.11 :figure/unit :percent :figure/period "2025"
+  :figure/definition :dcc :figure/how :worked-out
+  :figure/caution "Our division of incurred amounts, occurrence and claims-made together. Smaller than the NAIC's Texas business, probably because surplus lines insurers aren't in it."
+  :figure/source {:label "Texas Department of Insurance, 2025 Experience by Coverage and Carrier, page 1" :url "https://www.tdi.texas.gov/reports/pc/documents/pc2025pg14.pdf"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :tx-cmp-liability-dcc-2024
+  :figure/state "TX" :figure/line :cmp-liability :figure/measure :expense-to-loss
+  :figure/value 0.279 :figure/unit :percent :figure/period "2024"
+  :figure/definition :dcc :figure/how :worked-out
+  :figure/caution "Our division of incurred amounts. This is the liability half of package policies, the kind many small contractors buy."
+  :figure/source {:label "Texas Department of Insurance, 2024 Experience by Coverage and Carrier, page 1" :url "https://www.tdi.texas.gov/reports/pc/documents/pc2024pg14.pdf"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :tx-cmp-liability-dcc-2025
+  :figure/state "TX" :figure/line :cmp-liability :figure/measure :expense-to-loss
+  :figure/value 0.327 :figure/unit :percent :figure/period "2025"
+  :figure/definition :dcc :figure/how :worked-out
+  :figure/caution "Our division of incurred amounts. This is the liability half of package policies, the kind many small contractors buy."
+  :figure/source {:label "Texas Department of Insurance, 2025 Experience by Coverage and Carrier, page 1" :url "https://www.tdi.texas.gov/reports/pc/documents/pc2025pg14.pdf"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :tx-gl-alae-2007
+  :figure/state "TX" :figure/line :gl :figure/measure :expense-to-payment
+  :figure/value 0.322 :figure/unit :percent :figure/period "Claims closed in 2007"
+  :figure/definition :alae-counsel-and-other :figure/how :published
+  :figure/caution "Bodily injury claims paid over $10,000 only. Old, but it's the only public count of closed general liability claims we found. No construction property damage."
+  :figure/source {:label "Texas Liability Insurance Closed Claim Annual Report 2007, pages 4 to 7" :url "https://webarchive.library.unt.edu/web/20091005174947/http:/www.tdi.state.tx.us/reports/pc/documents/taccar2007.pdf"}
+  :figure/read :primary :figure/checked "2026-12-22"}
+
+ {:figure/id :us-cd-alae-2013
+  :figure/state "US" :figure/line :cd :figure/measure :expense-to-loss
+  :figure/value 1.0 :figure/unit :percent :figure/period "2013"
+  :figure/definition :alae :figure/how :published
+  :figure/caution "The deck says typically above 100%, and well above 150% for some subcontractor claims, so treat this as a floor. We've seen search excerpts only; the file wouldn't open."
+  :figure/source {:label "Deloitte, Construction Defect Overview, August 2013" :url "https://cdn.ymaws.com/www.blackactuaries.org/resource/resmgr/docs/Programs&Events/construction_defects_-_iaba_.pdf"}
+  :figure/read :reported :figure/checked "2026-12-22"}]
