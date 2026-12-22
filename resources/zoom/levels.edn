@@ -13,7 +13,7 @@
 ;; :level/inflow names the money that covers parts adding up to more than the amount
 ;; :level/defense is the defense cost inside this level, where anyone can say
 {:facts
- [{:id gdp :label "US gross domestic product, 2024" :unit :usd :value 29381000000000 :source :gdp}
+ [{:id gdp :label "US gross domestic product, 2024" :unit :usd :value 29380991000000 :source :gdp}
   {:id pc :label "Property and casualty premium, all lines, 2024" :unit :usd :value 1014454341000 :source :naic :page 238}
   {:id auto :label "Personal auto premium, 2024" :unit :usd :value 350282204000 :source :naic :page 196}
   {:id home :label "Homeowners premium, 2024" :unit :usd :value 162488006000 :source :naic :page 204}
@@ -30,9 +30,9 @@
  {:naic {:label "NAIC, Report on Profitability by Line by State in 2024"
          :url "https://content.naic.org/sites/default/files/publication-pbl-pb-profitability-line-state.pdf"
          :read :primary}
-  :gdp {:label "BEA table 1.1.5, as relayed by whatisgdp.com"
-        :url "https://whatisgdp.com/us-gdp-data"
-        :read :reported}
+  :gdp {:label "Bureau of Economic Analysis, Gross Domestic Product, from FRED series GDPA"
+        :url "https://fred.stlouisfed.org/series/GDPA"
+        :read :primary}
   :adjusting {:label "Texas Department of Insurance, Insurance Expense Exhibits 2024"
               :url "https://www.tdi.texas.gov/reports/pc/documents/2024ieereport.pdf"
               :read :primary}}

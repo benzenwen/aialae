@@ -30,7 +30,7 @@
 
 (deftest amounts-match-the-sources
   (are [id amount] (near? amount (:amount (level state/initial id)))
-    :economy   29381e9
+    :economy   29380991e6
     :insurance 1014454341e3
     :liability 116756367e3
     :florida   8226071e3
