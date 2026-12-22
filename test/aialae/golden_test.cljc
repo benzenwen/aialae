@@ -1,0 +1,104 @@
+(ns aialae.golden-test
+  "Every calculator against answers worked out by hand, plus rules that must
+  hold for any numbers at all."
+  (:require [aialae.catalog :as catalog]
+            [aialae.engine :as engine]
+            [clojure.test :refer [deftest is testing]]
+            [clojure.test.check.clojure-test :refer [defspec]]
+            [clojure.test.check.generators :as gen]
+            [clojure.test.check.properties :as prop]))
+
+(defn- near? [a b] (and (some? a) (< (abs (- a b)) 0.01)))
+
+(defn- answers [calc-id typed]
+  (let [calc (catalog/by-id calc-id)]
+    (:env (engine/run calc (update (engine/default-entry calc) :inputs merge typed)))))
+
+(defn- check [env expected]
+  (doseq [[id want] expected]
+    (is (near? (env id) want) (str id " was " (env id) ", expected " want))))
+
+(deftest savings-split
+  ;; 100 h × 50% × 40% = 20 h saved, less 5 h checking = 15. 85 h × $200 = $17,000.
+  ;; Firm cost: 85 × $130 + half of 15 × $130 (idle time) + $150 tool = $12,175.
+  (check (answers :savings-split {})
+         '{net-saved 15 bill-hourly 17000 payer-hourly 3000 firm-cost 12175 margin-before 7000
+           firm-hourly -2175 payer-flat 1000 firm-flat -175 payer-split 1500 firm-split -675
+           even-rate 225.588235}))
+
+(deftest savings-split-when-checking-takes-too-long
+  ;; 20 h saved, 30 h of checking: 110 h. Bill $22,000, firm cost 110 × 130 + 150 = $14,450.
+  (check (answers :savings-split '{review "30"})
+         '{net-saved -10 bill-hourly 22000 payer-hourly -2000 firm-cost 14450 firm-hourly 550}))
+
+(deftest task-check
+  (check (answers :task-check {})
+         '{hours-saved 4.5 time-value 900 error-change 100 net 775 net-year 31000
+           review-limit 6.375 slip-limit 0.205}))
+
+(deftest settle-or-defend
+  (check (answers :settle-or-defend {})
+         '{expected 90000 defense-after 49000 saved 11000 total-before 150000 total-after 139000
+           drift 0.122222}))
+
+(deftest eroding-limits
+  (check (answers :eroding-limits {})
+         '{left-now 850000 left-before 400000 left-after 512500 gone-before 34 gone-after 45.333333
+           short-before 100000 short-after 0 protected 112500}))
+
+(deftest matter-budget
+  ;; Before: 14×210 + 10×210 + 30×195 + 40×130 + 45×210 + 20×210 + 30×210 + 16×210 = 39,400.
+  ;; After, hours: 12.2, 8, 21, 25, 38, 19, 25, 14.4 at the same rates.
+  ;;   210 × (12.2+8+38+19+25+14.4) = 210 × 116.6 = 24,486; 21×195 = 4,095; 25×130 = 3,250.
+  (check (answers :matter-budget {})
+         '{fees-before 39400 fees-after 31831 other 36000 budget-before 75400 budget-after 67831
+           saved 7569 saved-share 0.100385 reach 0.522546}))
+
+(deftest defense-share
+  (let [env (answers :defense-share {})]
+    (doseq [[id want] '{carriers/equal     [133333.33 133333.33 133333.33]
+                        carriers/by-time   [200000 66666.67 133333.33]
+                        carriers/by-limits [171428.57 114285.71 114285.71]}]
+      (is (every? true? (map near? (env id) want)) (str id " was " (env id))))
+    (check env '{method-swing 66666.67 saved 60000 defense-after 340000})))
+
+;; --- Rules that hold for any numbers ----------------------------------------
+
+(def ^:private money (gen/choose 0 2000000))
+(def ^:private percent (gen/choose 0 100))
+
+(defspec one-total-however-the-fee-splits-it 200
+  (prop/for-all [hours (gen/choose 1 2000) rate (gen/choose 50 900) cost (gen/choose 20 600)
+                 touched percent cut percent review (gen/choose 0 200) tool (gen/choose 0 9000)
+                 billed percent refill percent discount percent kept percent]
+    (let [env (answers :savings-split
+                       (update-vals {'hours hours 'rate rate 'cost cost 'touched touched 'cut cut
+                                     'review review 'tool tool 'tool-billed billed 'refill refill
+                                     'discount discount 'kept kept} str))
+          both (fn [a b] (+ (env a) (env b)))]
+      (and (near? (both 'payer-hourly 'firm-hourly) (both 'payer-flat 'firm-flat))
+           (near? (both 'payer-hourly 'firm-hourly) (both 'payer-split 'firm-split))))))
+
+(defspec carriers-pay-the-whole-bill 200
+  (prop/for-all [defense money
+                 rows (gen/vector (gen/tuple (gen/choose 1 240) (gen/choose 1 5000000)) 1 12)]
+    (let [calc  (catalog/by-id :defense-share)
+          entry {:inputs {'defense (str defense) 'cut "15"}
+                 :tables {'carriers (mapv (fn [[m l]] {'carriers/name "x" 'carriers/months (str m) 'carriers/limit (str l)}) rows)}}
+          env   (:env (engine/run calc entry))]
+      (every? #(near? (reduce + (env %)) defense)
+              '[carriers/equal carriers/by-time carriers/by-limits]))))
+
+(defspec limits-never-go-below-zero-and-ai-never-shrinks-them 200
+  (prop/for-all [limit money spent money burn (gen/choose 0 200000) months (gen/choose 0 120) cut percent]
+    (let [env (answers :eroding-limits (update-vals {'limit limit 'spent spent 'burn burn 'months months 'cut cut} str))]
+      (and (>= (env 'left-before) 0) (>= (+ (env 'left-after) 0.001) (env 'left-before))))))
+
+(defspec break-even-points-break-even 200
+  (prop/for-all [by-hand (gen/choose 1 60) review (gen/choose 0 20) value (gen/choose 20 900) tool (gen/choose 0 500)]
+    (let [typed (update-vals {'by-hand by-hand 'review review 'hour-value value 'tool tool} str)
+          limit ((answers :task-check typed) 'review-limit)
+          calc  (catalog/by-id :task-check)
+          env   (:env (engine/run calc (update (engine/default-entry calc) :inputs merge typed {'review (str limit)})))]
+      ;; A limit held at zero means no amount of checking pays.
+      (or (zero? limit) (re-find #"[eE]" (str limit)) (near? (env 'net) 0)))))

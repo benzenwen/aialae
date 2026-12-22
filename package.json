@@ -1,0 +1,15 @@
+{
+  "name": "aialae",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "test": "clojure -M:dev:test",
+    "test:js": "shadow-cljs compile test && node target/node-test.js",
+    "build": "shadow-cljs release app && clojure -M:dev:site",
+    "preview": "shadow-cljs release app && clojure -M:dev:site preview",
+    "dev": "shadow-cljs watch app"
+  },
+  "devDependencies": {
+    "shadow-cljs": "3.5.15"
+  }
+}

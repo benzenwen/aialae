@@ -1,0 +1,4 @@
+{:tasks
+ {test    {:doc "Clojure tests" :task (shell "npm test --silent")}
+  test:js {:doc "Calculation tests on JavaScript numbers" :task (shell "npm run test:js --silent")}
+  build   {:doc "Write the site to dist/" :task (shell "npm run build --silent")}}}

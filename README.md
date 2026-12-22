@@ -1,0 +1,71 @@
+# AIALAE.com
+
+Calculators and notes on what AI does to allocated loss adjustment expense
+(ALAE), the cost of defending insurance claims, in workers' comp, general
+liability and construction defect.
+
+It's a static site. There is no server and nothing a visitor types is sent anywhere.
+
+## Run it
+
+You need Java, the Clojure CLI and Node.
+
+```sh
+npm install
+npm test            # Clojure tests
+npm run test:js     # the calculation tests again, in JavaScript
+npm run build       # writes the whole site to dist/
+npm run dev         # then open http://localhost:8080 (run build once first)
+```
+
+To deploy, run `npm run build` and serve `dist/`. Links start at `/`, so it needs
+its own domain or subdomain, not a subfolder. `npm run preview` also writes
+`preview/index.html`, the whole site in one file.
+
+## How it fits together
+
+| Where | What |
+|---|---|
+| `src/aialae/schema.cljc` | The shape of all the data. Start here. |
+| `resources/calculators/*.edn` | One file per calculator |
+| `resources/content/rules.edn` | Laws, cases, carrier rules and studies, each with a source |
+| `src/aialae/expr.cljc` | The formula language: value, unit check, readable form |
+| `src/aialae/engine.cljc` | Runs a calculator on what someone typed |
+| `src/aialae/state.cljc` | Events in, next state and effects out |
+| `src/aialae/views.cljc` | Pages as hiccup, used by both the build and the browser |
+| `src/aialae/app.cljs`, `build/aialae/site.clj` | The only code with side effects |
+
+## Add a calculator
+
+1. Write `resources/calculators/your-name.edn`. Copy the closest existing one.
+2. Add it to the list in `src/aialae/catalog.cljc` (one line for Clojure, one for ClojureScript).
+3. Work out an example by hand and add it to `test/aialae/golden_test.cljc`.
+
+The page, its share links, the "Show the math" section, the sensitivity table and
+the summary text all come from the data file.
+
+Formulas are prefix EDN over inputs and other formulas, in any order:
+
+```clojure
+{:id bill-hourly :label "Hourly bill with AI" :unit :usd :expr (* hours-after rate)}
+```
+
+- Operators: `+ - * / min max`, and `sum largest rows` to reduce a table column.
+  `<` and `>` are for the `:when` of a conclusion.
+- `tasks/hours` is a column of the `tasks` table. Arithmetic on it runs row by row.
+- Units: `:usd :hours :months :usd-per-hour :usd-per-month :usd-months :percent :count`.
+  Every formula's unit is inferred and has to match the one it declares, or the
+  tests and the build fail.
+- Percentages are stored as fractions, so 40% is `0.4`.
+- A value that can't be worked out is `nil` and shows as "n/a". User input never throws.
+
+## Rules entries
+
+`:rule/read` is `:primary` only when someone has read the source itself.
+`:rule/review` stays `:draft` until an attorney has checked the entry. The page
+currently says that all of them are drafts, so change that note in
+`views/rules-page` when it stops being true.
+
+## Fonts
+
+Besley and Public Sans, served from `public/fonts` under the SIL Open Font License.

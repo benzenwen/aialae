@@ -1,0 +1,86 @@
+{:calc/id :matter-budget
+ :calc/title "Matter budget with AI"
+ :calc/question "Task by task, how much of this budget can AI actually reach?"
+ :calc/lines #{:wc :gl :cd}
+ :calc/intro "AI works on attorney and paralegal time. It does little to an expert's invoice or a court reporter's bill. Build the budget by task and see where the ceiling is."
+
+ :calc/inputs []
+ :calc/tables
+ [{:id tasks :label "Attorney and paralegal time" :add-label "Add a task"
+   :columns [{:id tasks/name :label "Task"}
+             {:id tasks/hours :label "Hours" :unit :hours}
+             {:id tasks/rate :label "Rate" :unit :usd-per-hour}
+             {:id tasks/cut :label "AI cut" :unit :percent}
+             {:id tasks/review :label "Check hours" :unit :hours}]
+   :rows [["Early analysis and strategy (L120)" 14 210 0.2 1]
+          ["Pleadings (L210)" 10 210 0.3 1]
+          ["Written discovery (L310)" 30 195 0.4 3]
+          ["Records and document review (L320)" 40 130 0.5 5]
+          ["Depositions (L330)" 45 210 0.2 2]
+          ["Expert discovery (L340)" 20 210 0.1 1]
+          ["Dispositive motions (L240)" 30 210 0.3 4]
+          ["Settlement and mediation (L160)" 16 210 0.1 0]]}
+  {:id costs :label "Costs AI doesn't reach" :add-label "Add a cost"
+   :columns [{:id costs/name :label "Cost"}
+             {:id costs/amount :label "Amount" :unit :usd}]
+   :rows [["Experts" 25000]
+          ["Court reporters and video" 7000]
+          ["Mediator" 4000]]}]
+
+ :calc/formulas
+ [{:id tasks/before :label "Fee before" :unit :usd :expr (* tasks/hours tasks/rate)}
+  {:id tasks/after :label "Fee with AI" :unit :usd
+   :expr (* (+ (* tasks/hours (- 1 tasks/cut)) tasks/review) tasks/rate)}
+  {:id fees-before :label "Fees before AI" :unit :usd :expr (sum tasks/before)}
+  {:id fees-after :label "Fees with AI" :unit :usd :expr (sum tasks/after)}
+  {:id other :label "Costs AI doesn't reach" :unit :usd :expr (sum costs/amount)}
+  {:id budget-before :label "Budget before AI" :unit :usd :expr (+ fees-before other)}
+  {:id budget-after :label "Budget with AI" :unit :usd :expr (+ fees-after other)}
+  {:id saved :label "Saved" :unit :usd :expr (- budget-before budget-after)}
+  {:id saved-share :label "Share of the budget saved" :unit :percent :expr (/ saved budget-before)}
+  {:id reach :label "Share of the budget AI can reach" :unit :percent :expr (/ fees-before budget-before)}]
+
+ :calc/conclusions
+ [{:when (< saved 0)
+   :say ["The added checking costs more than the time saved. The budget rises to " budget-after "."]}
+  {:say ["The budget goes from " budget-before " to " budget-after ", a " saved-share
+         " saving. Only " reach " of it was ever in AI's reach."]}]
+ :calc/figures [saved saved-share reach]
+ :calc/row-results {tasks [tasks/before tasks/after]}
+ :calc/bars-title "What the budget is made of"
+ :calc/bars
+ [{:label "Fees" :bars [{:label "Before" :id fees-before :tone :firm} {:label "With AI" :id fees-after :tone :payer}]}
+  {:label "Other costs" :bars [{:label "Either way" :id other :tone :total}]}]
+ :calc/watch budget-after
+
+ :calc/presets
+ [{:label "Liability suit" :tables {}}
+  {:label "Workers' comp file"
+   :tables {tasks [["File intake and coverage of issues" 3 185 0.2 0.5]
+                   ["Medical records review" 9 185 0.5 1.5]
+                   ["Applicant's deposition" 6 185 0.1 0.25]
+                   ["Medical evaluator letters" 4 185 0.4 0.5]
+                   ["Conferences and hearings" 8 185 0 0]
+                   ["Trial preparation and trial" 10 185 0.2 1]
+                   ["Settlement documents" 3 185 0.4 0.5]]
+            costs [["Records subpoenas and copying" 900]
+                   ["Court reporter and interpreter" 1200]
+                   ["Surveillance" 2500]]}}
+  {:label "Construction defect"
+   :tables {tasks [["Early analysis and strategy (L120)" 30 225 0.2 2]
+                   ["Tenders and additional insured review" 40 225 0.4 5]
+                   ["Job file and document review (L320)" 180 140 0.55 20]
+                   ["Defect list to scope of work matrix" 50 180 0.5 8]
+                   ["Written discovery (L310)" 60 210 0.4 6]
+                   ["Depositions (L330)" 120 225 0.15 5]
+                   ["Expert coordination (L130)" 60 225 0.1 2]
+                   ["Mediation and settlement (L160)" 60 225 0.1 0]]
+            costs [["Construction and cost experts" 140000]
+                   ["Destructive testing" 45000]
+                   ["Court reporters and document depository" 25000]
+                   ["Mediator share" 12000]]}}]
+
+ :calc/cautions
+ ["Hours, rates and AI cuts here are made-up starting points, not benchmarks. Replace them with your own billing data."
+  "Workers' comp programs differ on where they book medical-legal evaluations. They're left out here, so add them if yours counts them as ALAE."
+  "Task codes are from the UTBMS litigation set. AI has no code of its own yet."]}

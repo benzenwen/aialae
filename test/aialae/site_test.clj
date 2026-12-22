@@ -1,0 +1,40 @@
+(ns aialae.site-test
+  (:require [aialae.site :as site]
+            [aialae.state :as state]
+            [aialae.views :as views]
+            [clojure.set :as set]
+            [clojure.string :as str]
+            [clojure.test :refer [deftest is testing]]))
+
+(def html (into {} (map (juxt :path site/page-html)) views/pages))
+(defn- all [re s] (map second (re-seq re s)))
+
+(deftest pages-are-whole
+  (doseq [[path page] html]
+    (testing path
+      (is (= 1 (count (re-seq #"<h1" page))))
+      (is (not (re-find #"NaN|n/a|>nil<|Infinity|:page/link" page)))
+      (is (= (count (all #" id=\"([^\"]+)\"" page)) (count (set (all #" id=\"([^\"]+)\"" page)))) "ids are unique"))))
+
+(deftest links-inside-the-site-go-somewhere
+  (doseq [[path page] html]
+    (is (empty? (set/difference (set (all #"<a [^>]*href=\"(/[^\"]*)\"" page)) (set (keys html)))) path)))
+
+(deftest every-input-has-a-name
+  (doseq [[path page] html
+          input (re-seq #"<input[^>]*>" page)
+          :let [id (second (re-find #" id=\"([^\"]+)\"" input))]]
+    (is (or (str/includes? input "aria-label=") (str/includes? page (str "for=\"" id "\""))) (str path " " id))))
+
+(deftest only-interactive-pages-load-the-script
+  (is (= views/interactive? (set (for [{:keys [id path]} views/pages :when (str/includes? (html path) "app.js")] id)))))
+
+(deftest what-people-type-is-escaped
+  (let [s (:state (state/handle state/initial [:cell/set :defense-share 'carriers 0 'carriers/name "<img src=x onerror=1>"]))]
+    (is (not (str/includes? (site/render (views/page {:mode :site} :defense-share s)) "<img")))))
+
+(deftest a-bad-number-explains-itself
+  (let [s (:state (state/handle state/initial [:input/set :savings-split 'hours "abc"]))
+        page (site/render (views/page {:mode :site} :savings-split s))]
+    (is (str/includes? page "Enter a number"))
+    (is (str/includes? page "Fix the marked fields"))))

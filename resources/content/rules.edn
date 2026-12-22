@@ -1,0 +1,123 @@
+;; Things outside this site that change what AI does to ALAE.
+;; :rule/read   :primary  = we read the source itself
+;;              :reported = we read reports or excerpts, not the source
+;; :rule/review stays :draft until an attorney has checked the entry.
+[{:rule/id :ca-sb-574
+  :rule/title "SB 574, lawyers' use of generative AI"
+  :rule/kind :law
+  :rule/where "California"
+  :rule/when "Starts January 1, 2027"
+  :rule/says "Signed September 30, 2026. A lawyer responsible for a court filing must personally verify every citation in it, whoever or whatever found it. Lawyers can't delegate the practice of law to generative AI, must take reasonable steps to check its output, and must keep confidential information out of systems without proper access limits. Law firm summaries also describe a duty to tell the court when generative AI was used."
+  :rule/so-what "Citation checking becomes a fixed cost of every filing. Budget for it instead of counting it as time AI will save. The reported text speaks of papers filed in court, so ask counsel how it applies before the Workers' Compensation Appeals Board."
+  :rule/source {:label "Holland & Knight summary" :url "https://www.hklaw.com/en/insights/publications/2026/10/california-enacts-rules-governing-lawyers-use-of-generative-ai"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :aba-512
+  :rule/title "ABA Formal Opinion 512"
+  :rule/kind :ethics
+  :rule/where "National, advisory"
+  :rule/when "July 29, 2024"
+  :rule/says "A lawyer who bills by the hour bills the time actually spent, including time checking AI output, and not the time AI saved. General-purpose tools are overhead. A flat fee may become unreasonable if AI makes the work much faster. Time spent learning a tool usually isn't billable."
+  :rule/so-what "This is why hourly savings go to the payer. It also limits how long a flat fee can hold the savings for the firm."
+  :rule/source {:label "ABA Law Practice Today on Opinion 512 and fees" :url "https://www.americanbar.org/groups/law_practice/resources/law-practice-today/2024/december-2024/the-reasonableness-of-fees-when-using-ai/"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :hartford-panel
+  :rule/title "The Hartford's AI rules for panel counsel"
+  :rule/kind :carrier
+  :rule/where "The Hartford's panel"
+  :rule/when "Revision reported April 2026"
+  :rule/says "A time entry for a task that used generative AI must say so and name the program. Counsel bills only actual time, can't bill AI subscriptions or licenses, keeps records of prompts and outputs, and accepts an audit of AI use and the billing for it."
+  :rule/so-what "The clearest public example of a carrier's position: disclose it, bill the minutes, pay for the tool yourself. The record keeping is a cost too."
+  :rule/source {:label "The Hartford, use of artificial intelligence" :url "https://www.thehartford.com/claims-panel-counsel/case-management-guidelines/general-guidelines/use-of-artificial-intelligence"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :guidelines-survey
+  :rule/title "Few outside counsel guidelines mention AI"
+  :rule/kind :data
+  :rule/where "United States"
+  :rule/when "2026"
+  :rule/says "One review of 1,054 published outside counsel guidelines found AI provisions in 20 of them. The first appeared in 2024."
+  :rule/so-what "For most programs the billing question is still open. It's cheaper to settle it in the guidelines than one invoice at a time."
+  :rule/source {:label "Fulkerson Advisors" :url "https://www.fulkersonadvisors.com/research/ai-in-outside-counsel-guidelines"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :who-pays
+  :rule/title "Payers haven't agreed on who buys the tools"
+  :rule/kind :data
+  :rule/where "United States"
+  :rule/when "April 2026"
+  :rule/says "In a survey of claims and litigation executives, half said law firms should pay for AI tools. The other half hadn't settled on a policy."
+  :rule/so-what "If the firm buys the tool and the carrier keeps the hours, the firm has little reason to use it. Test that with your own numbers."
+  :rule/source {:label "Claims Journal" :url "https://www.claimsjournal.com/news/national/2026/04/20/337005.htm"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :ledes-ai
+  :rule/title "LEDES group on AI in legal bills"
+  :rule/kind :standard
+  :rule/where "Legal e-billing"
+  :rule/when "Formed November 2026"
+  :rule/says "The group behind the LEDES billing format has started a subcommittee on showing AI-assisted work in an invoice. It's weighing new codes, an expense category or a flag on the line. Nothing has been adopted."
+  :rule/so-what "Until there's a standard field, AI use lives in free-text descriptions, where nobody can measure it. Agree on a label with your payers now."
+  :rule/source {:label "LEDES.org" :url "https://ledes.org/2026/11/ai-disclosure-in-legal-billing-development-subcommittee/"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :wcab-lopez-mendoza
+  :rule/title "Lopez Mendoza v. SWI Finishing"
+  :rule/kind :court
+  :rule/where "California WCAB panel"
+  :rule/when "December 1, 2025"
+  :rule/says "A defense petition cited cases that don't exist, found with an AI research tool. The Board gave notice that it intended to impose sanctions under Labor Code 5813. We haven't confirmed the final amount."
+  :rule/so-what "The Board already had the power to sanction fabricated citations before any AI statute. The defense side was the one that slipped."
+  :rule/source {:label "WCAB panel decision, ADJ17889413" :url "https://www.dir.ca.gov/wcab/Panel-Decisions-2026/Gilberto-LOPEZ-MENDOZA-ADJ17889413.pdf"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :heppner
+  :rule/title "United States v. Heppner"
+  :rule/kind :court
+  :rule/where "Federal, S.D.N.Y."
+  :rule/when "February 2026"
+  :rule/says "A defendant's own exchanges with a public AI chatbot weren't protected by attorney-client privilege or work product. The defendant had used it without direction from counsel. Other courts have treated work product more generously."
+  :rule/so-what "Insureds, adjusters and employers may be typing case facts into public tools. Tell them not to at the first report, and run AI work through counsel."
+  :rule/source {:label "Harvard Law Review" :url "https://harvardlawreview.org/blog/2026/03/united-states-v-heppner/"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :wcirb-alae
+  :rule/title "California workers' comp ALAE keeps rising"
+  :rule/kind :data
+  :rule/where "California"
+  :rule/when "April 2026"
+  :rule/says "The state's rating bureau reported that average ALAE per claim has grown about 9% a year since 2021, mostly from defense expense."
+  :rule/so-what "This is the trend AI has to beat. A 10% saving is about one year of growth."
+  :rule/source {:label "WCIRB September 2026 rate filing" :url "https://www.wcirb.com/sites/default/files/2026-04/20260901_rate_filing-complete.pdf"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :lawyering-trial
+  :rule/title "A controlled trial of AI on legal tasks"
+  :rule/kind :data
+  :rule/where "University of Minnesota and Michigan"
+  :rule/when "2025, published 2026"
+  :rule/says "127 law students did six tasks with and without AI. Productivity rose 50% to 130% on five of the six. Quality rose too, mostly on litigation work."
+  :rule/so-what "It's the best evidence we found, and it still isn't yours. These were students on set tasks, and productivity isn't the same as hours off a bill."
+  :rule/source {:label "AI-Powered Lawyering" :url "https://repository.law.umich.edu/pub_law_archive/772"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :naic-dcc
+  :rule/title "How insurers classify defense cost"
+  :rule/kind :standard
+  :rule/where "United States, statutory accounting"
+  :rule/when "Since about 1998"
+  :rule/says "Annual statements split claim expense into defense and cost containment (DCC), roughly the old ALAE, and adjusting and other (A&O), roughly the old ULAE. DCC covers defense, litigation management and medical cost containment, whether done inside the company or outside."
+  :rule/so-what "An AI tool can move work from one bucket to the other without saving anything. Watch both."
+  :rule/source {:label "Casualty Actuarial Society paper on Schedule P" :url "https://www.casact.org/sites/default/files/database/forum_02fforum_02ff353.pdf"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :civ-2782-05
+  :rule/title "Civil Code 2782.05, sharing a builder's defense"
+  :rule/kind :law
+  :rule/where "California"
+  :rule/when "Contracts from January 1, 2013"
+  :rule/says "On many private construction contracts, a subcontractor who gets a proper tender chooses to defend the claim or to pay a reasonable allocated share of the general contractor's defense cost. The tender must explain how the share was worked out."
+  :rule/so-what "Sorting tenders, contracts and scopes of work is document work AI does well, and the share it produces has to be explained in writing."
+  :rule/source {:label "Civil Code 2782.05" :url "https://california.public.law/codes/ca_civ_code_section_2782.05"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}]

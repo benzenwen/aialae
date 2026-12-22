@@ -1,0 +1,52 @@
+{:calc/id :settle-or-defend
+ :calc/title "Defense savings against the settlement"
+ :calc/question "Does cheaper defense change whether to settle, and how easily could a worse outcome erase it?"
+ :calc/lines #{:wc :gl :cd}
+ :calc/intro "Defense cost is one part of what a claim costs. Saving on it only helps if the settlement or award doesn't grow by more. This puts both on the same page."
+
+ :calc/inputs
+ [{:id defense :label "Defense cost from here to the end" :unit :usd :default 60000 :min 0}
+  {:id cut :label "Defense cost AI removes" :unit :percent :default 0.2 :min 0 :max 1}
+  {:id setup :label "AI cost the payer carries" :unit :usd :default 1000 :min 0}
+  {:id chance :label "Chance you end up paying" :unit :percent :default 0.6 :min 0 :max 1
+   :hint "Use 100% for an accepted workers' comp claim."}
+  {:id award :label "What you'd pay if so" :unit :usd :default 150000 :min 0
+   :hint "Indemnity, plus medical in workers' comp."}
+  {:id demand :label "What it would settle for today" :unit :usd :default 140000 :min 0}]
+
+ :calc/formulas
+ [{:id expected :label "Expected payment" :unit :usd :expr (* chance award)}
+  {:id defense-after :label "Defense cost with AI" :unit :usd :expr (+ (* defense (- 1 cut)) setup)}
+  {:id saved :label "Defense cost saved" :unit :usd :expr (- defense defense-after)}
+  {:id total-before :label "Cost to defend, before AI" :unit :usd :expr (+ defense expected)}
+  {:id total-after :label "Cost to defend, with AI" :unit :usd :expr (+ defense-after expected)}
+  {:id drift :label "Rise in expected payment that erases the savings" :unit :percent :expr (/ saved expected)}]
+
+ :calc/conclusions
+ [{:when (< saved 0)
+   :say ["As entered, AI costs the payer more than it saves on this claim. Defending would total " total-after " instead of " total-before "."]}
+  {:when (> (min (- total-before demand) (- demand total-after)) 0)
+   :say ["AI flips the answer. Defending used to cost more than settling, and now costs less: " total-after
+         " against " demand ". But a " drift " rise in the expected payment would erase the savings."]}
+  {:when (< total-after demand)
+   :say ["Defending costs less than settling, " total-after " against " demand
+         ". A " drift " rise in the expected payment would erase the AI savings."]}
+  {:say ["Settling still costs less, " demand " against " total-after
+         " to defend. The AI savings of " saved " don't change that."]}]
+ :calc/figures [saved drift total-after]
+ :calc/bars-title "Expected total cost of each path"
+ :calc/bars
+ [{:label "Settle today" :bars [{:label "Total" :id demand :tone :total}]}
+  {:label "Defend, before AI" :bars [{:label "Total" :id total-before :tone :firm}]}
+  {:label "Defend, with AI" :bars [{:label "Total" :id total-after :tone :payer}]}]
+ :calc/watch total-after
+
+ :calc/presets
+ [{:label "Workers' comp claim" :inputs {defense 12000 cut 0.2 setup 100 chance 1 award 55000 demand 60000}}
+  {:label "Liability suit" :inputs {}}
+  {:label "Small nuisance claim" :inputs {defense 25000 cut 0.3 setup 500 chance 0.2 award 20000 demand 25000}}]
+
+ :calc/cautions
+ ["This is an average over many claims. It says nothing about the worst case on this one."
+  "It is not a reason to refuse a reasonable demand within limits. That duty comes from the policy and bad-faith law, not arithmetic."
+  "If cheaper defense becomes common, demands priced on the cost of defense should fall too. Update the demand when they do."]}

@@ -1,0 +1,71 @@
+{:calc/id :savings-split
+ :calc/title "Who keeps the savings"
+ :calc/question "AI saves hours on a file. Does the carrier or the law firm keep the money?"
+ :calc/lines #{:wc :gl :cd}
+ :calc/intro "Under an hourly bill, every hour AI saves comes off the invoice. Under a flat fee, it stays with the firm. This compares the two, plus a split, on the same file."
+
+ :calc/inputs
+ [{:id hours :label "Hours on the file today" :unit :hours :default 100 :min 0}
+  {:id rate :label "Blended billing rate" :unit :usd-per-hour :default 200 :min 0}
+  {:id cost :label "What an hour costs the firm" :unit :usd-per-hour :default 130 :min 0
+   :hint "Pay, benefits and overhead, spread over billable hours."}
+  {:id touched :label "Share of hours AI helps with" :unit :percent :default 0.5 :min 0 :max 1}
+  {:id cut :label "Time cut on those hours" :unit :percent :default 0.4 :min 0 :max 1}
+  {:id review :label "Hours added to check AI output" :unit :hours :default 5 :min 0}
+  {:id tool :label "AI tool cost for this file" :unit :usd :default 150 :min 0}
+  {:id tool-billed :label "Tool cost the payer reimburses" :unit :percent :default 0 :min 0 :max 1
+   :hint "Zero if the payer treats AI tools as firm overhead."}
+  {:id refill :label "Freed hours filled with other work" :unit :percent :default 0.5 :min 0 :max 1
+   :hint "Salaries don't shrink when hours do. Freed time only helps the firm if it's used."}
+  {:id discount :label "Flat fee set below the old bill by" :unit :percent :default 0.05 :min 0 :max 1}
+  {:id kept :label "Firm's share under a split" :unit :percent :default 0.5 :min 0 :max 1}]
+
+ :calc/formulas
+ [{:id net-saved :label "Hours saved after checking" :unit :hours
+   :expr (- (* hours touched cut) review)}
+  {:id hours-after :label "Hours with AI" :unit :hours :expr (- hours net-saved)}
+  {:id bill-before :label "Bill before AI" :unit :usd :expr (* hours rate)}
+  {:id bill-hourly :label "Hourly bill with AI" :unit :usd :expr (* hours-after rate)}
+  {:id bill-flat :label "Flat fee" :unit :usd :expr (* bill-before (- 1 discount))}
+  {:id bill-split :label "Bill under a split" :unit :usd
+   :expr (+ bill-hourly (* kept (- bill-before bill-hourly)))}
+  {:id tool-payer :label "Tool cost the payer carries" :unit :usd :expr (* tool tool-billed)}
+  {:id labor-avoided :label "Firm labor cost moved to other work" :unit :usd
+   :expr (+ (* (max net-saved 0) cost refill) (* (min net-saved 0) cost))}
+  {:id firm-cost :label "Firm's cost with AI" :unit :usd
+   :expr (+ (- (* hours cost) labor-avoided) (- tool tool-payer))}
+  {:id margin-before :label "Firm's margin before AI" :unit :usd :expr (* hours (- rate cost))}
+  {:id payer-hourly :label "Payer's change, hourly" :unit :usd :expr (- bill-before bill-hourly tool-payer)}
+  {:id payer-flat :label "Payer's change, flat fee" :unit :usd :expr (- bill-before bill-flat tool-payer)}
+  {:id payer-split :label "Payer's change, split" :unit :usd :expr (- bill-before bill-split tool-payer)}
+  {:id firm-hourly :label "Firm's change, hourly" :unit :usd :expr (- bill-hourly firm-cost margin-before)}
+  {:id firm-flat :label "Firm's change, flat fee" :unit :usd :expr (- bill-flat firm-cost margin-before)}
+  {:id firm-split :label "Firm's change, split" :unit :usd :expr (- bill-split firm-cost margin-before)}
+  {:id firm-drop :label "Drop in the firm's margin, hourly" :unit :usd :expr (max (- 0 firm-hourly) 0)}
+  {:id even-rate :label "Hourly rate that keeps the firm whole" :unit :usd-per-hour
+   :expr (/ (+ margin-before firm-cost) hours-after)}]
+
+ :calc/conclusions
+ [{:when (< net-saved 0)
+   :say ["Checking the AI output takes longer than the AI saves, so this file gets more expensive."]}
+  {:when (< firm-hourly 0)
+   :say ["On an hourly bill the payer gains " payer-hourly " and the firm's margin drops " firm-drop
+         ". The firm would need " even-rate " to come out even."]}
+  {:say ["On an hourly bill the payer gains " payer-hourly " and the firm gains " firm-hourly "."]}]
+ :calc/figures [net-saved bill-hourly even-rate]
+ :calc/bars
+ [{:label "Hourly bill" :bars [{:label "Payer" :id payer-hourly :tone :payer} {:label "Firm" :id firm-hourly :tone :firm}]}
+  {:label "Flat fee" :bars [{:label "Payer" :id payer-flat :tone :payer} {:label "Firm" :id firm-flat :tone :firm}]}
+  {:label "Split" :bars [{:label "Payer" :id payer-split :tone :payer} {:label "Firm" :id firm-split :tone :firm}]}]
+ :calc/bars-title "Change from today, by fee arrangement"
+ :calc/watch firm-hourly
+
+ :calc/presets
+ [{:label "Workers' comp file" :inputs {hours 30 rate 185 cost 125 review 2 tool 50}}
+  {:label "Liability suit" :inputs {hours 150 rate 210 cost 135 review 8 tool 200}}
+  {:label "Construction defect" :inputs {hours 600 rate 225 cost 140 review 40 tool 1500}}]
+
+ :calc/cautions
+ ["In every arrangement the payer's gain and the firm's gain add up to the same total. The fee agreement only decides who gets it."
+  "Hourly bills have to reflect time actually spent, so a firm can't bill the hours AI saved. See ABA Formal Opinion 512 on the rules page."
+  "A flat fee can also become unreasonable if AI makes the work much faster. Expect it to be repriced."]}

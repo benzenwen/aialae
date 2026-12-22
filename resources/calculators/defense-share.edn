@@ -1,0 +1,49 @@
+{:calc/id :defense-share
+ :calc/title "Sharing defense cost among carriers"
+ :calc/question "Several carriers owe one defense. How much does each pay under each method?"
+ :calc/lines #{:cd :gl}
+ :calc/intro "Construction defect damage often spans several policy years and carriers. Courts haven't settled on one way to divide the defense bill. This runs the three common ones side by side, then takes out the AI savings."
+
+ :calc/inputs
+ [{:id defense :label "Defense cost to divide" :unit :usd :default 400000 :min 0}
+  {:id cut :label "Defense cost AI removes" :unit :percent :default 0.15 :min 0 :max 1}]
+ :calc/tables
+ [{:id carriers :label "Carriers sharing the defense" :add-label "Add a carrier"
+   :columns [{:id carriers/name :label "Carrier"}
+             {:id carriers/months :label "Months on the risk" :unit :months}
+             {:id carriers/limit :label "Policy limit" :unit :usd}]
+   :rows [["Carrier A" 36 1000000]
+          ["Carrier B" 12 2000000]
+          ["Carrier C" 24 1000000]]}]
+
+ :calc/formulas
+ [{:id carriers/equal :label "Equal shares" :unit :usd
+   :expr (/ defense (rows carriers/months))}
+  {:id carriers/by-time :label "By time on the risk" :unit :usd
+   :expr (/ (* defense carriers/months) (sum carriers/months))}
+  {:id carriers/weight :label "Limit × months" :unit :usd-months
+   :expr (* carriers/limit carriers/months)}
+  {:id carriers/by-limits :label "By time and limits" :unit :usd
+   :expr (/ (* defense carriers/weight) (sum carriers/weight))}
+  {:id carriers/swing :label "Highest less lowest" :unit :usd
+   :expr (- (max carriers/equal carriers/by-time carriers/by-limits)
+            (min carriers/equal carriers/by-time carriers/by-limits))}
+  {:id method-swing :label "Most one carrier's share moves between methods" :unit :usd
+   :expr (largest carriers/swing)}
+  {:id saved :label "AI savings, all carriers together" :unit :usd :expr (* defense cut)}
+  {:id defense-after :label "Defense cost with AI" :unit :usd :expr (- defense saved)}]
+
+ :calc/conclusions
+ [{:when (> method-swing saved)
+   :say ["The method matters more than the technology. Switching methods moves one carrier's share by " method-swing
+         ", while AI saves " saved " across all of them."]}
+  {:say ["AI saves " saved " across all carriers. Switching methods moves one carrier's share by up to " method-swing "."]}]
+ :calc/figures [method-swing saved defense-after]
+ :calc/row-results {carriers [carriers/equal carriers/by-time carriers/by-limits]}
+ :calc/watch method-swing
+
+ :calc/presets []
+ :calc/cautions
+ ["This divides cost among carriers. It doesn't limit what any one of them owes the insured, which can be a full defense."
+  "Uninsured years, insolvent carriers, additional insured tenders and self-insured retentions can all change the division. Add a row for a gap only if your jurisdiction allocates to it."
+  "A subcontractor's share of a builder's defense is a separate question. In California start with Civil Code 2782 and 2782.05."]}

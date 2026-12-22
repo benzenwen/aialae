@@ -1,0 +1,11 @@
+{:deps {:aliases [:dev]}
+ :dev-http {8080 "dist"}
+ :builds
+ {:app  {:target :browser
+         :output-dir "dist/js"
+         :asset-path "/js"
+         :modules {:app {:init-fn aialae.app/init!}}}
+  ;; The same engine tests, run on JavaScript numbers instead of JVM ones.
+  :test {:target :node-test
+         :output-to "target/node-test.js"
+         :ns-regexp "aialae\\.(expr|engine|codec|golden)-test$"}}}

@@ -1,0 +1,44 @@
+{:calc/id :eroding-limits
+ :calc/title "When defense cost eats the limit"
+ :calc/question "If defense is paid out of the policy limit, how much is left to settle with?"
+ :calc/lines #{:gl :cd}
+ :calc/intro "Most general liability policies pay defense on top of the limit. When a policy or endorsement puts defense inside it, every defense dollar is one the insured can't settle with, and ALAE savings go straight to the insured's protection."
+
+ :calc/inputs
+ [{:id limit :label "Policy limit" :unit :usd :default 1000000 :min 0}
+  {:id spent :label "Already spent from it" :unit :usd :default 150000 :min 0}
+  {:id burn :label "Defense cost a month" :unit :usd-per-month :default 25000 :min 0}
+  {:id months :label "Months to resolution" :unit :months :default 18 :min 0}
+  {:id cut :label "Defense cost AI removes" :unit :percent :default 0.25 :min 0 :max 1}
+  {:id target :label "Likely settlement" :unit :usd :default 500000 :min 0}]
+
+ :calc/formulas
+ [{:id left-now :label "Limit left today" :unit :usd :expr (max (- limit spent) 0)}
+  {:id burn-after :label "Monthly defense cost with AI" :unit :usd-per-month :expr (* burn (- 1 cut))}
+  {:id left-before :label "Limit left at resolution, before AI" :unit :usd :expr (max (- left-now (* burn months)) 0)}
+  {:id left-after :label "Limit left at resolution, with AI" :unit :usd :expr (max (- left-now (* burn-after months)) 0)}
+  {:id gone-before :label "Months until the limit is gone, before AI" :unit :months :expr (/ left-now burn)}
+  {:id gone-after :label "Months until the limit is gone, with AI" :unit :months :expr (/ left-now burn-after)}
+  {:id short-before :label "Short of the settlement, before AI" :unit :usd :expr (max (- target left-before) 0)}
+  {:id short-after :label "Short of the settlement, with AI" :unit :usd :expr (max (- target left-after) 0)}
+  {:id protected :label "Limit AI preserves" :unit :usd :expr (- left-after left-before)}]
+
+ :calc/conclusions
+ [{:when (> (min short-before (- left-after target)) 0)
+   :say ["Before AI the insured would be " short-before " short of settling. With AI the limit still covers it, with "
+         left-after " left."]}
+  {:when (> short-after 0)
+   :say ["Even with AI, the limit left falls " short-after " short of the likely settlement. Without it the gap is " short-before "."]}
+  {:say ["The limit left, " left-after " with AI, covers the likely settlement. AI preserves " protected " of it."]}]
+ :calc/figures [protected gone-before gone-after]
+ :calc/bars-title "Limit left when the case resolves"
+ :calc/bars
+ [{:label "Likely settlement" :bars [{:label "Needed" :id target :tone :total}]}
+  {:label "Before AI" :bars [{:label "Left" :id left-before :tone :firm}]}
+  {:label "With AI" :bars [{:label "Left" :id left-after :tone :payer}]}]
+ :calc/watch left-after
+
+ :calc/presets []
+ :calc/cautions
+ ["Read the policy first. Whether defense erodes the limit depends on its wording and any endorsement, and some states restrict it."
+  "Spending rarely runs level. It jumps around depositions, experts and trial."]}

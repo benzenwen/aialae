@@ -1,0 +1,50 @@
+{:calc/id :task-check
+ :calc/title "Is AI worth it on this task"
+ :calc/question "Does the time saved cover the checking, the tool and the mistakes?"
+ :calc/lines #{:wc :gl :cd}
+ :calc/intro "A fast draft that needs slow checking can cost more than doing it by hand. Try it on one task, such as a medical records summary, a deposition digest or a first-draft motion."
+
+ :calc/inputs
+ [{:id by-hand :label "Hours to do it by hand" :unit :hours :default 8 :min 0}
+  {:id with-ai :label "Hours to run it with AI" :unit :hours :default 1 :min 0
+   :hint "Gathering files, prompting and rerunning."}
+  {:id review :label "Hours to check the AI's work" :unit :hours :default 2.5 :min 0}
+  {:id hour-value :label "What an hour is worth to you" :unit :usd-per-hour :default 200 :min 0}
+  {:id tool :label "Tool cost each time" :unit :usd :default 25 :min 0}
+  {:id slip-hand :label "Chance a serious error slips by, by hand" :unit :percent :default 0.03 :min 0 :max 1}
+  {:id slip-ai :label "Chance one slips by, AI plus checking" :unit :percent :default 0.05 :min 0 :max 1}
+  {:id error-cost :label "Cost of a serious error" :unit :usd :default 5000 :min 0
+   :hint "Rework, sanctions, a missed defense or a lost client."}
+  {:id times :label "Times a year" :unit :count :default 40 :min 0}]
+
+ :calc/formulas
+ [{:id hours-saved :label "Hours saved each time" :unit :hours :expr (- by-hand with-ai review)}
+  {:id time-value :label "Value of the time saved" :unit :usd :expr (* hours-saved hour-value)}
+  {:id error-change :label "Added cost of errors" :unit :usd :expr (* (- slip-ai slip-hand) error-cost)}
+  {:id net :label "Net gain each time" :unit :usd :expr (- time-value tool error-change)}
+  {:id net-year :label "Net gain a year" :unit :usd :expr (* net times)}
+  {:id review-limit :label "Most checking time before it stops paying" :unit :hours
+   :expr (max (+ review (/ net hour-value)) 0)}
+  {:id slip-limit :label "Highest AI error chance before it stops paying" :unit :percent
+   :expr (min (max (+ slip-ai (/ net error-cost)) 0) 1)}]
+
+ :calc/conclusions
+ [{:when (> net 0)
+   :say ["Worth it. AI nets " net " each time, or " net-year " a year. It stops paying if checking takes more than " review-limit "."]}
+  {:say ["Not worth it as entered. Each run changes your position by " net ". Checking would have to take " review-limit " or less."]}]
+ :calc/figures [hours-saved net-year slip-limit]
+ :calc/bars-title "Where the value goes, each time"
+ :calc/bars
+ [{:label "Time saved" :bars [{:label "Value" :id time-value :tone :payer}]}
+  {:label "Added error cost" :bars [{:label "Cost" :id error-change :tone :firm}]}
+  {:label "Net gain" :bars [{:label "Net" :id net :tone :total}]}]
+ :calc/watch net
+
+ :calc/presets
+ [{:label "Medical records summary" :inputs {}}
+  {:label "Deposition digest" :inputs {by-hand 5 with-ai 0.5 review 1.5 tool 10 error-cost 2500 times 60}}
+  {:label "First-draft motion" :inputs {by-hand 12 with-ai 1.5 review 5 tool 15 slip-ai 0.06 error-cost 15000 times 15}}]
+
+ :calc/cautions
+ ["The error chances are yours to estimate. Check a sample of your own files both ways before you trust them."
+  "Checking every citation isn't optional time you can trim. California makes it a filing requirement from January 1, 2027."]}

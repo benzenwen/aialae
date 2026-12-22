@@ -1,0 +1,10 @@
+{:paths ["src" "resources"]
+ :deps {org.clojure/clojure {:mvn/version "1.12.0"}
+        no.cjohansen/replicant {:mvn/version "2025.12.1"}}
+ :aliases
+ {:dev   {:extra-paths ["test" "build"]
+          :extra-deps {thheller/shadow-cljs {:mvn/version "3.5.15"}
+                       metosin/malli {:mvn/version "0.20.4"}
+                       org.clojure/test.check {:mvn/version "1.1.3"}}}
+  :test  {:main-opts ["-m" "aialae.test-runner"]}
+  :site  {:main-opts ["-m" "aialae.site"]}}}
