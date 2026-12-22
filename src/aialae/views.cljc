@@ -369,7 +369,7 @@
      [:div.band.blue
       [:div.inner.hero
        [:div
-        [:h1 "AI is cutting defense hours. Who keeps the money?"]
+        [:h1 "AI will cut defense hours. Who keeps the money?"]
         [:p.lead "Allocated loss adjustment expense is what it costs to defend a claim. AI is changing it faster than fee agreements are. Work out what it means for your files."]
         [:form.fields.short {:on {:submit [:form/ignore id]}}
          (for [spec (:calc/inputs calc) :when (shown (:id spec))]
