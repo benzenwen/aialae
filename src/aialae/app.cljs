@@ -21,7 +21,36 @@
 (defn- render! []
   (r/render (root) (views/page {:mode (mode)} (page-id) @!state)))
 
-(declare dispatch!)
+(declare dispatch! run-clock!)
+
+;; --- The zoom's clock and size ----------------------------------------------
+
+(defonce ^:private !clock (atom {:waiting? false :last nil}))
+
+(defn- still? [] (.-matches (js/matchMedia "(prefers-reduced-motion: reduce)")))
+
+(defn- on-frame [now]
+  (let [last (:last @!clock)]
+    (reset! !clock {:waiting? false :last now})
+    ;; Someone who asked for less motion gets the end of the flight straight away.
+    ;; The cap keeps a stalled tab from skipping ahead.
+    (dispatch! [:zoom/tick :zoom (cond (still?) 1e9 last (min 100 (- now last)) :else 0)])
+    (run-clock!)))
+
+(defn- run-clock!
+  "Asks for the next frame for as long as the zoom is moving."
+  []
+  (if (get-in @!state [:zoom :motion])
+    (when-not (:waiting? @!clock)
+      (swap! !clock assoc :waiting? true)
+      (js/requestAnimationFrame on-frame))
+    (swap! !clock assoc :last nil)))
+
+(defn- measure! []
+  (when-let [picture (js/document.querySelector ".picture")]
+    (let [size [(.-clientWidth picture) (.-clientHeight picture)]]
+      (when (and (every? pos? size) (not= size (get-in @!state [:zoom :size])))
+        (dispatch! [:zoom/size :zoom size])))))
 
 (defn- copy! [text done]
   (let [failed #(dispatch! [:notice/show nil "Couldn't copy. Your browser blocked it."])]
@@ -64,11 +93,13 @@
   (open-link!)
   ;; The build already put this page's HTML here. Replace it with a live copy.
   (set! (.-textContent (root)) "")
-  (add-watch !state ::render (fn [_ _ before after] (when (not= before after) (render!))))
+  (add-watch !state ::render (fn [_ _ before after] (when (not= before after) (render!) (run-clock!))))
   (.addEventListener js/window "hashchange"
                      (fn [_]
                        (if (= :preview (mode))
-                         (do (render!) (js/window.scrollTo 0 0))
+                         (do (render!) (measure!) (js/window.scrollTo 0 0))
                          (open-link!))))
+  (.addEventListener js/window "resize" measure!)
   (render!)
+  (measure!)
   (when (= :preview (mode)) (keep-through-reload!)))

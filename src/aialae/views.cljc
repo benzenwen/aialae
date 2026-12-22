@@ -11,6 +11,8 @@
             [aialae.expr :as expr]
             [aialae.format :as fmt]
             [aialae.jurisdiction :as jurisdiction]
+            [aialae.zoom :as zoom]
+            [aialae.zoom.view :as zoom-view]
             [clojure.string :as str]
             [clojure.walk :as walk]))
 
@@ -35,7 +37,8 @@
           :description "Free calculators and plain-language notes on how AI changes allocated loss adjustment expense in workers' comp, general liability and construction defect."}]
         (for [{:calc/keys [id title question]} catalog/calculators]
           {:id id :path (str "/calculators/" (name id) "/") :title title :description question})
-        [{:id :rules :path "/rules/" :title "Rules and evidence"
+        [{:id :zoom :path "/zoom/" :title (:calc/title zoom/calc) :description (:calc/question zoom/calc)}
+         {:id :rules :path "/rules/" :title "Rules and evidence"
           :description "The laws, ethics opinions, carrier rules and studies that shape AI and defense cost, each with its source."}]
         (for [{:keys [id doc]} reading-pages]
           {:id id :path (str "/" (name id) "/") :title (:title doc) :description (:intro doc)}))))
@@ -255,6 +258,40 @@
           [:li "The starting numbers are made up. Replace them with yours."]]
          [:p "Useful for: " (str/join ", " (map line-names (filter lines [:wc :gl :cd]))) "."]]]]]]))
 
+;; --- The zoom ---------------------------------------------------------------
+
+(defn- zoom-page [ctx {:calc/keys [id title question intro inputs tables cautions] :as calc} state]
+  (let [entry  (get-in state [:entries id])
+        {:keys [env errors]} (engine/run calc entry)
+        names  (engine/labels calc)
+        levels (zoom/picture state)]
+    [:main.zoom
+     [:div.band.blue [:div.inner [:h1 title] [:p.lead question]]]
+     [:div.inner.zoom-bench
+      (zoom-view/stage state levels)
+      [:div.zoom-side
+       (zoom-view/reading state levels (:disclaimer jurisdiction/naic)
+                          (bars names env (:calc/bars-title calc) (:calc/bars calc)))
+       [:section.zoom-case
+        [:h2 "Change the case"]
+        [:p intro]
+        (conclusion-line calc names env errors)
+        (when (seq errors) [:p.source "The picture shows the last numbers that worked."])
+        (toolbar ctx calc state)
+        [:form.inputs {:on {:submit [:form/ignore id]}}
+         [:div.fields (for [spec inputs] (input-field calc entry errors spec))]
+         (for [table tables] (table-editor calc entry errors table))]]]]
+     [:div.band.lines
+      [:div.inner
+       [:h2 "Every level"]
+       [:p "In the picture, a band's height is its money, and at any moment everything is drawn to one scale. The dashed line shows which way risk travels. Its thickness means nothing."]
+       (zoom-view/table levels)
+       (math calc names env)
+       [:section.cautions.after-math
+        [:h2 "Before you rely on this"]
+        [:ul (for [c cautions] [:li {:replicant/key c} c])]]
+       [:p.source "The idea comes from " [:em "Powers of Ten"] ", the 1977 film by Charles and Ray Eames, narrated by Philip Morrison."]]]]))
+
 ;; --- Reading pages ----------------------------------------------------------
 
 (defn- calculators-for [ctx line]
@@ -380,6 +417,8 @@
         [:p.source "The starting numbers are made up. " (link ctx id "Change all of them")]]]]
      [:div.band
       [:div.inner
+       [:h2 "See where it all goes"]
+       [:p "Fly from the $29 trillion US economy down to one billed hour, then change the case and see what it adds up to. " (link ctx :zoom "Start the zoom")]
        [:h2 "Calculators"]
        (calculators-for ctx nil)]]
      [:div.band.lines
@@ -440,6 +479,7 @@
      (header ctx page-id)
      [:div#main
       (cond
+        (= :zoom page-id)       (zoom-page ctx zoom/calc state)
         (catalog/by-id page-id) (calculator-page ctx (catalog/by-id page-id) state)
         (= :rules page-id)      (rules-page ctx)
         (= :florida page-id)    (florida-page ctx doc)
