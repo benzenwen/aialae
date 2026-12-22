@@ -33,14 +33,14 @@
   :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
 
  {:rule/id :guidelines-survey
-  :rule/title "Few outside counsel guidelines mention AI"
+  :rule/title "Few published guidelines mention AI, and few are insurers'"
   :rule/kind :data
-  :rule/where "United States"
-  :rule/when "2026"
-  :rule/says "One review of 1,054 published outside counsel guidelines found AI provisions in 20 of them. The first appeared in 2024."
-  :rule/so-what "For most programs the billing question is still open. It's cheaper to settle it in the guidelines than one invoice at a time."
+  :rule/where "Worldwide, mostly public bodies"
+  :rule/when "September 2026"
+  :rule/says "A review of 1,054 outside counsel guidelines found on the open web counted 20 that mention AI. Nine of those change how AI work is billed. Only 15 of the 1,054 came from insurers, and two of the 15 mention AI: The Hartford and Arch. Arch asks for consent first and allows approved tools only."
+  :rule/so-what "Most carriers send guidelines through a portal, so this can't tell you what they say in private. It does give you two public examples to compare yours with."
   :rule/source {:label "Fulkerson Advisors" :url "https://www.fulkersonadvisors.com/research/ai-in-outside-counsel-guidelines"}
-  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
 
  {:rule/id :who-pays
   :rule/title "Payers haven't agreed on who buys the tools"
@@ -83,14 +83,24 @@
   :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
 
  {:rule/id :wcirb-alae
-  :rule/title "California workers' comp ALAE keeps rising"
+  :rule/title "California workers' comp ALAE is about $13,900 a claim"
   :rule/kind :data
-  :rule/where "California"
-  :rule/when "April 2026"
-  :rule/says "The state's rating bureau reported that average ALAE per claim has grown about 9% a year since 2021, mostly from defense expense."
-  :rule/so-what "This is the trend AI has to beat. A 10% saving is about one year of growth."
-  :rule/source {:label "WCIRB September 2026 rate filing" :url "https://www.wcirb.com/sites/default/files/2026-04/20260901_rate_filing-complete.pdf"}
-  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+  :rule/where "California, private insurers"
+  :rule/when "July 2026"
+  :rule/says "The Department of Insurance charts the expected final ALAE for each claim with lost-time benefits. Reading the bars by eye, it goes from about $9,900 for 2021 injuries to about $13,900 for 2025, or roughly 9% a year. The rating bureau now projects ALAE at 20.2% of losses, up from 18.3% a year earlier, and expects it to grow 5.5% a year."
+  :rule/so-what "This is the trend AI has to beat. A 10% saving is about one recent year of growth. The average includes claims that were never litigated, so a litigated file should cost more."
+  :rule/source {:label "Department of Insurance proposed decision, pages 11 to 13" :url "https://www.insurance.ca.gov/0400-news/0100-press-releases/2026/upload/Workers-Comp-Proposed-Decision-7-10-26.pdf"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :medical-legal
+  :rule/title "Records review is driving medical-legal cost"
+  :rule/kind :data
+  :rule/where "California workers' comp"
+  :rule/when "July 2026"
+  :rule/says "Medical-legal costs rose 50% under the fee schedule that took effect April 1, 2021, mainly because of records review and more services per claim. The state's rate analysis counts them as medical cost, not ALAE."
+  :rule/so-what "Defense time spent sorting records before they go to the evaluator raises ALAE and may lower medical cost. Look at both, or the good work will look like a bad result."
+  :rule/source {:label "Department of Insurance proposed decision, page 18" :url "https://www.insurance.ca.gov/0400-news/0100-press-releases/2026/upload/Workers-Comp-Proposed-Decision-7-10-26.pdf"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
 
  {:rule/id :lawyering-trial
   :rule/title "A controlled trial of AI on legal tasks"

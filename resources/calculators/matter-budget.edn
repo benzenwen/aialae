@@ -82,5 +82,5 @@
 
  :calc/cautions
  ["Hours, rates and AI cuts here are made-up starting points, not benchmarks. Replace them with your own billing data."
-  "Workers' comp programs differ on where they book medical-legal evaluations. They're left out here, so add them if yours counts them as ALAE."
+  "Medical-legal evaluations are left out of the workers' comp file. California's rate analysis counts them as medical cost. Add them if your program counts them as ALAE."
   "Task codes are from the UTBMS litigation set. AI has no code of its own yet."]}

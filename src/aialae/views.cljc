@@ -285,15 +285,17 @@
      [:p.lead "What has been decided, what has been measured, and what each one means for the defense bill."]]]
    [:div.band
     [:div.inner
-     [:p.draft [:strong "These are drafts."] " No attorney has reviewed them, and they were written from search excerpts and published summaries. We haven't yet read the original documents. Follow the source before you rely on one."]
-     (for [{:rule/keys [id title kind where when says so-what source checked]} catalog/rules]
+     [:p.draft [:strong "These are drafts."] " No attorney has reviewed them. Each one says whether we read the source itself or only reports about it. Follow the source before you rely on it."]
+     (for [{:rule/keys [id title kind where when says so-what source checked read]} catalog/rules]
        [:article.rule {:id (str "rule-" (name id)) :replicant/key (name id)}
         [:div.facts [:strong (kind-names kind)] [:span where] [:span when]]
         [:div
          [:h2 title]
          [:p says]
          [:p.so-what [:strong "For defense cost: "] so-what]
-         [:p.source "Source: " [:a {:href (:url source)} (:label source)] ". Checked " checked "."]]])]]])
+         [:p.source "Source: " [:a {:href (:url source)} (:label source)] ". "
+          (if (= :primary read) "We read the source." "We've read only reports or excerpts.")
+          " Checked " checked "."]]])]]])
 
 (defn- home-page [ctx state]
   (let [calc    (catalog/by-id :savings-split)

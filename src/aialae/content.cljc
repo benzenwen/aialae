@@ -51,7 +51,7 @@
      [:h2 "What to watch"]
      [:ul
       [:li "The Appeals Board has already gone after a defense petition with invented citations. See " [:page/link :rules "the rules page"] "."]
-      [:li "Programs differ on whether medical-legal evaluations count as ALAE or medical. Settle that before comparing numbers."]
+      [:li "California's rate analysis counts medical-legal evaluations as medical, not ALAE. Check that your program does the same before comparing numbers."]
       [:li "Records hold sensitive health information. Check where the tool sends it."]]]
     [:section
      [:h2 "Questions we're still working on"]
@@ -130,7 +130,7 @@
       [:li "The calculation tests run twice, in Clojure and again in the JavaScript your browser uses."]]]
     [:section
      [:h2 "What the numbers are not"]
-     [:p "Starting values are made up so the page has something to show. They aren't benchmarks, and we found no public source good enough to offer any. Put in your own."]
+     [:p "Starting values are made up so the page has something to show. They aren't benchmarks. We found one solid public average, for California workers' comp, and it's on the rules page. We found none for general liability or construction defect. Put in your own."]
      [:p "Nothing here is legal, actuarial or accounting advice. Entries on the rules page stay marked as drafts until an attorney has checked them."]]
     [:section
      [:h2 "Your numbers stay with you"]
