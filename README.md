@@ -74,7 +74,7 @@ currently says that all of them are drafts, so change that note in
 - `:figure/definition` says what a number counts. Never compare two figures whose definitions differ.
 - `:figure/how` is `:worked-out` when the arithmetic is ours, and a test repeats that arithmetic.
 - The NAIC, WCIRB and others reserve their rights. Keep to short excerpts, credit them, and show the NAIC's `:disclaimer` with its numbers.
-- No page uses this data yet.
+- The Florida page (`views/florida-page`) shows Florida's figures and every Florida entry in `laws.edn`.
 
 ## Fonts
 

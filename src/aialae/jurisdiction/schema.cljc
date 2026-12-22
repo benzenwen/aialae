@@ -64,7 +64,8 @@
    [:law/state State]
    [:law/lines [:set {:min 1} schema/Line]]
    [:law/topic [:enum :what-counts :defense-in-limits :recoupment :contract-indemnity
-                :who-pays-the-defense :who-pays-the-other-side]]
+                :who-pays-the-defense :who-pays-the-other-side
+                :before-suit :settling :fault :deadline]]
    [:law/title schema/Label]
    [:law/when schema/Label]
    [:law/says schema/Prose]

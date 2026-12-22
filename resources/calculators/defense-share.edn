@@ -46,4 +46,5 @@
  :calc/cautions
  ["This divides cost among carriers. It doesn't limit what any one of them owes the insured, which can be a full defense."
   "Uninsured years, insolvent carriers, additional insured tenders and self-insured retentions can all change the division. Add a row for a gap only if your jurisdiction allocates to it."
-  "A subcontractor's share of a builder's defense is a separate question. In California start with Civil Code 2782 and 2782.05."]}
+  "A subcontractor's share of a builder's defense is a separate question. In California start with Civil Code 2782 and 2782.05."
+  "In Florida, a carrier can't recover cost from another carrier for the time before that carrier had notice. Leave that cost out of the total."]}

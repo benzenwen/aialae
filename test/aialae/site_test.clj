@@ -1,5 +1,6 @@
 (ns aialae.site-test
-  (:require [aialae.site :as site]
+  (:require [aialae.jurisdiction :as jurisdiction]
+            [aialae.site :as site]
             [aialae.state :as state]
             [aialae.views :as views]
             [clojure.set :as set]
@@ -38,3 +39,14 @@
         page (site/render (views/page {:mode :site} :savings-split s))]
     (is (str/includes? page "Enter a number"))
     (is (str/includes? page "Fix the marked fields"))))
+
+(deftest florida-shows-its-numbers-and-every-florida-rule
+  (let [page (html "/florida/")]
+    (is (str/includes? page "$309,626,446"))
+    (is (str/includes? page "$271,873,825"))
+    (is (str/includes? page "13.5%"))
+    (testing "the NAIC's warning travels with the estimate made from its numbers"
+      (is (str/includes? page "About 21%"))
+      (is (str/includes? page "warns against drawing conclusions from one year")))
+    (doseq [{:law/keys [id state]} jurisdiction/laws]
+      (is (= (= "FL" state) (str/includes? page (str "id=\"law-" (name id) "\""))) id))))

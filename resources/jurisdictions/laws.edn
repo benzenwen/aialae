@@ -18,6 +18,70 @@
   :law/source {:label "Rule 60Q-6.124, Florida Administrative Code" :url "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-60Q-6-124"}
   :law/read :primary :law/checked "2026-12-22" :law/review :draft}
 
+ {:law/id :fl-contribution
+  :law/state "FL" :law/lines #{:gl :cd} :law/topic :who-pays-the-defense
+  :law/title "Section 624.1055, sharing defense cost" :law/when "2026 statutes"
+  :law/says "An insurer that defends can recover part of the cost from any other liability insurer that also owed the defense. It can't recover cost from before that insurer had notice. The court divides the cost under the policies' terms and may weigh fairness. Surplus lines policies are covered. Auto and medical malpractice policies aren't."
+  :law/so-what "Cost before notice stays with whoever paid it, so finding every other carrier in the first week is worth money. The statute sets no formula, so run more than one."
+  :law/source {:label "Florida Senate, section 624.1055 (2026)" :url "https://www.flsenate.gov/Laws/Statutes/2026/624.1055"}
+  :law/read :primary :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :fl-558-notice
+  :law/state "FL" :law/lines #{:cd} :law/topic :before-suit
+  :law/title "Chapter 558, notice before a defect suit" :law/when "2026 statutes"
+  :law/says "An owner must serve a written notice of claim at least 60 days before suing, or 120 days when an association of more than 20 parcels is involved. The contractor can inspect within 30 days, pass the notice to subcontractors within 10, and must answer in writing within 45. For those associations the periods are 50, 30 and 75 days."
+  :law/so-what "The work of matching defects to subcontractors has to be done in days, before a lawsuit exists. That is where document tools help most, and the cost arrives early."
+  :law/source {:label "Florida Senate, section 558.004 (2026)" :url "https://www.flsenate.gov/Laws/Statutes/2026/558.004"}
+  :law/read :primary :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :fl-altman
+  :law/state "FL" :law/lines #{:cd :gl} :law/topic :who-pays-the-defense
+  :law/title "Altman Contractors v. Crum & Forster" :law/when "December 14, 2017"
+  :law/says "The Florida Supreme Court held that the chapter 558 process counts as a suit under the contractor's liability policy, because the policy's definition included alternative dispute resolution. The policy required the insurer's consent for that, so the notice alone may not start the defense."
+  :law/so-what "Defense cost before a lawsuit can be ALAE, depending on whether the insurer agreed to take part. Read the policy's definition of suit and tag this cost separately."
+  :law/source {:label "Florida Supreme Court, SC16-1420" :url "https://law.justia.com/cases/florida/supreme-court/2017/sc16-1420.html"}
+  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :fl-tender-90
+  :law/state "FL" :law/lines #{:gl :cd} :law/topic :settling
+  :law/title "Section 624.155(4), the 90-day tender" :law/when "2026 statutes"
+  :law/says "A bad faith action over a liability claim can't be brought if the insurer tenders the policy limits or the amount demanded, whichever is less, within 90 days of actual notice of a claim that comes with enough evidence to support the amount. Missing the 90 days can't be used as evidence of bad faith. Negligence alone isn't bad faith."
+  :law/so-what "Early evaluation has a deadline and a payoff. Faster records review is worth more inside those 90 days than after them. The time saved matters more than the hours saved."
+  :law/source {:label "Florida Senate, section 624.155 (2026)" :url "https://www.flsenate.gov/Laws/Statutes/2026/624.155"}
+  :law/read :primary :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :fl-fault-50
+  :law/state "FL" :law/lines #{:gl :cd} :law/topic :fault
+  :law/title "Section 768.81(6), more than half at fault" :law/when "2026 statutes"
+  :law/says "In a negligence case, a claimant found more than 50% at fault for their own harm recovers nothing. Medical negligence claims are excepted. Each defendant pays only its own share of fault."
+  :law/so-what "Work on comparative fault can now end a case instead of only reducing it, so spending on it can pay off. A cut to defense hours shouldn't fall there first."
+  :law/source {:label "Florida Senate, section 768.81 (2026)" :url "https://www.flsenate.gov/Laws/Statutes/2026/768.81"}
+  :law/read :primary :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :fl-coverage-fees
+  :law/state "FL" :law/lines #{:gl :cd} :law/topic :who-pays-the-other-side
+  :law/title "Section 86.121, fees after a total denial" :law/when "2026 statutes"
+  :law/says "If an insurer denies coverage completely and the insured wins a declaratory judgment, the court must award the insured's reasonable attorney fees for that action. Defending under a reservation of rights isn't a denial. Property policies are excluded."
+  :law/so-what "Refusing a tender outright carries a fee risk that defending under reservation doesn't. Under current accounting definitions, coverage fights are usually adjusting cost, not defense cost."
+  :law/source {:label "Florida Senate, section 86.121 (2026)" :url "https://www.flsenate.gov/Laws/Statutes/2026/86.121"}
+  :law/read :primary :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :fl-repose
+  :law/state "FL" :law/lines #{:cd} :law/topic :deadline
+  :law/title "Section 95.11(3)(b), seven years to sue" :law/when "2026 statutes"
+  :law/says "A construction claim must be brought within four years. For a hidden defect the four years run from discovery, but never past seven years from the certificate of occupancy or completion, whichever comes first. Claims against other parties that arise from a pleading get up to one more year after it's served."
+  :law/so-what "Building a dated timeline from permits and certificates is quick work for AI and can end a claim. A lawyer should check the dates against the documents."
+  :law/source {:label "Florida Senate, section 95.11 (2026)" :url "https://www.flsenate.gov/Laws/Statutes/2026/95.11"}
+  :law/read :primary :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :fl-indemnity
+  :law/state "FL" :law/lines #{:cd} :law/topic :contract-indemnity
+  :law/title "Section 725.06, limits on construction indemnity" :law/when "2026 statutes"
+  :law/says "A construction contract that makes one party cover another's own negligence is void unless it states a dollar limit that bears a reasonable commercial relationship to the contract and is part of the project specifications or bid documents, if any. Public projects have stricter rules."
+  :law/so-what "Whether a subcontractor owes the builder's defense can turn on one clause. Pulling that clause from every subcontract is a good first job for AI, with a lawyer reading each result."
+  :law/source {:label "Florida Senate, section 725.06 (2026)" :url "https://www.flsenate.gov/Laws/Statutes/2026/725.06"}
+  :law/read :primary :law/checked "2026-12-22" :law/review :draft}
+
  {:law/id :ca-wc-depositions
   :law/state "CA" :law/lines #{:wc} :law/topic :who-pays-the-other-side
   :law/title "Labor Code 5710, deposition fees" :law/when "Current"
