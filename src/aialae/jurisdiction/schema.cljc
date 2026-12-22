@@ -5,7 +5,7 @@
             [malli.core :as m]
             [malli.error :as me]))
 
-(def State [:enum "US" "FL" "CA" "TX" "NY" "IL" "PA" "NV" "AZ" "CO"])
+(def State schema/State)
 (def Share [:double {:min 0.0 :max 2.0}])
 (def Source [:map {:closed true} [:label schema/Prose] [:url schema/Url]])
 (def Date [:re #"^\d{4}-\d{2}-\d{2}$"])

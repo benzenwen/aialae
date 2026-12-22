@@ -6,6 +6,7 @@
   units work out and that every name a calculator uses exists."
   (:require [aialae.engine :as engine]
             [aialae.expr :as expr]
+            [aialae.jurisdiction :as jurisdiction]
             [malli.core :as m]
             [malli.error :as me]))
 
@@ -81,13 +82,18 @@
    [:calc/presets [:vector Preset]]
    [:calc/cautions [:vector {:min 1} Prose]]])
 
+(def State (into [:enum] (sort (keys jurisdiction/state-names))))
+
 (def Url [:re #"^https://[^\s]+$"])
 
 (def Rule
   "One thing outside the site that changes what AI does to ALAE. `:read` says
-  whether we read the source itself or only reports about it."
+  whether we read the source itself or only reports about it.
+  `:status` marks what isn't in force, so the page never calls it a law."
   [:map {:closed true}
    [:rule/id simple-keyword?]
+   [:rule/state State]
+   [:rule/status {:optional true} [:enum :proposed :died]]
    [:rule/title Label]
    [:rule/kind [:enum :law :ethics :carrier :court :standard :data]]
    [:rule/where Label]

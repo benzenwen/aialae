@@ -69,6 +69,9 @@ Formulas are prefix EDN over inputs and other formulas, in any order:
 currently says that all of them are drafts, so change that note in
 `views/rules-page` when it stops being true.
 
+`:rule/state` groups the page. `:rule/status` is only for a proposal or a dead
+bill, and it replaces the kind label, so neither is ever shown as law.
+
 ## State data
 
 - `:figure/definition` says what a number counts. Never compare two figures whose definitions differ.

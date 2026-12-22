@@ -1,5 +1,6 @@
 (ns aialae.site-test
-  (:require [aialae.jurisdiction :as jurisdiction]
+  (:require [aialae.catalog :as catalog]
+            [aialae.jurisdiction :as jurisdiction]
             [aialae.site :as site]
             [aialae.state :as state]
             [aialae.views :as views]
@@ -50,3 +51,19 @@
       (is (str/includes? page "warns against drawing conclusions from one year")))
     (doseq [{:law/keys [id state]} jurisdiction/laws]
       (is (= (= "FL" state) (str/includes? page (str "id=\"law-" (name id) "\""))) id))))
+
+(deftest rules-are-grouped-by-state-and-reachable
+  (let [page (html "/rules/")]
+    (doseq [{:rule/keys [id]} catalog/rules]
+      (is (= 1 (count (re-seq (re-pattern (str "id=\"rule-" (name id) "\"")) page))) id))
+    (is (= (set (all #"href=\"#(state-[a-z]+)\"" page))
+           (set (all #"<section[^>]* id=\"(state-[a-z]+)\"" page))
+           (set (map #(str "state-" (str/lower-case (:rule/state %))) catalog/rules))))))
+
+(deftest a-dead-bill-or-a-proposal-is-never-called-a-law
+  (let [page  (html "/rules/")
+        label (fn [id] (second (re-find (re-pattern (str "id=\"rule-" (name id) "\".*?<strong>([^<]+)</strong>")) page)))]
+    (is (= "Dead bill" (label :fl-hb-527)))
+    (is (= "Law" (label :fl-rule-2-515)))
+    (doseq [{:rule/keys [id status]} catalog/rules :when status]
+      (is (#{"Dead bill" "Under discussion"} (label id)) id))))

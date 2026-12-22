@@ -6,6 +6,11 @@
 
 #?(:clj (defn- text [path] (slurp (io/resource path))))
 
+(def state-names
+  {"US" "Nationwide and federal" "FL" "Florida" "CA" "California" "TX" "Texas" "NY" "New York"
+   "IL" "Illinois" "PA" "Pennsylvania" "NV" "Nevada" "AZ" "Arizona" "CO" "Colorado"
+   "GA" "Georgia" "SC" "South Carolina" "TN" "Tennessee" "VA" "Virginia"})
+
 (def naic
   (edn/read-string #?(:clj (text "jurisdictions/naic-2024.edn") :cljs (rc/inline "jurisdictions/naic-2024.edn"))))
 

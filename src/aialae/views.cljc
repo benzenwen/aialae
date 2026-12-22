@@ -279,6 +279,9 @@
   {:law "Law" :ethics "Ethics opinion" :carrier "Carrier rule" :court "Case"
    :standard "Standard" :data "Evidence"})
 
+(def ^:private status-names
+  {:proposed "Under discussion" :died "Dead bill"})
+
 (def ^:private draft-note
   [:p.draft [:strong "These are drafts."] " No attorney has reviewed them. Each one says whether we read the source itself or only reports about it. Follow the source before you rely on it."])
 
@@ -288,20 +291,36 @@
   [:article.rule {:id id :replicant/key id}
    [:div.facts [:strong (first facts)] (for [f (rest facts)] [:span {:replicant/key f} f])]
    [:div
-    [:h2 title]
+    [:h3 title]
     [:p says]
     [:p.so-what [:strong "For defense cost: "] so-what]
     [:p.source "Source: " [:a {:href (:url source)} (:label source)] ". "
      (if (= :primary read) "We read the source." "We've read only reports or excerpts.")
      " Checked " checked "."]]])
 
-(defn- rule-entry [{:rule/keys [id title kind where when says so-what source checked read]}]
-  (entry {:id (str "rule-" (name id)) :facts [(kind-names kind) where when]
+(defn- rule-entry [{:rule/keys [id title kind status where when says so-what source checked read]}]
+  (entry {:id (str "rule-" (name id)) :facts [(or (status-names status) (kind-names kind)) where when]
           :title title :says says :so-what so-what :source source :read read :checked checked}))
 
 (defn- law-entry [{:law/keys [id lines title when says so-what source checked read]}]
   (entry {:id (str "law-" (name id)) :facts [(str/join ", " (map line-names (filter lines [:wc :gl :cd]))) when]
           :title title :says says :so-what so-what :source source :read read :checked checked}))
+
+(def ^:private rules-by-state
+  "[state rules] pairs, in the order the states first appear in the data."
+  (let [by-state (group-by :rule/state catalog/rules)]
+    (map (juxt identity by-state) (distinct (map :rule/state catalog/rules)))))
+
+(defn- state-anchor [state] (str "state-" (str/lower-case state)))
+
+(defn- state-jumps
+  "Links down the page. The preview uses the address's # to pick a page, so it goes without."
+  [{:keys [mode]}]
+  (when-not (= :preview mode)
+    [:nav.jumps {:aria-label "Jump to a state"}
+     (for [[state rules] rules-by-state]
+       [:a {:replicant/key state :href (str "#" (state-anchor state))}
+        (jurisdiction/state-names state) " (" (count rules) ")"])]))
 
 (defn- rules-page [ctx]
   [:main
@@ -313,7 +332,11 @@
     [:div.inner
      draft-note
      [:p "Rules on who pays for a defense in Florida are on " (link ctx :florida "the Florida page") "."]
-     (map rule-entry catalog/rules)]]])
+     (state-jumps ctx)
+     (for [[state rules] rules-by-state]
+       [:section.state {:replicant/key state :id (state-anchor state)}
+        [:h2 (jurisdiction/state-names state)]
+        (map rule-entry rules)])]]])
 
 (defn- figure-row [[what amount counts source]]
   [:tr {:replicant/key what}
@@ -354,6 +377,7 @@
     [:div.inner
      [:section
       [:h2 "The rules behind the bill"]
+      [:p "Florida's rules on using AI are on " (link ctx :rules "the rules page") "."]
       draft-note
       (map law-entry (filter #(= "FL" (:law/state %)) jurisdiction/laws))]]]
    [:div.band [:div.inner [:article.reading (resolve-links ctx (seq more))]]]])
