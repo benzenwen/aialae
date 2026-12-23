@@ -163,12 +163,12 @@
   :law/read :reported :law/checked "2026-12-22" :law/review :draft}
 
  {:law/id :nv-defense-outside-limits
-  :law/state "NV" :law/lines #{:gl :cd} :law/topic :defense-in-limits
-  :law/title "AB 398, defense outside limits" :law/when "Policies issued or renewed from October 1, 2023"
-  :law/says "Liability policies can't reduce the limit by defense cost or otherwise limit the availability of coverage for it. An early version of the bill also covered applying defense cost to the deductible, but the enacted text we saw quoted doesn't. The emergency regulation confined the law to authorized insurers and let insureds choose a separate defense limit, even zero. We haven't confirmed the permanent regulation or any later change."
-  :law/so-what "Surplus lines policies, common in construction, may still erode. Read the policy instead of assuming."
-  :law/source {:label "Nevada AB 398, enrolled (LegiScan)" :url "https://legiscan.com/NV/text/AB398/id/2820434/Nevada-2023-AB398-Enrolled.pdf"}
-  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+  :law/state "NV" :law/lines #{:cd :gl} :law/topic :defense-in-limits
+  :law/title "NRS 679A.210, defense outside limits" :law/when "Added in 2023, amended in 2025"
+  :law/says "An insurer can't issue or renew certain liability policies that reduce the limit by defense cost, or that otherwise limit coverage for it. The law covers commercial general liability, auto, homeowner liability and health care malpractice policies. It exempts nonadmitted insurers, risk retention groups and some captives. We read the current statute, not the regulations."
+  :law/so-what "Nonadmitted policies, common in construction, can still erode. So can other professional policies, such as an architect's, because the law doesn't list them."
+  :law/source {:label "Nevada Revised Statutes 679A.210" :url "https://www.leg.state.nv.us/NRS/NRS-679A.html"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :nv-recoupment
   :law/state "NV" :law/lines #{:gl :cd} :law/topic :recoupment
@@ -180,19 +180,19 @@
 
  {:law/id :nv-cd-fees
   :law/state "NV" :law/lines #{:cd} :law/topic :who-pays-the-other-side
-  :law/title "AB 125, fees in defect cases" :law/when "February 24, 2015"
-  :law/says "Homeowners used to recover attorney's fees as part of their damages in a construction defect case. This act removed that."
+  :law/title "NRS 40.655, fees in defect cases" :law/when "Changed February 24, 2015"
+  :law/says "The list of what a homeowner can recover in a construction defect case covers repairs, lost use, other damaged property, expert costs and interest. It no longer names attorney's fees, which a 2015 act removed. We read the current statute, and only excerpts about the 2015 change."
   :law/so-what "Nevada defect data from before 2015 describes a different fee system. Don't use it as a baseline."
-  :law/source {:label "Nevada Statutes 2015, AB 125" :url "https://www.leg.state.nv.us/Statutes/78th2015/Stats201501.html"}
-  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+  :law/source {:label "Nevada Revised Statutes 40.655" :url "https://www.leg.state.nv.us/NRS/NRS-040.html"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :az-anti-indemnity
   :law/state "AZ" :law/lines #{:cd :gl} :law/topic :contract-indemnity
   :law/title "A.R.S. 32-1159 and 32-1159.01" :law/when "Current"
-  :law/says "In private construction contracts generally, indemnity is void only for the other party's sole negligence. For work on dwellings it is void to the extent of the other party's own negligence."
+  :law/says "In private construction contracts generally, indemnity is void only for the other party's sole negligence. For work on dwellings it is void to the extent of the other party's own negligence, and a duty to defend reaches only claims related to the promising party's own work. An insurer's duty to defend an additional insured isn't limited by that rule."
   :law/so-what "Arizona leaves broader indemnity standing on commercial jobs than Texas, New York or Illinois do, so more defense cost can move by contract."
-  :law/source {:label "A.R.S. 32-1159" :url "https://law.justia.com/codes/arizona/title-32/section-32-1159"}
-  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+  :law/source {:label "A.R.S. 32-1159.01, dwellings" :url "https://www.azleg.gov/ars/32/01159-01.htm"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :co-notice-triggers-defense
   :law/state "CO" :law/lines #{:cd} :law/topic :who-pays-the-defense
@@ -267,12 +267,12 @@
   :law/read :reported :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :az-fee-shifting
-  :law/state "AZ" :law/lines #{:gl :cd} :law/topic :who-pays-the-other-side
-  :law/title "A.R.S. 12-341.01, fees in contract cases" :law/when "Text quoted in 2020"
-  :law/says "In a contested case arising from a contract, the court may award the successful party reasonable attorney fees. Insurance policies are contracts, so this reaches coverage fights. In the 2020 case we read, an association got back part of its defense costs and was treated as the successful party."
-  :law/so-what "Losing a dispute over who defends can mean paying the other side's coverage lawyer too."
-  :law/source {:label "D. Ariz., No. 18-4857, quoting the statute (2020)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-azd-2_18-cv-04857/pdf/USCOURTS-azd-2_18-cv-04857-1.pdf"}
-  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+  :law/state "AZ" :law/lines #{:cd :gl} :law/topic :who-pays-the-other-side
+  :law/title "A.R.S. 12-341.01, fees in contract cases" :law/when "Current"
+  :law/says "In a contested case arising from a contract, the court may award the successful party reasonable attorney fees. A party whose written settlement offer was rejected counts as the successful party from the date of the offer, if the judgment is no better for the other side. In a 2020 federal case, an association that got back part of its defense costs was treated as the successful party."
+  :law/so-what "Losing a dispute over who defends can mean paying the other side's coverage lawyer too. A good written offer early can shift that risk."
+  :law/source {:label "A.R.S. 12-341.01" :url "https://www.azleg.gov/ars/12/00341-01.htm"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :pa-no-recoupment
   :law/state "PA" :law/lines #{:gl :cd} :law/topic :recoupment
@@ -309,10 +309,10 @@
  {:law/id :nj-wc-fee-cap
   :law/state "NJ" :law/lines #{:wc} :law/topic :who-pays-the-other-side
   :law/title "N.J.S.A. 34:15-64, claimant fee cap" :law/when "August 22, 2024"
-  :law/says "New Jersey raised the cap on a worker's attorney fee from 20% to 25% of the award, for every claim pending on that date or later. One firm says judges commonly put 60% of the fee on the employer's side in approved settlements."
+  :law/says "New Jersey raised the cap on a worker's attorney fee from 20% to 25% of the award, for every claim pending on that date or later. If the employer made a timely good-faith offer, the fee is based largely on what is won above it. One firm says judges commonly put 60% of the fee on the employer's side in approved settlements."
   :law/so-what "The other side's fee went up by law, so a before-and-after comparison of claim cost in New Jersey has to account for August 2024."
   :law/source {:label "New Jersey P.L. 2024, chapter 55" :url "https://pub.njleg.gov/Bills/2024/AL24/55_.HTM"}
-  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :nj-coverage-fees
   :law/state "NJ" :law/lines #{:gl :cd} :law/topic :who-pays-the-other-side
@@ -364,19 +364,19 @@
 
  {:law/id :nc-anti-indemnity
   :law/state "NC" :law/lines #{:cd :gl} :law/topic :contract-indemnity
-  :law/title "N.C.G.S. 22B-1, construction indemnity" :law/when "Text quoted in 2014 and 2016"
-  :law/says "A construction contract can't make one party indemnify another for the other's negligence, in whole or in part. A promise to cover your own negligence is still good."
-  :law/so-what "Each party's own share of fault drives who pays, so evidence that divides fault is worth paying for early."
-  :law/source {:label "Bankr. E.D.N.C., No. 10-00023, quoting the statute (2016)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-nceb-8_10-ap-00023/pdf/USCOURTS-nceb-8_10-ap-00023-56.pdf"}
-  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+  :law/title "N.C.G.S. 22B-1, construction indemnity" :law/when "Amended in 2019"
+  :law/says "A construction or design contract can't make one party indemnify another for the other's negligence, in whole or in part. Indemnity is good only if the promising party's side was a proximate cause of the loss, and it can then include defense costs actually incurred. A design professional can't be made to defend anyone against professional negligence claims."
+  :law/so-what "Subcontractors may repay defense costs after fault is shown. Architects and engineers can't be handed the defense at the start."
+  :law/source {:label "North Carolina G.S. 22B-1" :url "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_22B/GS_22B-1.html"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :nc-wc-fees
   :law/state "NC" :law/lines #{:wc} :law/topic :who-pays-the-other-side
   :law/title "N.C.G.S. 97-88.1, fees without reasonable ground" :law/when "Current"
   :law/says "If the Industrial Commission finds that a hearing was brought or defended without reasonable ground, it may charge the whole cost, including attorney fees, to the side responsible."
   :law/so-what "The test looks at the reasons for the defense. Write them down when the claim is denied."
-  :law/source {:label "North Carolina Industrial Commission, G.S. 97-88.1" :url "https://www.ic.nc.gov/ncic/pages/statute/97-881.htm"}
-  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+  :law/source {:label "North Carolina G.S. 97-88.1" :url "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_97/GS_97-88.1.html"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :la-anti-indemnity
   :law/state "LA" :law/lines #{:cd :gl} :law/topic :contract-indemnity
@@ -396,11 +396,11 @@
 
  {:law/id :la-wc-fees
   :law/state "LA" :law/lines #{:wc} :law/topic :who-pays-the-other-side
-  :law/title "La. R.S. 23:1201(F), unreasonable denial" :law/when "From court decisions"
-  :law/says "An employer or insurer that doesn't pay comp benefits on time can owe penalties and the worker's attorney fees, unless it reasonably disputed the claim with facts or medical evidence. Courts read this penalty narrowly. We haven't read the current statute."
-  :law/so-what "Medical evidence in hand before the denial is the defense to the fee."
-  :law/source {:label "McCarroll v. Airport Shuttle, Louisiana Supreme Court (Justia)" :url "https://law.justia.com/cases/louisiana/supreme-court/2000/00cc1123-opn.html"}
-  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+  :law/title "La. R.S. 23:1201(F), late or refused payment" :law/when "Current"
+  :law/says "An employer or insurer that doesn't pay comp benefits on time owes a penalty plus reasonable attorney fees for each disputed claim, unless the claim was reasonably disputed or the delay was out of its control. Penalties are capped at $8,000 per hearing. The attorney fees aren't in that cap. Neither can be counted in setting premium rates."
+  :law/so-what "The penalty is capped and the fee isn't, so the other side's lawyer is the bigger risk. Have medical evidence before denying."
+  :law/source {:label "Louisiana R.S. 23:1201" :url "https://www.legis.la.gov/legis/Law.aspx?d=83428"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :wa-no-recoupment
   :law/state "WA" :law/lines #{:gl :cd} :law/topic :recoupment
@@ -424,7 +424,7 @@
   :law/says "A construction contract can't make one party cover another's sole negligence. When both are at fault, the promise is good only up to the first party's own share, and only if the contract says so expressly. Since 2012 the statute has named the duty and cost to defend."
   :law/so-what "Defense cost is supposed to follow each party's share of fault, so expect a fight over percentages."
   :law/source {:label "Washington Legislature, RCW 4.24.115" :url "https://lawfilesext.leg.wa.gov/Law/RCWPDF/RCW%20%20%204%20%20TITLE/RCW%20%20%204%20.%2024%20%20CHAPTER/RCW%20%20%204%20.%2024%20.115.pdf"}
-  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :ma-no-recoupment
   :law/state "MA" :law/lines #{:gl :cd} :law/topic :recoupment
@@ -444,11 +444,11 @@
 
  {:law/id :ma-anti-indemnity
   :law/state "MA" :law/lines #{:cd :gl} :law/topic :contract-indemnity
-  :law/title "M.G.L. c. 149, section 29C" :law/when "Text quoted in 2021"
+  :law/title "M.G.L. c. 149, section 29C" :law/when "Current"
   :law/says "A construction contract can't make a subcontractor indemnify anyone for injury or damage that the subcontractor, its employees, agents or own subcontractors didn't cause."
   :law/so-what "Causation decides who pays, so evidence on what each trade did is the first thing to organize."
-  :law/source {:label "D. Mass., No. 18-40197, quoting the statute (2021)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-mad-4_18-cv-40197/pdf/USCOURTS-mad-4_18-cv-40197-2.pdf"}
-  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+  :law/source {:label "Massachusetts General Laws, chapter 149, section 29C" :url "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section29C"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :sc-reservation
   :law/state "SC" :law/lines #{:cd :gl} :law/topic :who-pays-the-defense
@@ -480,7 +480,7 @@
   :law/says "A construction contract can't make one party indemnify another for damage caused solely by the other's negligence. A promise to cover your own negligence, total or partial, is fine."
   :law/so-what "Only sole-fault clauses fail, so most tenders to subcontractors still have to be answered."
   :law/source {:label "South Carolina Legislature, title 32, chapter 2" :url "https://www.scstatehouse.gov/code/t32c002.php"}
-  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :tn-wc-fees
   :law/state "TN" :law/lines #{:wc} :law/topic :who-pays-the-other-side
@@ -509,10 +509,10 @@
  {:law/id :va-wc-fees
   :law/state "VA" :law/lines #{:wc} :law/topic :who-pays-the-other-side
   :law/title "Va. Code 65.2-713, defending without grounds" :law/when "Current"
-  :law/says "If an employer or insurer defends a comp claim, or delays payment, without reasonable grounds, the Commission can charge it the whole cost of the proceeding, including the worker's attorney fee. Interest is added when the ground is delay."
+  :law/says "If an employer or insurer defends a comp claim, or delays payment, without reasonable grounds, the Commission can charge it the whole cost of the proceeding, including a reasonable attorney fee. Interest is added when the ground is delay. Asking for a hearing in bad faith costs up to a further 10% of the benefits owed."
   :law/so-what "Reasonableness is judged from what the employer knew, so the record of what it knew and when is the defense."
-  :law/source {:label "Virginia Code 65.2-713 (FindLaw)" :url "https://codes.findlaw.com/va/title-65-2-workers-compensation/va-code-sect-65-2-713/"}
-  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+  :law/source {:label "Code of Virginia 65.2-713" :url "https://law.lis.virginia.gov/vacode/title65.2/chapter7/section65.2-713/"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :oh-recoupment
   :law/state "OH" :law/lines #{:gl :cd} :law/topic :recoupment
@@ -524,11 +524,11 @@
 
  {:law/id :oh-anti-indemnity
   :law/state "OH" :law/lines #{:cd :gl} :law/topic :contract-indemnity
-  :law/title "Ohio Rev. Code 2305.31, construction indemnity" :law/when "Text quoted in 2023"
+  :law/title "Ohio Rev. Code 2305.31, construction indemnity" :law/when "In force since 1975"
   :law/says "A construction contract can't make the party hired to do the work indemnify the hiring party for damage caused by the hiring party's negligence. Buying insurance for your own protection is still allowed."
   :law/so-what "Each side usually pays for its own fault, so expect several defense firms on one project."
-  :law/source {:label "N.D. Ohio, No. 22-1108, quoting the statute (2023)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ohnd-3_22-cv-01108/pdf/USCOURTS-ohnd-3_22-cv-01108-0.pdf"}
-  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+  :law/source {:label "Ohio Revised Code 2305.31" :url "https://codes.ohio.gov/ohio-revised-code/section-2305.31"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :oh-faulty-work
   :law/state "OH" :law/lines #{:cd} :law/topic :who-pays-the-defense
@@ -620,11 +620,11 @@
 
  {:law/id :mn-anti-indemnity
   :law/state "MN" :law/lines #{:cd :gl} :law/topic :contract-indemnity
-  :law/title "Minn. Stat. 337.02, construction indemnity" :law/when "Text quoted in 2020"
-  :law/says "A construction indemnity clause is unenforceable except to the extent the harm came from the promising party's own wrongful act or breach. A law firm reports that from August 2013 contracts also can't require one party to insure another for the other's own negligence."
-  :law/so-what "Older projects may fall under the looser insurance rule, so check the contract date first."
-  :law/source {:label "D. Minn., No. 20-808, quoting the statute (2020)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-mnd-0_20-cv-00808/pdf/USCOURTS-mnd-0_20-cv-00808-0.pdf"}
-  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+  :law/title "Minn. Stat. 337.02 and 337.05" :law/when "2026 statutes"
+  :law/says "A construction indemnity clause is unenforceable except to the extent the harm came from the promising party's own wrongful act or breach. A contract also can't require one party to insure another for the other's own negligence, with exceptions such as project-specific and owner-controlled insurance. But if a promised policy has a deductible or self-insured retention, the promising party must cover it."
+  :law/so-what "The deductible rule can move early defense dollars to the subcontractor even where the indemnity clause fails."
+  :law/source {:label "Minnesota Statutes 337.05" :url "https://www.revisor.mn.gov/statutes/cite/337.05"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :or-anti-indemnity
   :law/state "OR" :law/lines #{:cd :gl} :law/topic :contract-indemnity
@@ -637,8 +637,8 @@
  {:law/id :or-wc-fees
   :law/state "OR" :law/lines #{:wc} :law/topic :who-pays-the-other-side
   :law/title "ORS 656.386, fees when a denial is overturned" :law/when "From excerpts; amended in 2025"
-  :law/says "When a worker finally beats a claim denial, the insurer's side pays a reasonable fee to the worker's attorney. That includes a denial withdrawn before the judge decides. A 2025 act, HB 2799, amended this section, and we haven't read the changes. Oregon also collects insurers' own defense legal costs every year, which few states do."
-  :law/so-what "Oregon and Florida are the two places we've found where a drop in comp defense cost could be seen in public data."
+  :law/says "When a worker finally beats a claim denial, the insurer's side pays a reasonable fee to the worker's attorney. That includes a denial withdrawn before the judge decides. A 2025 act, HB 2799, amended this section, and we haven't read the changes."
+  :law/so-what "Oregon publishes both sides' legal costs every year, so a drop in comp defense cost could be seen in public data, as in Florida."
   :law/source {:label "ORS 656.386 (public.law)" :url "https://oregon.public.law/statutes/ors_656.386"}
   :law/read :reported :law/checked "2026-12-23" :law/review :draft}
 
@@ -664,4 +664,12 @@
   :law/says "Outside highway contracts, a construction or design contract can't make one party indemnify another for the other's sole negligence or willful misconduct. A 2019 amendment says sole negligence doesn't include fault a party carries only through someone else."
   :law/so-what "Only the extreme clauses fail, so most tenders to subcontractors have to be answered."
   :law/source {:label "Indiana Code 26-2-5-1 (Legalfix)" :url "https://legalfix.com/statutes/state-codes/indiana/title-26/article-2/chapter-5/section-26-2-5-1"}
-  :law/read :reported :law/checked "2026-12-23" :law/review :draft}]
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :nv-sub-indemnity
+  :law/state "NV" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "NRS 40.693, subcontractors on homes" :law/when "Contracts from February 24, 2015"
+  :law/says "In residential construction, a subcontractor can't be made to indemnify or defend a builder for the builder's own negligence. A clause tied to the subcontractor's own work is still good, and the duty to defend starts when a defect notice points to that work. A builder that is an additional insured must first try to recover its defense cost under that policy."
+  :law/so-what "The order is set by law: the subcontractor's carrier first, then the subcontractor. Matching each defect to a trade early decides who gets the bill."
+  :law/source {:label "Nevada Revised Statutes 40.693" :url "https://www.leg.state.nv.us/NRS/NRS-040.html"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}]

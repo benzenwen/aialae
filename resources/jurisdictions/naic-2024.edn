@@ -63,4 +63,32 @@
   {:state "NV" :line :wc  :premium-k    494141 :losses 0.661 :lae 0.141 :page 222}
   {:state "AZ" :line :wc  :premium-k    883285 :losses 0.338 :lae 0.104 :page 221}
   {:state "CO" :line :wc  :premium-k   1088827 :losses 0.461 :lae 0.101 :page 221}
-  {:state "US" :line :wc  :premium-k  58515223 :losses 0.460 :lae 0.125 :page 222}]}
+  {:state "US" :line :wc  :premium-k  58515223 :losses 0.460 :lae 0.125 :page 222}
+  {:state "GA" :line :gl :premium-k 3307348 :losses 0.910 :lae 0.179 :page 217}
+  {:state "LA" :line :gl :premium-k 1515639 :losses 0.673 :lae 0.168 :page 217}
+  {:state "MA" :line :gl :premium-k 3398306 :losses 0.546 :lae 0.130 :page 217}
+  {:state "NJ" :line :gl :premium-k 4103718 :losses 0.660 :lae 0.156 :page 218}
+  {:state "NC" :line :gl :premium-k 2467888 :losses 0.589 :lae 0.120 :page 218}
+  {:state "OH" :line :gl :premium-k 2801831 :losses 0.645 :lae 0.130 :page 218}
+  {:state "SC" :line :gl :premium-k 1155862 :losses 0.871 :lae 0.178 :page 218}
+  {:state "TN" :line :gl :premium-k 1884191 :losses 0.615 :lae 0.114 :page 218}
+  {:state "VA" :line :gl :premium-k 2391545 :losses 0.657 :lae 0.114 :page 218}
+  {:state "WA" :line :gl :premium-k 2330547 :losses 0.880 :lae 0.173 :page 218}
+  {:state "GA" :line :cmp :premium-k 1753135 :losses 0.865 :lae 0.134 :page 207}
+  {:state "LA" :line :cmp :premium-k 831783 :losses 0.433 :lae 0.082 :page 207}
+  {:state "MA" :line :cmp :premium-k 1905416 :losses 0.372 :lae 0.074 :page 207}
+  {:state "NJ" :line :cmp :premium-k 2154472 :losses 0.437 :lae 0.106 :page 208}
+  {:state "NC" :line :cmp :premium-k 1545916 :losses 0.608 :lae 0.090 :page 208}
+  {:state "OH" :line :cmp :premium-k 1882376 :losses 0.442 :lae 0.076 :page 208}
+  {:state "SC" :line :cmp :premium-k 929187 :losses 0.692 :lae 0.119 :page 208}
+  {:state "TN" :line :cmp :premium-k 1237207 :losses 0.445 :lae 0.077 :page 208}
+  {:state "VA" :line :cmp :premium-k 1258213 :losses 0.421 :lae 0.077 :page 208}
+  {:state "WA" :line :cmp :premium-k 1305618 :losses 0.816 :lae 0.123 :page 208}
+  {:state "GA" :line :wc :premium-k 1869018 :losses 0.439 :lae 0.104 :page 221}
+  {:state "LA" :line :wc :premium-k 905986 :losses 0.456 :lae 0.108 :page 221}
+  {:state "MA" :line :wc :premium-k 1398920 :losses 0.487 :lae 0.096 :page 221}
+  {:state "NJ" :line :wc :premium-k 2653040 :losses 0.551 :lae 0.159 :page 222}
+  {:state "NC" :line :wc :premium-k 1573010 :losses 0.394 :lae 0.089 :page 222}
+  {:state "SC" :line :wc :premium-k 865999 :losses 0.520 :lae 0.136 :page 222}
+  {:state "TN" :line :wc :premium-k 852402 :losses 0.481 :lae 0.130 :page 222}
+  {:state "VA" :line :wc :premium-k 1015450 :losses 0.492 :lae 0.106 :page 222}]}
