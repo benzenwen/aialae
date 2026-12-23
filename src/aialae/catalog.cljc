@@ -34,3 +34,7 @@
 (def checked
   "States we searched for AI rules without finding one to list."
   (edn/read-string #?(:clj (text "content/states-checked.edn") :cljs (rc/inline "content/states-checked.edn"))))
+
+(def msos
+  "Outside money in insurance defense firms, and the day we last looked."
+  (edn/read-string #?(:clj (text "content/msos.edn") :cljs (rc/inline "content/msos.edn"))))

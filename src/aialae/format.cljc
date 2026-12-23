@@ -52,3 +52,14 @@
   shows that beside it."
   [unit x]
   (decimal (if (= :percent unit) (* 100 x) x) 2))
+
+(def ^:private months
+  ["January" "February" "March" "April" "May" "June" "July" "August" "September" "October" "November" "December"])
+
+(defn day
+  "\"2026-10-19\" -> \"October 19, 2026\", and \"2026-08\" -> \"August 2026\"."
+  [iso]
+  (let [[year month date] (str/split iso #"-")
+        plain #(str/replace % #"^0" "")
+        named (months (dec (parse-long (plain month))))]
+    (if date (str named " " (plain date) ", " year) (str named " " year))))

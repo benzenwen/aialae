@@ -154,6 +154,8 @@ pre{background:var(--wash);padding:16px 18px;overflow-x:auto;font:14.5px/1.6 ui-
 .next{margin-top:36px;font-size:27px}
 .states td:first-child{white-space:nowrap}
 .states{min-width:720px}
+.msos{min-width:820px}
+.state>h2+p{margin-top:16px}
 .state{margin-top:36px;scroll-margin-top:12px}
 .state>h2{margin:0;padding-bottom:10px;border-bottom:3px solid var(--rule);font-size:27px}
 .jumps{gap:0 20px;margin-top:8px}

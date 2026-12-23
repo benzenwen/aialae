@@ -148,7 +148,7 @@
     [:section
      [:h2 "Outside money, on both sides"]
      [:p "In most states only lawyers can own a law firm. Investors own a separate service company instead, called a management services organization, and the firm pays it for marketing, technology and administration. Atticor says its charges aren't a share of legal fees. It also lists California, Colorado, Illinois and South Carolina as places where recent laws or opinions restrict this kind of investment."]
-     [:p "Defense firms are trying the same structure. Wood Smith Henning & Berman announced one in October 2026 with " [:a {:href "https://www.charlesbank.com/news/wood-smith-henning-berman-announces-formation-of-mso-and-strategic-growth-investment-from-charlesbank-capital-partners/"} "money from Charlesbank"] ", partly to pay for technology. We've read only excerpts of that announcement. The two sides aren't in the same position, though. Carriers largely set what a defense firm can charge, so its investors can't count on fees growing with results."]]
+     [:p "Defense firms are trying the same structure. Wood Smith Henning & Berman announced one in October 2026 with " [:a {:href "https://www.charlesbank.com/news/wood-smith-henning-berman-announces-formation-of-mso-and-strategic-growth-investment-from-charlesbank-capital-partners/"} "money from Charlesbank"] ", partly to pay for technology. We've read only excerpts of that announcement. The two sides aren't in the same position, though. Carriers largely set what a defense firm can charge, so its investors can't count on fees growing with results. " [:page/link :defense-msos "See which defense firms are taking outside money"] "."]]
     [:section
      [:h2 "What nobody has shown yet"]
      [:ul
@@ -156,6 +156,31 @@
       [:li "How many extra clients bring new claims, and how many just change firms."]
       [:li "Whether these numbers hold beyond injury cases. The presentation doesn't cover construction defect, and it assumes a much lower share, about 19%, in workers' comp."]]
      [:p "This page explains how a business works. It isn't investment advice."]]]})
+
+(def defense-msos
+  "Words around the tracker. `aialae.views/msos-page` adds the entries."
+  {:title "Insurance defense MSO tracker"
+   :intro "In most states investors can't own a law firm. They can own the company that runs its technology, billing and hiring, called a management services organization, or MSO. Here is who has done that with insurance defense firms, and who is reported to be next."
+   :sections
+   [[:section
+     [:h2 "What it could mean for defense cost"]
+     [:p "This is our reading. We found no study of what these deals do to defense bills or results."]
+     [:ul
+      [:li "The firm pays the MSO a fee. That is the firm's overhead, so it shouldn't appear on a claim's bill. Carriers could still feel it when rates are negotiated."]
+      [:li "Carriers largely set what a defense firm can charge. Investors then need more volume, lower cost per case or a different kind of fee, and AI is part of all three."]
+      [:li "Under hourly billing, time saved is revenue lost. A firm with investors has more reason to ask for fixed fees. Try " [:page/link :savings-split "who keeps the savings"] " before agreeing to one."]]]
+    [:section
+     [:h2 "Questions for a carrier to ask"]
+     [:ul
+      [:li "Does anyone outside the firm share in its revenue, and how is the MSO's fee set?"]
+      [:li "Who at the MSO can see claim files?"]
+      [:li "Do the same investors own a business that sells to carriers, or one that works for claimants?"]
+      [:li "Will the lawyers on our files still be there in three years?"]]]
+    [:section
+     [:h2 "How we fill this in"]
+     [:p "The stage shown is the latest dated news we found. We call a deal announced or closed only when a party to it says so. We leave out plaintiffs' firms, which have " [:page/link :plaintiff-side "their own page"] ", and corporate firms."]
+     [:p "Houlihan Lokey, an investment bank, also says it is selling an insurance defense firm it calls Project Black Letter. It doesn't name the firm, so it isn't in the table."]
+     [:p "This page isn't investment advice, and being listed here says nothing about the quality of a firm's work."]]]})
 
 (def florida
   "The state page. `aialae.views/florida-page` adds the numbers and the rules

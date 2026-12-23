@@ -30,6 +30,7 @@ or subdomain, not a subfolder. The domain is set in the repository's Pages setti
 | `src/aialae/schema.cljc` | The shape of all the data. Start here. |
 | `resources/calculators/*.edn` | One file per calculator |
 | `resources/content/rules.edn` | Laws, cases, carrier rules and studies, each with a source |
+| `resources/content/msos.edn` | Outside money in insurance defense firms, as dated events with sources |
 | `resources/jurisdictions/*.edn` | ALAE by state: published figures, NAIC results and state rules |
 | `src/aialae/jurisdiction.cljc` | Splits defense cost out of the NAIC's combined claim expense. Its shapes are in `jurisdiction/schema.cljc`. |
 | `src/aialae/expr.cljc` | The formula language: value, unit check, readable form |
@@ -71,6 +72,13 @@ currently says that all of them are drafts, so change that note in
 
 `:rule/state` groups the page. `:rule/status` is only for a proposal or a dead
 bill, and it replaces the kind label, so neither is ever shown as law.
+
+## MSO tracker entries
+
+Add news as a new event at the end of an entry's `:mso/events`. The stage on the page
+is the stage of the latest event, so there is nothing else to update except `:checked`.
+`:event/from` says who the news comes from. The build refuses a deal marked `:announced`
+or `:closed` unless a party to it said so.
 
 ## State data
 

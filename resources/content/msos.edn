@@ -1,0 +1,80 @@
+;; Management services organizations (MSOs) that serve insurance defense firms,
+;; and defense firms reported to be seeking or taking outside money.
+;; An entry's stage is the stage of its latest event. See aialae.mso.
+;; :event/from  who says so. Only a filing, the parties' own :announcement or an
+;;              :on-record statement counts as confirmed.
+;; :event/read  :primary = we read the source itself, :reported = only excerpts.
+;; :mso/unknown says what isn't public. Write it even when it's embarrassing.
+{:checked "2026-12-23"
+ :entries
+ [{:mso/id :catalex
+   :mso/name "Catalex Network"
+   :mso/kind :platform
+   :mso/investor "Not named. 14 investors, $25 million"
+   :mso/size "Nearly 100 lawyers at two firms"
+   :mso/about "A company built to serve several independent defense firms. It says the partners keep owning and running their firms while it handles technology, finance, billing, hiring and other office work."
+   :mso/unknown "The names of its two firms, who its investors are, and the price of either deal."
+   :mso/events
+   [{:event/date "2025-06-23" :event/stage :funded :event/from :filing :event/read :primary
+     :event/says "Catalex Network Partners LLC, a Delaware company formed in 2025, told the SEC it had sold $25 million of interests to 14 investors, starting June 11, 2025. It set no upper limit on the offering. The notice lists Jeff Goldenhersh, Jesse Hamilton and Gary Beall as managing partners."
+     :event/source {:label "SEC Form D" :url "https://www.sec.gov/Archives/edgar/data/2073845/000207384525000002/primary_doc.xml"}}
+    {:event/date "2026-11-17" :event/stage :closed :event/from :announcement :event/read :reported
+     :event/says "Said it had closed its second law firm partnership, and that both came within eight months. It put the group at nearly 100 lawyers in more than eight states, with about $40 million in revenue."
+     :event/source {:label "Catalex, on Business Wire" :url "https://www.businesswire.com/news/home/20261117901109/en/Catalex-Network-Closes-Second-Partnership-Advancing-Platform-for-Insurance-Defense-Firms"}}]}
+
+  {:mso/id :wood-smith
+   :mso/name "Wood Smith Henning & Berman"
+   :mso/kind :firm
+   :mso/investor "Charlesbank Capital Partners"
+   :mso/size "More than 550 lawyers, 23 states"
+   :mso/about "One large defense firm with its own service company, WSHB Support Services. The money is meant to pay for growth and technology, including AI."
+   :mso/unknown "The price, how much of the service company Charlesbank holds, and what the firm pays it. The $700 million figure comes from press reports, and neither side has confirmed it."
+   :mso/events
+   [{:event/date "2026-08" :event/stage :letter :event/from :unnamed-sources :event/read :reported
+     :event/says "Reported to have signed a letter of intent with Charlesbank at a value of about $700 million. That is roughly 18 times the $38.2 million of adjusted 2025 earnings given in the report."
+     :event/source {:label "PitchBook, on Yahoo Finance" :url "https://finance.yahoo.com/small-business/articles/wood-smith-agrees-acquired-pe-220425696.html"}}
+    {:event/date "2026-10-19" :event/stage :announced :event/from :announcement :event/read :reported
+     :event/says "Announced the new service company and an investment in it from Charlesbank. The firm says its lawyers still own the practice and control client matters."
+     :event/source {:label "Charlesbank" :url "https://www.charlesbank.com/news/wood-smith-henning-berman-announces-formation-of-mso-and-strategic-growth-investment-from-charlesbank-capital-partners/"}}]}
+
+  {:mso/id :tyson-mendes
+   :mso/name "Tyson & Mendes"
+   :mso/kind :firm
+   :mso/investor "Aquiline Capital Partners, reported"
+   :mso/size "More than 250 lawyers, 22 states"
+   :mso/about "A defense firm based in San Diego. An investment is expected to go into a new service company, not the law firm."
+   :mso/unknown "Whether a final agreement has been signed. PitchBook says the firm and Aquiline declined to comment."
+   :mso/events
+   [{:event/date "2026-08-04" :event/stage :talks :event/from :on-record :event/read :reported
+     :event/says "Confirmed preliminary discussions about private equity investment through an MSO. It named no investor, price or timetable."
+     :event/source {:label "Legal News Feed" :url "https://legalnewsfeed.com/2026/08/04/tyson-mendes-llp-explores-private-equity-opportunities-to-drive-growth-and-innovation/"}}
+    {:event/date "2026-12-14" :event/stage :letter :event/from :unnamed-sources :event/read :reported
+     :event/says "Aquiline is reported to have signed a letter of intent to invest. One unnamed source put the value at 16 to 17 times earnings."
+     :event/source {:label "PitchBook" :url "https://pitchbook.com/news/articles/aquiline-joins-pe-legal-land-grab-with-tyson-mendes-deal"}}]}
+
+  {:mso/id :freeman-mathis
+   :mso/name "Freeman Mathis & Gary"
+   :mso/kind :firm
+   :mso/investor "Lightyear Capital, reported"
+   :mso/size "About 650 lawyers, 23 states"
+   :mso/about "A defense firm based in Atlanta. An investment is expected to go into a service company, with lawyers keeping the practice."
+   :mso/unknown "The price, the terms and whether anything has been signed."
+   :mso/events
+   [{:event/date "2026-10-21" :event/stage :looking :event/from :on-record :event/read :reported
+     :event/says "Managing partner Ben Mathis said the firm was considering outside funding for an MSO, to stay competitive on technology and talent."
+     :event/source {:label "The American Lawyer" :url "https://www.law.com/americanlawyer/2026/10/21/freeman-mathis--gary-eyeing-funding-options-amid-expected-pe-cash-infusion-into-defense-firms-/"}}
+    {:event/date "2026-12-21" :event/stage :talks :event/from :unnamed-sources :event/read :reported
+     :event/says "Reported to have picked Lightyear as its preferred investor, with talks at an advanced stage."
+     :event/source {:label "PitchBook" :url "https://pitchbook.com/news/articles/lightyear-nears-deal-to-back-freeman-mathis-gary-in-latest-pe-law-firm-push"}}]}
+
+  {:mso/id :kelley-kronenberg
+   :mso/name "Kelley Kronenberg"
+   :mso/kind :firm
+   :mso/investor "None named"
+   :mso/size "Not checked"
+   :mso/about "A defense firm that one investment bank names as being in the market."
+   :mso/unknown "Nearly everything. We found one mention, from a bank that advises on law firm sales, and nothing from the firm itself."
+   :mso/events
+   [{:event/date "2026-11-24" :event/stage :looking :event/from :adviser :event/read :primary
+     :event/says "Houlihan Lokey's fall report lists the firm among those \"currently in market\" and drawing investor interest. The date here is the file's, because the report gives only a season."
+     :event/source {:label "Houlihan Lokey, Fall 2026, page 3" :url "https://cdn.hl.com/pdf/2026/hl-law-firm-ma-update-fall-2026.pdf"}}]}]}
