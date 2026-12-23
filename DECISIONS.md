@@ -35,7 +35,7 @@ Judgment calls made while building the site, newest first. Each one can be rever
 - **Health-only AI laws are left out.** We saw no sign that they reach comp or liability claims.
 - **Discovery cases are in,** because they affect AI summaries sent to experts and claimants' chatbot use.
 - **Matching insurance bulletins are one entry.** About 28 states adopted roughly the same text. The exceptions are Illinois, Pennsylvania and Nevada.
-- **Many statutes were read as quoted in federal court opinions.** The source label names the opinion, and the entry says we read only reports of the law. A federal court's guess at state law is called a prediction.
+- **Many statutes were read as quoted in federal court opinions.** The source label names the opinion, and the entry says we read only reports of the law. A federal court's guess at state law is called a prediction. We took the states whose rules we could read or corroborate, so Connecticut, Minnesota and Indiana have one each.
 - **Washington and Ohio show no workers' comp cost.** Comp there runs through a state fund, so figures from the small private market would mislead.
 - **State pages are published before an attorney reviews them.** Each carries a draft notice and says whether we read the source or only a report about it.
 

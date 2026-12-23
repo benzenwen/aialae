@@ -519,8 +519,8 @@
   :law/title "United National v. SST Fitness, applied in 2022" :law/when "November 1, 2022"
   :law/says "Federal courts read Ohio law to let an insurer recover defense costs as an implied contract, if it clearly reserved the right in time and gave notice that it might ask for the money back. The rule comes from a 2002 federal appeals decision, repeated by a trial court in 2022. We found no Ohio Supreme Court ruling."
   :law/so-what "The opposite of Pennsylvania next door. For a contractor working in both states, which law governs the policy is worth a look first."
-  :law/source {:label "E.D. Mich., No. 19-11294, applying Ohio law" :url "https://www.govinfo.gov/content/pkg/USCOURTS-mied-2_19-cv-11294/pdf/USCOURTS-mied-2_19-cv-11294-3.pdf"}
-  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+  :law/source {:label "E.D. Mich., No. 19-11294, describing Ohio law" :url "https://www.govinfo.gov/content/pkg/USCOURTS-mied-2_19-cv-11294/pdf/USCOURTS-mied-2_19-cv-11294-3.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :oh-anti-indemnity
   :law/state "OH" :law/lines #{:cd :gl} :law/topic :contract-indemnity
@@ -536,4 +536,132 @@
   :law/says "The Ohio Supreme Court held that a claim for defective workmanship, by itself, isn't property damage caused by an occurrence under a general liability policy. Damage that follows from the work can still be covered. We read this in two federal opinions that apply it."
   :law/so-what "How the complaint describes the damage decides whether there is a funded defense."
   :law/source {:label "S.D. Ohio, No. 14-1676, applying Custom Agri (2016)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ohsd-2_14-cv-01676/pdf/USCOURTS-ohsd-2_14-cv-01676-2.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :mi-recoupment
+  :law/state "MI" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "Great American Fidelity v. Stout Risius Ross" :law/when "November 1, 2022"
+  :law/says "A federal trial court let an insurer recover the defense costs it paid after its duty to defend ended, though the policy didn't say so. The insurer had reserved the right, and accepting the defense on those terms worked as an agreement. The court noted that Michigan's Supreme Court hasn't decided the point. Commentators report that a federal appeals court affirmed in 2024."
+  :law/so-what "An insured that objects in writing may keep the money. An insurer that reserves late may lose it."
+  :law/source {:label "E.D. Mich., No. 19-11294" :url "https://www.govinfo.gov/content/pkg/USCOURTS-mied-2_19-cv-11294/pdf/USCOURTS-mied-2_19-cv-11294-3.pdf"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :mi-faulty-work
+  :law/state "MI" :law/lines #{:cd} :law/topic :who-pays-the-defense
+  :law/title "Skanska v. M.A.P. Mechanical, faulty work" :law/when "2020"
+  :law/says "The Michigan Supreme Court held that a subcontractor's faulty work, if the insured didn't intend it, can be an accident and so an occurrence under a general liability policy. It didn't decide whether defective work is itself property damage. We read this in a 2023 federal opinion that quotes the case."
+  :law/so-what "Michigan and Pennsylvania answer the first coverage question differently, so the same complaint can get a defense in one and not the other."
+  :law/source {:label "N.D. Ill., No. 20-992, quoting Skanska (2023)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_20-cv-00992/pdf/USCOURTS-ilnd-1_20-cv-00992-0.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :mi-anti-indemnity
+  :law/state "MI" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "Mich. Comp. Laws 691.991, construction indemnity" :law/when "Text quoted in 2018"
+  :law/says "A construction contract can't make one party indemnify another for the other's sole negligence. We read only subsection (1) as quoted by a court."
+  :law/so-what "Shared-fault tenders are still worth sending, and still have to be answered."
+  :law/source {:label "E.D. Mich., No. 17-13450, quoting the statute (2018)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-mied-2_17-cv-13450/pdf/USCOURTS-mied-2_17-cv-13450-0.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :mo-anti-indemnity
+  :law/state "MO" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "Spire Missouri v. USIC, construction indemnity" :law/when "September 1, 2021"
+  :law/says "Missouri voids a construction clause that makes one party indemnify another for the other's own negligence. A federal appeals court read construction work broadly enough to include marking buried gas lines, so a gas company that had settled dozens of explosion claims for about $75 million couldn't recover full indemnity from its contractor."
+  :law/so-what "Settle first and tender later is risky here. Who was at fault has to be shown, whatever the contract says."
+  :law/source {:label "Eighth Circuit, No. 20-1790" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ca8-20-01790/pdf/USCOURTS-ca8-20-01790-0.pdf"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :mo-recoupment
+  :law/state "MO" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "Ohio Casualty v. Eagle Mist, no settled answer" :law/when "December 16, 2022"
+  :law/says "A federal trial court noted that Missouri courts haven't decided whether an insurer can recover defense costs when there turns out to be no coverage. It refused repayment to insurers that had voluntarily defended someone their policy didn't cover for years."
+  :law/so-what "Check who is actually insured before the first defense bill is paid."
+  :law/source {:label "E.D. Mo., No. 19-2974" :url "https://www.govinfo.gov/content/pkg/USCOURTS-moed-4_19-cv-02974/pdf/USCOURTS-moed-4_19-cv-02974-4.pdf"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :md-no-recoupment
+  :law/state "MD" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "Explorer v. Nagel Farm Service" :law/when "June 30, 2025"
+  :law/says "A federal trial court refused to let an insurer recover defense costs from its insured. It followed a 2006 federal appeals decision, Perdue Farms v. Travelers, and found no Maryland case that says otherwise."
+  :law/so-what "Partly covered suits get a fully paid defense, with no split of the bill afterward."
+  :law/source {:label "D. Md., No. 24-1346" :url "https://www.govinfo.gov/content/pkg/USCOURTS-mdd-1_24-cv-01346/pdf/USCOURTS-mdd-1_24-cv-01346-0.pdf"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :md-anti-indemnity
+  :law/state "MD" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "Md. Courts code 5-401, indemnity and defense" :law/when "2023 text, quoted that year"
+  :law/says "A construction or design contract can't make one party indemnify another for the other's sole negligence. A separate paragraph says the same about paying to defend them. Maryland courts apply the rule only where that party is solely at fault."
+  :law/so-what "Few statutes we've read name defense cost on its own. In shared-fault cases the clause still moves the bill."
+  :law/source {:label "D. Md., No. 20-684, quoting the statute (2023)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-mdd-1_20-cv-00684/pdf/USCOURTS-mdd-1_20-cv-00684-0.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :ky-recoupment
+  :law/state "KY" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "National Trust v. Heaven Hill" :law/when "March 29, 2018"
+  :law/says "A federal trial court predicted that Kentucky would let an insurer seek its defense costs back if a court finds no coverage and the insurer expressly reserved that right. The insured doesn't have to have agreed. The court warned that not every reservation will be good enough."
+  :law/so-what "Say in the letter that defense costs may be claimed back, and send it at the start."
+  :law/source {:label "W.D. Ky., No. 14-394" :url "https://www.govinfo.gov/content/pkg/USCOURTS-kywd-3_14-cv-00394/pdf/USCOURTS-kywd-3_14-cv-00394-1.pdf"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :ky-anti-indemnity
+  :law/state "KY" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "K.R.S. 371.180(2), construction indemnity" :law/when "Text quoted in 2026"
+  :law/says "A construction services contract can't indemnify a contractor for its own negligence or its agents' and employees'. In 2026 a federal court was still working through whether a cap on liability, as opposed to an indemnity, falls under the same ban."
+  :law/so-what "Look at liability caps as well as indemnity clauses when working out who pays."
+  :law/source {:label "W.D. Ky., No. 24-174, quoting the statute (2026)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-kywd-5_24-cv-00174/pdf/USCOURTS-kywd-5_24-cv-00174-0.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :ct-anti-indemnity
+  :law/state "CT" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "Conn. Gen. Stat. 52-572k, construction indemnity" :law/when "Text quoted in 2023"
+  :law/says "A construction contract can't make one party indemnify another for the other's own negligence. The ban isn't limited to sole negligence."
+  :law/so-what "Each party tends to carry the defense of its own fault, so expect several defense firms on one project."
+  :law/source {:label "D. Conn., No. 21-1275, quoting the statute (2023)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ctd-3_21-cv-01275/pdf/USCOURTS-ctd-3_21-cv-01275-1.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :mn-anti-indemnity
+  :law/state "MN" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "Minn. Stat. 337.02, construction indemnity" :law/when "Text quoted in 2020"
+  :law/says "A construction indemnity clause is unenforceable except to the extent the harm came from the promising party's own wrongful act or breach. A law firm reports that from August 2013 contracts also can't require one party to insure another for the other's own negligence."
+  :law/so-what "Older projects may fall under the looser insurance rule, so check the contract date first."
+  :law/source {:label "D. Minn., No. 20-808, quoting the statute (2020)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-mnd-0_20-cv-00808/pdf/USCOURTS-mnd-0_20-cv-00808-0.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :or-anti-indemnity
+  :law/state "OR" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "ORS 30.140, construction indemnity" :law/when "Text quoted in 2007 and 2016"
+  :law/says "A construction agreement can't make a person, or that person's insurer, indemnify another for damage caused in whole or in part by the other's negligence. Indemnity to the extent of your own side's fault, including your subcontractors', is still allowed."
+  :law/so-what "The rule reaches insurers too, so additional insured tenders have to be sorted by fault."
+  :law/source {:label "D. Or., No. 15-192, discussing the statute (2016)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ord-3_15-cv-00192/pdf/USCOURTS-ord-3_15-cv-00192-0.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :or-wc-fees
+  :law/state "OR" :law/lines #{:wc} :law/topic :who-pays-the-other-side
+  :law/title "ORS 656.386, fees when a denial is overturned" :law/when "From excerpts; amended in 2025"
+  :law/says "When a worker finally beats a claim denial, the insurer's side pays a reasonable fee to the worker's attorney. That includes a denial withdrawn before the judge decides. A 2025 act, HB 2799, amended this section, and we haven't read the changes. Oregon also collects insurers' own defense legal costs every year, which few states do."
+  :law/so-what "Oregon and Florida are the two places we've found where a drop in comp defense cost could be seen in public data."
+  :law/source {:label "ORS 656.386 (public.law)" :url "https://oregon.public.law/statutes/ors_656.386"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :wi-duty-to-defend
+  :law/state "WI" :law/lines #{:gl :cd} :law/topic :who-pays-the-defense
+  :law/title "Choinsky v. Germantown School District" :law/when "2020"
+  :law/says "Wisconsin decides the duty to defend by comparing the complaint with the policy, with no outside evidence. If the insurer breaches that duty, a court can also make it pay what the insured spent proving coverage. In this case the Wisconsin Supreme Court found no breach, because the insurer took up the defense after its request to pause the case was denied."
+  :law/so-what "Asking a court to rule on coverage first is safer than refusing outright."
+  :law/source {:label "Wisconsin Supreme Court, No. 2018AP116 (Justia)" :url "https://law.justia.com/cases/wisconsin/supreme-court/2020/2018ap000116.html"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :wi-tort-limits
+  :law/state "WI" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "Wis. Stat. 895.447, limits on construction clauses" :law/when "2023 text"
+  :law/says "A construction contract can't limit or remove a party's liability for its own torts. Annotations say one court let an indemnity clause stand, and in 2019 the Wisconsin Supreme Court let a waiver of subrogation stand."
+  :law/so-what "This is weaker protection than it first looks. Indemnity clauses may still move the defense bill."
+  :law/source {:label "Wisconsin Statutes 895.447 (Justia)" :url "https://law.justia.com/codes/wisconsin/chapter-895/section-895-447/"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :in-anti-indemnity
+  :law/state "IN" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "Ind. Code 26-2-5-1, construction indemnity" :law/when "Current; amended in 2019"
+  :law/says "Outside highway contracts, a construction or design contract can't make one party indemnify another for the other's sole negligence or willful misconduct. A 2019 amendment says sole negligence doesn't include fault a party carries only through someone else."
+  :law/so-what "Only the extreme clauses fail, so most tenders to subcontractors have to be answered."
+  :law/source {:label "Indiana Code 26-2-5-1 (Legalfix)" :url "https://legalfix.com/statutes/state-codes/indiana/title-26/article-2/chapter-5/section-26-2-5-1"}
   :law/read :reported :law/checked "2026-12-23" :law/review :draft}]
