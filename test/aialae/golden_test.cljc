@@ -18,6 +18,25 @@
   (doseq [[id want] expected]
     (is (near? (env id) want) (str id " was " (env id) ", expected " want))))
 
+(deftest who-gains
+  ;; 100 h x $200 = $20,000 beside a $60,000 payment, so defense is 25%. 15 h saved = $3,000.
+  ;; Defense firm: half of 15 x $130 = $975 of labor moved, less $3,000 of fees and the $500 tool.
+  ;; Plaintiff's firm: $24,000 fee x 5.8% = $1,392.
+  (check (answers :who-gains {})
+         '{share 0.25 net-bill 3000 carrier 3000 defense -2525 plaintiff 1392 claimant 0 break-even 0.05})
+  ;; The payment rises $6,000. Fee on it $2,400, and 5.8% of the $26,400 fee is $1,531.20.
+  (check (answers :who-gains '{change "10"})
+         '{carrier -3000 carrier-loss 3000 defense -2525 plaintiff 3931.2 claimant 3600})
+  ;; A flat fee keeps the $3,000 with the firm, and the carrier pays for the tool.
+  (check (answers :who-gains '{kept "100" tool-billed "100"}) '{carrier -500 defense 975}))
+
+(deftest plaintiff-growth
+  ;; $11,954,000 of fees x 5.8% = $693,332. At $4,267 each, 162.486993 clients, 65% paid = 105.616546.
+  ;; A quarter are new claims: 26.404136 x $32,308 = $853,064.84, plus 31% x $20,000 each = $163,705.65.
+  (check (answers :plaintiff-growth {})
+         '{freed-money 693332 extra-signed 162.486993 extra-resolved 105.616546 growth 0.105617
+           new-claims 26.404136 payments 853064.84 defense-total 163705.65 total 1016770.48}))
+
 (deftest savings-split
   ;; 100 h × 50% × 40% = 20 h saved, less 5 h checking = 15. 85 h × $200 = $17,000.
   ;; Firm cost: 85 × $130 + half of 15 × $130 (idle time) + $150 tool = $12,175.
@@ -40,6 +59,10 @@
   (check (answers :settle-or-defend {})
          '{expected 90000 defense-after 49000 saved 11000 total-before 150000 total-after 139000
            drift 0.122222}))
+
+(deftest settle-or-defend-when-the-payment-moves
+  ;; The expected $90,000 falls 10% to $81,000, plus $49,000 of defense.
+  (check (answers :settle-or-defend '{shift "-10"}) '{expected-after 81000 total-after 130000 total-before 150000}))
 
 (deftest eroding-limits
   (check (answers :eroding-limits {})
@@ -102,3 +125,16 @@
           env   (:env (engine/run calc (update (engine/default-entry calc) :inputs merge typed {'review (str limit)})))]
       ;; A limit held at zero means no amount of checking pays.
       (or (zero? limit) (re-find #"[eE]" (str limit)) (near? (env 'net) 0)))))
+
+(defspec money-only-moves-between-the-four-sides 200
+  ;; Whatever the fee, the outcome or who buys the tool, the four changes add up
+  ;; to the labor each side stopped paying for, less the tool.
+  (prop/for-all [hours (gen/choose 1 2000) rate (gen/choose 50 900) cost (gen/choose 20 600)
+                 cut percent refill percent kept percent tool (gen/choose 0 9000) billed percent
+                 payment money change (gen/choose -100 100) fee percent freed percent]
+    (let [env (answers :who-gains
+                       (update-vals {'hours hours 'rate rate 'cost cost 'cut cut 'refill refill 'kept kept
+                                     'tool tool 'tool-billed billed 'payment payment 'change change
+                                     'fee fee 'freed freed} str))]
+      (near? (+ (env 'carrier) (env 'defense) (env 'plaintiff) (env 'claimant))
+             (- (+ (env 'labor-moved) (env 'freed-money)) tool)))))

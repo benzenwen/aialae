@@ -1,0 +1,49 @@
+# Decisions
+
+Judgment calls made while building the site, newest first. Each one can be reversed. If you disagree with one, [open an issue](https://github.com/benzenwen/aialae/issues).
+
+## 2026-12-23
+
+### The message
+
+- **The headline now points at the outcome.** It was "AI will cut defense hours. Who keeps the money?" It is now "AI will cut defense hours. The bigger money is in the outcome." Claims executives put defense at about a quarter of what a lawsuit costs, and they rank bad exposure analysis as their top complaint, with billing fifth. A site only about the fee would be arguing over the smaller part.
+- **The home page opens with "Who pays, who gains."** "Who keeps the savings" is still here, second in the list.
+- **The site stays neutral.** Each calculator shows what every side gains or loses, including the defense firm's lost fees. It doesn't argue for either side of the bar.
+
+### The calculators
+
+- **The payment doesn't change by default.** AI vendors say it raises settlements. We found no independent study, so the starting number is zero, and the page shows the size of change that would erase the saving.
+- **"Who pays, who gains" starts at $20,000 of defense beside a $60,000 payment.** The payment and 40% fee are one company's example of a litigated case. The defense figure was chosen to match the survey's 25/75 split. They're examples, not averages.
+- **Plaintiff firms start with 5.8% of fees freed.** That is Atticor's own estimate, and most of it is office work. It isn't a claim about lawyers' hours.
+- **Marketing cost starts at $4,267 a client, not $2,000.** Atticor's example uses $2,000, but the same presentation says its injury firms paid $4,267 in September 2026. The higher number brings in fewer claims, so it's the more cautious start.
+- **A quarter of extra cases are treated as new claims.** We made that number up. The page says so, and says that it matters most.
+- **"Defense savings against the settlement" has a new input** for a change in the expected payment, starting at zero.
+
+### Sources
+
+- **We cite Atticor's investor presentation, though its slides are marked confidential.** The company filed it with the SEC, so it's public. We use its facts, link to it and don't copy its slides. Every figure is attributed, because the presentation is unaudited and written to sell shares.
+- **We don't use its gap between settlements before and after a lawsuit as an effect of suing.** Bigger cases are likelier to reach a lawsuit.
+- **The evidence entry on who pays for AI now cites the 2026 CLM study itself,** which we read, instead of a report about it.
+
+### States
+
+- **Every state with at least one rule gets a page, made from the data.** Only Florida has words written for it. A short page that says what's missing seemed more useful than no page.
+- **The overview compares one number, workers' comp claim expense against losses.** One report gives it for many states under one definition. The other figures we have can't be compared fairly, so they stay on each state's page.
+- **Figures worked out from NAIC data appear only on the Florida page.** The NAIC reserves its rights over that data. A test keeps them off the other pages until the site's owner decides.
+- **AI rules cover all 50 states and D.C., searched at least once.** An entry has to be a binding rule, a live proposal, a bar opinion that affects billing, or a case that changes what a claims team should do. Ten states had nothing that qualified, so the overview lists them with what turned up.
+- **Most state entries rest on excerpts or articles.** 46 of the 47 AI entries added today are marked that way. Many official sites refuse automated reading, and we didn't use mirrors to get around them.
+- **Health-only AI laws are left out.** We saw no sign that they reach comp or liability claims.
+- **Discovery cases are in,** because they affect AI summaries sent to experts and claimants' chatbot use.
+- **Matching insurance bulletins are one entry.** About 28 states adopted roughly the same text. The exceptions are Illinois, Pennsylvania and Nevada.
+- **Many statutes were read as quoted in federal court opinions.** The source label names the opinion, and the entry says we read only reports of the law. A federal court's guess at state law is called a prediction. We took the states whose rules we could read or corroborate, so Connecticut, Minnesota and Indiana have one each.
+- **Washington and Ohio show no workers' comp cost.** Comp there runs through a state fund, so figures from the small private market would mislead.
+- **State pages are published before an attorney reviews them.** Each carries a draft notice and says whether we read the source or only a report about it.
+
+### The menu
+
+- **The three lines of business moved into a menu,** like the states, to make room for the page on plaintiff firms.
+
+### Not changed
+
+- The About page. The site's owner is writing it.
+- The zoom page, which is still in review.

@@ -34,7 +34,7 @@
                  :hours         (let [s (decimal size 1)] (str s (if (= "1" s) " hour" " hours")))
                  :months        (let [s (decimal size 1)] (str s (if (= "1" s) " month" " months")))
                  :percent       (str (decimal (* 100 size) 1) "%")
-                 (decimal size 2))
+                 (if (< size 100) (decimal size 2) (fixed size 0)))
           zero-ish? (not (re-find #"[1-9]" body))]
       (if (and (neg? x) (not zero-ish?)) (str "−" body) body))))
 

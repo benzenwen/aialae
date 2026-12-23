@@ -12,6 +12,8 @@
    :hint "Use 100% for an accepted workers' comp claim."}
   {:id award :label "What you'd pay if so" :unit :usd :default 150000 :min 0
    :hint "Indemnity, plus medical in workers' comp."}
+  {:id shift :label "Change in what you'd pay, with AI" :unit :percent :default 0 :min -1 :max 1
+   :hint "Better or worse exposure analysis shows up here. Use a minus sign for a drop."}
   {:id demand :label "What it would settle for today" :unit :usd :default 140000 :min 0}]
 
  :calc/formulas
@@ -19,7 +21,8 @@
   {:id defense-after :label "Defense cost with AI" :unit :usd :expr (+ (* defense (- 1 cut)) setup)}
   {:id saved :label "Defense cost saved" :unit :usd :expr (- defense defense-after)}
   {:id total-before :label "Cost to defend, before AI" :unit :usd :expr (+ defense expected)}
-  {:id total-after :label "Cost to defend, with AI" :unit :usd :expr (+ defense-after expected)}
+  {:id expected-after :label "Expected payment, with AI" :unit :usd :expr (* expected (+ 1 shift))}
+  {:id total-after :label "Cost to defend, with AI" :unit :usd :expr (+ defense-after expected-after)}
   {:id drift :label "Rise in expected payment that erases the savings" :unit :percent :expr (/ saved expected)}]
 
  :calc/conclusions

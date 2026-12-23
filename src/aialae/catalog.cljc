@@ -9,16 +9,20 @@
 
 (def calculators
   (mapv edn/read-string
-        #?(:clj  (map text ["calculators/savings-split.edn"
+        #?(:clj  (map text ["calculators/who-gains.edn"
+                            "calculators/savings-split.edn"
                             "calculators/matter-budget.edn"
                             "calculators/task-check.edn"
                             "calculators/settle-or-defend.edn"
+                            "calculators/plaintiff-growth.edn"
                             "calculators/defense-share.edn"
                             "calculators/eroding-limits.edn"])
-           :cljs [(rc/inline "calculators/savings-split.edn")
+           :cljs [(rc/inline "calculators/who-gains.edn")
+                  (rc/inline "calculators/savings-split.edn")
                   (rc/inline "calculators/matter-budget.edn")
                   (rc/inline "calculators/task-check.edn")
                   (rc/inline "calculators/settle-or-defend.edn")
+                  (rc/inline "calculators/plaintiff-growth.edn")
                   (rc/inline "calculators/defense-share.edn")
                   (rc/inline "calculators/eroding-limits.edn")])))
 
@@ -26,3 +30,7 @@
 
 (def rules
   (edn/read-string #?(:clj (text "content/rules.edn") :cljs (rc/inline "content/rules.edn"))))
+
+(def checked
+  "States we searched for AI rules without finding one to list."
+  (edn/read-string #?(:clj (text "content/states-checked.edn") :cljs (rc/inline "content/states-checked.edn"))))

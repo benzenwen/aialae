@@ -1,0 +1,14 @@
+;; States searched on 2026-12-23 with no entry of their own, and what turned up.
+;; "Nothing found" means our searches found nothing, not that nothing exists.
+{:checked "2026-12-23"
+ :states
+ {"DE" "No statewide filing rule found. Some judges have ordered AI certificates in single cases."
+  "IA" "No rule for filers found. A court rule on judges' own AI use starts January 1, 2027. A 2026 law on AI in utilization review is about health coverage."
+  "ME" "No court rule on AI found. Sources conflict on whether there's a bar opinion."
+  "MI" "No state court rule found. A federal rule for E.D. Michigan was proposed, not adopted."
+  "MN" "No court rule found. The courts' own FAQ says disclosure isn't required."
+  "NH" "No filing rule or formal ethics opinion found."
+  "SD" "No court rule or bar opinion found."
+  "UT" "No rule for lawyers' filings and no formal ethics opinion found."
+  "VT" "No AI-specific court rule found."
+  "WY" "No state court rule found. The federal district court's order bans made-up citations."}}
