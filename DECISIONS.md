@@ -48,7 +48,7 @@ Judgment calls made while building the site, newest first. Each one can be rever
 - **A deal counts as announced or closed only on the word of a party to it.** News from unnamed sources or a banker is labeled "reported" in the table, and a test enforces the rule.
 - **Firms only reported to be looking for money are listed.** That's useful to carriers, but it's softer news, so each entry says what isn't public. Kelley Kronenberg rests on one bank's report.
 - **Wood Smith's $700 million value is shown as reported.** Neither side has confirmed it.
-- **Most entries rest on search excerpts.** We read Catalex's SEC filing and Houlihan Lokey's report. The news sites and press releases couldn't be opened, and the page says so entry by entry.
+- **Five of the nine news items rest on search excerpts.** Business Wire, PitchBook, Yahoo Finance and Law.com couldn't be read from here. The page says so item by item.
 
 ### The menu
 

@@ -12,7 +12,7 @@
    :mso/kind :platform
    :mso/investor "Not named. 14 investors, $25 million"
    :mso/size "Nearly 100 lawyers at two firms"
-   :mso/about "A company built to serve several independent defense firms. It says the partners keep owning and running their firms while it handles technology, finance, billing, hiring and other office work."
+   :mso/about "A company built to serve several independent defense firms. It says it is backed by private capital, and that partners keep control of their practice and brand while it handles finance, billing, recruiting and technology. Its website names Britt Gary and Jeff Goldenhersh as co-founders."
    :mso/unknown "The names of its two firms, who its investors are, and the price of either deal."
    :mso/events
    [{:event/date "2025-06-23" :event/stage :funded :event/from :filing :event/read :primary
@@ -33,8 +33,8 @@
    [{:event/date "2026-08" :event/stage :letter :event/from :unnamed-sources :event/read :reported
      :event/says "Reported to have signed a letter of intent with Charlesbank at a value of about $700 million. That is roughly 18 times the $38.2 million of adjusted 2025 earnings given in the report."
      :event/source {:label "PitchBook, on Yahoo Finance" :url "https://finance.yahoo.com/small-business/articles/wood-smith-agrees-acquired-pe-220425696.html"}}
-    {:event/date "2026-10-19" :event/stage :announced :event/from :announcement :event/read :reported
-     :event/says "Announced the new service company and an investment in it from Charlesbank. The firm says its lawyers still own the practice and control client matters."
+    {:event/date "2026-10-19" :event/stage :announced :event/from :announcement :event/read :primary
+     :event/says "Announced the new service company and an investment in it from Charlesbank. The firm says it stays independent and its lawyers keep sole authority over the practice of law and client matters. The terms weren't disclosed."
      :event/source {:label "Charlesbank" :url "https://www.charlesbank.com/news/wood-smith-henning-berman-announces-formation-of-mso-and-strategic-growth-investment-from-charlesbank-capital-partners/"}}]}
 
   {:mso/id :tyson-mendes
@@ -45,9 +45,9 @@
    :mso/about "A defense firm based in San Diego. An investment is expected to go into a new service company, not the law firm."
    :mso/unknown "Whether a final agreement has been signed. PitchBook says the firm and Aquiline declined to comment."
    :mso/events
-   [{:event/date "2026-08-04" :event/stage :talks :event/from :on-record :event/read :reported
-     :event/says "Confirmed preliminary discussions about private equity investment through an MSO. It named no investor, price or timetable."
-     :event/source {:label "Legal News Feed" :url "https://legalnewsfeed.com/2026/08/04/tyson-mendes-llp-explores-private-equity-opportunities-to-drive-growth-and-innovation/"}}
+   [{:event/date "2026-08-04" :event/stage :talks :event/from :on-record :event/read :primary
+     :event/says "Confirmed preliminary discussions about private equity investment through an MSO. The article names no investor, price or timetable."
+     :event/source {:label "Legal News Feed, citing Law360" :url "https://legalnewsfeed.com/2026/08/04/tyson-mendes-llp-explores-private-equity-opportunities-to-drive-growth-and-innovation/"}}
     {:event/date "2026-12-14" :event/stage :letter :event/from :unnamed-sources :event/read :reported
      :event/says "Aquiline is reported to have signed a letter of intent to invest. One unnamed source put the value at 16 to 17 times earnings."
      :event/source {:label "PitchBook" :url "https://pitchbook.com/news/articles/aquiline-joins-pe-legal-land-grab-with-tyson-mendes-deal"}}]}
