@@ -87,10 +87,16 @@
       (doseq [rule catalog/rules :when (= state (:rule/state rule))]
         (is (str/includes? page (str "id=\"rule-" (name (:rule/id rule)) "\"")) (:rule/id rule))))))
 
-(deftest only-florida-shows-a-number-made-from-naic-data
-  ;; The site owner is still deciding how to use the NAIC's figures. Until then, no other page may.
-  (doseq [[path page] html :when (not= "/states/florida/" path)]
-    (is (not (str/includes? page "warns against drawing conclusions from one year")) path)))
+(deftest naic-numbers-show-only-where-agreed-and-never-without-the-warning
+  ;; Florida first, then ten more on 2026-12-23. The other rows in the file stay off the site.
+  (let [agreed #{"FL" "GA" "LA" "MA" "NC" "NJ" "OH" "SC" "TN" "VA" "WA"}
+        slug   (into {} (map (juxt :state #(str "/states/" (name (:id %)) "/"))) views/state-pages)
+        times  (fn [s page] (dec (count (str/split page (re-pattern (java.util.regex.Pattern/quote s)) -1))))
+        {:keys [source disclaimer]} jurisdiction/naic]
+    (is (= (set (map slug agreed))
+           (set (for [[path page] html :when (str/includes? page (:url source))] path))))
+    (doseq [[path page] html]
+      (is (= (times (:url source) page) (times (str/replace disclaimer "'" "&apos;") page)) path))))
 
 (deftest searched-states-are-valid-and-listed
   (is (m/validate schema/Checked catalog/checked))

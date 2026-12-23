@@ -29,13 +29,16 @@ Judgment calls made while building the site, newest first. Each one can be rever
 
 - **Every state with at least one rule gets a page, made from the data.** Only Florida has words written for it. A short page that says what's missing seemed more useful than no page.
 - **The overview compares one number, workers' comp claim expense against losses.** One report gives it for many states under one definition. The other figures we have can't be compared fairly, so they stay on each state's page.
-- **Figures worked out from NAIC data appear only on the Florida page.** The NAIC reserves its rights over that data. A test keeps them off the other pages until the site's owner decides.
+- **Estimates from NAIC data appear for Florida and ten more states** (Georgia, Louisiana, Massachusetts, New Jersey, North Carolina, Ohio, South Carolina, Tennessee, Virginia and Washington). The site's owner chose to publish them with the NAIC's warning beside each one. The NAIC reserves its rights over the data. A test keeps the warning attached and keeps other states' estimates off the site.
+- **They aren't in the overview table.** They measure defense cost, while the table compares all claim expense. Side by side they would mislead.
 - **AI rules cover all 50 states and D.C., searched at least once.** An entry has to be a binding rule, a live proposal, a bar opinion that affects billing, or a case that changes what a claims team should do. Ten states had nothing that qualified, so the overview lists them with what turned up.
-- **Most state entries rest on excerpts or articles.** 46 of the 47 AI entries added today are marked that way. Many official sites refuse automated reading, and we didn't use mirrors to get around them.
+- **Most state entries rest on excerpts or articles.** 41 of the 48 AI entries added or changed today are marked that way. Many official sites refuse automated reading, and we didn't use mirrors to get around them.
 - **Health-only AI laws are left out.** We saw no sign that they reach comp or liability claims.
 - **Discovery cases are in,** because they affect AI summaries sent to experts and claimants' chatbot use.
 - **Matching insurance bulletins are one entry.** About 28 states adopted roughly the same text. The exceptions are Illinois, Pennsylvania and Nevada.
 - **Many statutes were read as quoted in federal court opinions.** The source label names the opinion, and the entry says we read only reports of the law. A federal court's guess at state law is called a prediction. We took the states whose rules we could read or corroborate, so Connecticut, Minnesota and Indiana have one each.
+- **An entry counts as read when we read the law itself,** even if one sentence rests on a report. The entry says which.
+- **Oregon's "defense legal costs" are filed as defense lawyers' fees,** because the state contrasts them with claimants' fees. They may include other legal costs.
 - **Washington and Ohio show no workers' comp cost.** Comp there runs through a state fund, so figures from the small private market would mislead.
 - **State pages are published before an attorney reviews them.** Each carries a draft notice and says whether we read the source or only a report about it.
 

@@ -365,27 +365,46 @@
    [:td what] [:td [:strong amount]]
    [:td counts " " [:a {:href (:url source)} (:label source)] "."]])
 
+(def ^:private naic-shown
+  "States whose NAIC estimates the site's owner has agreed to publish."
+  #{"FL" "GA" "LA" "MA" "NC" "NJ" "OH" "SC" "TN" "VA" "WA"})
+
+(def ^:private naic-lines
+  [[:wc "Workers' comp" "Our estimate."]
+   [:gl "General liability" "Our estimate, and the least certain number here. The line also holds umbrella, D&O, E&O and cyber."]
+   [:cmp "Business package policy" "Our estimate. It covers property and liability claims together."]])
+
+(defn- naic-rows
+  "Defense cost worked out from the NAIC's report. Its warning goes with every number."
+  [state wanted]
+  (when (naic-shown state)
+    (let [{:keys [year disclaimer source] :as naic} jurisdiction/naic]
+      (for [[line what caution] naic-lines
+            :let [share (:of-losses (jurisdiction/defense-cost-in naic state line))]
+            :when (and share (wanted line))]
+        [(str what " defense cost against losses, " year)
+         (str "About " (fmt/number :percent (/ (Math/round (* 100.0 share)) 100.0)))
+         (str caution " " disclaimer)
+         source]))))
+
+(defn- cost-table [rows]
+  [:div.scroll
+   [:table.reading
+    [:thead [:tr [:th "What"] [:th "Amount"] [:th "Read this first"]]]
+    [:tbody (map figure-row rows)]]])
+
 (defn- florida-costs
   "Florida's numbers. Every amount comes from the state data, none from prose."
   []
-  (let [figure  (into {} (map (juxt :figure/id identity)) jurisdiction/figures)
-        row     (fn [id what]
-                  (let [{:figure/keys [value unit caution source period]} (figure id)]
-                    [(str what ", " period) (fmt/number unit value) caution source]))
-        naic    jurisdiction/naic
-        gl      (:of-losses (jurisdiction/defense-cost-in naic "FL" :gl))]
-    [:div.scroll
-     [:table.reading
-      [:thead [:tr [:th "What"] [:th "Amount"] [:th "Read this first"]]]
-      [:tbody
-       (map figure-row
-            [(row :fl-wc-defense-fees "Workers' comp defense lawyers' fees")
-             (row :fl-wc-claimant-fees "Workers' comp claimants' lawyers' fees")
-             (row :fl-wc-dcc "Workers' comp defense cost against losses")
-             [(str "General liability defense cost against losses, " (:year naic))
-              (str "About " (fmt/number :percent (/ (Math/round (* 100.0 gl)) 100.0)))
-              (str "Our estimate, and the least certain number here. The line also holds umbrella, D&O, E&O and cyber. " (:disclaimer naic))
-              (:source naic)]])]]]))
+  (let [figure (into {} (map (juxt :figure/id identity)) jurisdiction/figures)
+        row    (fn [id what]
+                 (let [{:figure/keys [value unit caution source period]} (figure id)]
+                   [(str what ", " period) (fmt/number unit value) caution source]))]
+    (cost-table
+     (concat [(row :fl-wc-defense-fees "Workers' comp defense lawyers' fees")
+              (row :fl-wc-claimant-fees "Workers' comp claimants' lawyers' fees")
+              (row :fl-wc-dcc "Workers' comp defense cost against losses")]
+             (naic-rows "FL" #{:gl})))))
 
 (defn- laws-in [state] (filter #(= state (:law/state %)) jurisdiction/laws))
 (defn- rules-in [state] (filter #(= state (:rule/state %)) catalog/rules))
@@ -410,13 +429,11 @@
        " " (measure-names [measure definition] "defense cost") ", " period))
 
 (defn- state-costs [state]
-  (if-let [figures (seq (filter #(= state (:figure/state %)) jurisdiction/figures))]
-    [:div.scroll
-     [:table.reading
-      [:thead [:tr [:th "What"] [:th "Amount"] [:th "Read this first"]]]
-      [:tbody
-       (for [{:figure/keys [value unit caution source] :as figure} figures]
-         (figure-row [(figure-name figure) (fmt/number unit value) caution source]))]]]
+  (if-let [rows (seq (concat (for [{:figure/keys [value unit caution source] :as figure} jurisdiction/figures
+                                   :when (= state (:figure/state figure))]
+                               [(figure-name figure) (fmt/number unit value) caution source])
+                             (naic-rows state #{:wc :gl :cmp})))]
+    (cost-table rows)
     [:p "We don't have a cost figure for this state yet."]))
 
 (defn- state-page
@@ -466,7 +483,7 @@
                                 "Not yet"))]]
             [:tr {:replicant/key (name id)}
              [:td [:strong (link ctx id nav)]]
-             [:td (if-let [f (wc-alae state)] (fmt/number :percent (:figure/value f)) "Not yet")]
+             [:td (if-let [f (wc-alae state)] (fmt/number :percent (:figure/value f)) (if (seq (naic-rows state #{:wc})) "Estimate on its page" "Not yet"))]
              [:td (found (laws-in state) :law/title)]
              [:td (found (rules-in state) :rule/title)]])]]]
        [:p.source "The report puts the median state at " (fmt/number :percent value) ". Its state figures come from a small map, and some states aren't on it. Source: "

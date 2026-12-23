@@ -384,10 +384,10 @@
   :rule/kind :law
   :rule/where "Illinois Workers' Compensation Commission"
   :rule/when "Notice of April 16, 2025"
-  :rule/says "The Commission's notice reportedly prohibits any AI device or software during status calls, pre-trials, trials, review conferences and oral arguments. A lawyer or party found using one is removed from the proceeding at once. As reported, it covers conduct in the proceeding. We found no Commission rule on using AI to prepare a brief. We also found nothing withdrawing the notice, but couldn't confirm it's still posted."
+  :rule/says "The notice strictly prohibits any AI device or software during status calls, pre-trials, trials, review conferences and oral arguments. Anyone found using one, lawyer or not, is immediately removed. It covers conduct in the proceeding and says nothing about using AI to prepare a brief. We didn't find a later notice withdrawing it."
   :rule/so-what "An AI notetaker or live transcript tool can get defense counsel removed from a hearing. Turn them off, and don't plan on AI hearing summaries to cut reporting time in Illinois comp."
   :rule/source {:label "Commission notice on AI and recording devices" :url "https://iwcc.illinois.gov/content/dam/soi/en/web/iwcc/documents/public-notices/USE%20of%20AI%20and%20Recording%20Devices%20Prohibited.pdf"}
-  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+  :rule/read :primary :rule/checked "2026-12-23" :rule/review :draft}
 
  {:rule/id :il-court-policy
   :rule/state "IL"
@@ -417,10 +417,10 @@
   :rule/kind :law
   :rule/where "Pennsylvania state courts"
   :rule/when "Comments closed November 24, 2026"
-  :rule/says "A Supreme Court advisory committee published a proposal in October 2026. Anyone who uses generative AI in a filing would certify that they checked it: that the authorities exist, the quotes and summaries are right and the facts are in the record. Sanctions would run from a reprimand to dismissal. The committee can still revise it, and the justices haven't voted. Some counties, including Butler, already have their own AI rules."
-  :rule/so-what "Nothing to do statewide yet. Check the county's local rules now, and expect a certificate on every AI-assisted filing if this passes."
-  :rule/source {:label "Spotlight PA, November 2026" :url "https://www.spotlightpa.org/news/2026/11/pennsylvania-supreme-court-ai-verification-rule-justice-system/"}
-  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+  :rule/says "An advisory committee to the Supreme Court is considering this notice. Filers would confirm that authorities exist, quotes appear in the source, summaries are supported and facts are in the record. They would certify compliance in all documents they submit, on a form or in the filing. Sanctions range from a reprimand to dismissal, and include costs and attorneys' fees. The committee's report says two counties require disclosure of AI use, two require an affidavit with every filing and one has a certification rule."
+  :rule/so-what "Nothing to do statewide yet. Its list of courts doesn't mention workers' comp judges. Check the county's local rules now."
+  :rule/source {:label "Pennsylvania Bulletin, October 24, 2026" :url "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-43/56-43.pdf"}
+  :rule/read :primary :rule/checked "2026-12-23" :rule/review :draft}
 
  {:rule/id :pa-joint-2024-200
   :rule/state "PA"
@@ -494,10 +494,10 @@
   :rule/kind :law
   :rule/where "Colorado"
   :rule/when "Starts January 1, 2027"
-  :rule/says "It replaces Colorado's earlier AI act. It covers automated tools that materially influence important decisions about people, insurance included, with notice, an explanation after an adverse outcome, correction of wrong data and human review. Law firm summaries say an insurer subject to Colorado's insurance statute on algorithms and outside data (section 10-3-1104.9) is treated as compliant for its insurance business. We haven't read the bill."
-  :rule/so-what "Most carriers may fall under the insurance statute instead. Ask counsel whether that covers your line, and whether it reaches a third-party administrator or claims vendor."
-  :rule/source {:label "Crowell on SB 26-189" :url "https://www.crowell.com/en/insights/client-alerts/colorado-hits-reset-on-ai-regulation-sb-26-189-repeals-and-reenacts-the-colorado-ai-act"}
-  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+  :rule/says "The act covers automated tools that materially influence important decisions about people, and it names insurance claims adjudication. It requires notice, an explanation after an adverse outcome, a way to correct wrong data and human review. An insurer, or an affiliate, that is subject to Colorado's insurance statute on algorithms and outside data (section 10-3-1104.9) counts as complying for its insurance business. An insurer outside that statute must give notice and disclosure. We read the definitions and the insurer section of the signed act, not all of it."
+  :rule/so-what "Most carriers will look to the insurance statute first. The insurer section names insurers and their affiliates, not independent administrators or vendors, so ask counsel where a third-party administrator stands."
+  :rule/source {:label "SB 26-189, signed act" :url "https://leg.colorado.gov/bill_files/116489/download"}
+  :rule/read :primary :rule/checked "2026-12-23" :rule/review :draft}
 
  {:rule/id :nj-amtrust
   :rule/state "NJ"
@@ -560,10 +560,10 @@
   :rule/kind :law
   :rule/where "Washington insurance claims"
   :rule/when "Since October 18, 2026"
-  :rule/says "The Insurance Commissioner's rule (WSR 26-17-089) reportedly says a reasonable investigation may not rely solely on a database, and that includes estimating software. If an insurer used software or benchmarks to set prices or labor rates, it must say on request when and where the data came from. The Commissioner's filing mentions the move to AI and photo-based adjusting. We saw excerpts of the rule, not the full text."
-  :rule/so-what "This is one of the few rules here that reaches property and casualty claims handling directly. Keep a person's investigation in the file, because a software-only estimate can now support an unfair claims argument."
+  :rule/says "A reasonable investigation may not rely solely on a database, and that includes estimating software and benchmarks (WAC 284-30-330). If an insurer uses them for material or labor prices, it must tell a claimant who asks when and where the data was collected and which businesses supplied it. Insurers are responsible for the accuracy of evaluations made on their behalf (284-30-380). The Commissioner's stated reasons include the move to AI and photo-based adjusting. We read these sections, not all 15 that changed."
+  :rule/so-what "This is one of the few rules here that reaches property and casualty claims handling directly, and it covers third-party claimants too. Keep a person's investigation in the file, and expect to answer for a vendor's software."
   :rule/source {:label "Washington State Register 26-17-089" :url "https://lawfilesext.leg.wa.gov/law/wsr/2026/17/26-17-089.htm"}
-  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+  :rule/read :primary :rule/checked "2026-12-23" :rule/review :draft}
 
  {:rule/id :wa-advisory-202505
   :rule/state "WA"
@@ -604,10 +604,10 @@
   :rule/kind :law
   :rule/where "Louisiana civil courts"
   :rule/when "Since August 1, 2025"
-  :rule/says "Article 371 of the Code of Civil Procedure reportedly now makes a lawyer use reasonable diligence to verify that evidence is authentic before offering it. A party who knows, or has reason to know, that its evidence was made or altered by AI must say so before trial. Violations can be contempt. Demonstrative exhibits are exempt."
+  :rule/says "Article 371 of the Code of Civil Procedure now requires a lawyer to use reasonable diligence to verify that evidence is authentic before offering it. Offering evidence the lawyer knew or should have known was false or artificially manipulated, without saying so, is a violation. A party that suspects the other side's exhibits must raise it at the pretrial conference or hearing. A party that knows, or has reason to know, that its own were falsified, by AI or otherwise, must disclose it. Demonstrative exhibits are exempt from the pretrial steps."
   :rule/so-what "Add an authenticity check for photos, video, estimates and records on both sides. A suspicion about the other side's evidence has to be raised before trial."
-  :rule/source {:label "Mondaq on Act 250" :url "https://www.mondaq.com/unitedstates/new-technology/1656204/ai-meets-the-courtroom-louisiana-sets-ground-rules-for-artificial-evidence"}
-  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+  :rule/source {:label "Act 250 of 2025 (HB 178), enrolled" :url "https://www.legis.la.gov/legis/ViewDocument.aspx?d=1425558"}
+  :rule/read :primary :rule/checked "2026-12-23" :rule/review :draft}
 
  {:rule/id :md-rule-1-311
   :rule/state "MD" :rule/status :proposed
@@ -871,4 +871,15 @@
   :rule/says "Rule 46.5 reportedly makes a signature certify that a person checked the authorities, quotations and legal analysis, whether or not AI was used. It doesn't require disclosure. Sanctions can reach the lawyer, the client or both, and can include dismissal of the appeal. An earlier draft covered only AI-assisted filings."
   :rule/so-what "The client can be sanctioned too. For a carrier, that's a reason to ask appellate counsel how citations are checked."
   :rule/source {:label "Brownstein on the Tenth Circuit's rule" :url "https://www.bhfs.com/insight/tenth-circuit-latest-court-to-require-ai-certification/"}
-  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}]
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :nj-a5494
+  :rule/state "NJ" :rule/status :proposed
+  :rule/title "Proposed: New Jersey bill on AI claim denials (A5494)"
+  :rule/kind :law
+  :rule/where "New Jersey"
+  :rule/when "Introduced September 14, 2026"
+  :rule/says "An insurer couldn't use AI to make the final decision to deny a claim under an auto, homeowners or flood policy. The penalty would be up to $5,000 per violation. The sponsor's statement says an adjuster or investigator would review denials, though the operative text only bars AI from making the final decision. It was sent to a second Assembly committee on November 16, 2026. We found no vote by either house."
+  :rule/so-what "It wouldn't reach workers' comp or general liability as written. For auto, homeowners and flood, a record of who made the final decision would matter."
+  :rule/source {:label "A5494 as introduced" :url "https://pub.njleg.gov/Bills/2026/A5500/5494_I1.HTM"}
+  :rule/read :primary :rule/checked "2026-12-23" :rule/review :draft}]
