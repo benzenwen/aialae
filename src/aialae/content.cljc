@@ -50,7 +50,7 @@
     [:section
      [:h2 "What to watch"]
      [:ul
-      [:li "The Appeals Board has already gone after a defense petition with invented citations. See " [:page/link :rules "the rules page"] "."]
+      [:li "The Appeals Board has already sanctioned a defense lawyer and firm over citations an AI tool invented. See " [:page/link :rules "the rules page"] "."]
       [:li "California's rate analysis counts medical-legal evaluations as medical, not ALAE. Check that your program does the same before comparing numbers."]
       [:li "Records hold sensitive health information. Check where the tool sends it."]]]
     [:section

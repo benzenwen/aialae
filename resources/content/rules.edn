@@ -2,17 +2,91 @@
 ;; :rule/read   :primary  = we read the source itself
 ;;              :reported = we read reports or excerpts, not the source
 ;; :rule/review stays :draft until an attorney has checked the entry.
-[{:rule/id :ca-sb-574
-  :rule/title "SB 574, lawyers' use of generative AI"
+;; :rule/state  is the state a rule belongs to. "US" is national, federal or
+;;              not tied to one state.
+;; :rule/status is only for things that aren't rules: a :proposed one, or a bill
+;;              that :died. Leave it out otherwise.
+[;; --- Florida ---
+ {:rule/id :fl-rule-2-515
+  :rule/state "FL"
+  :rule/title "Florida's rule on citations in court filings"
   :rule/kind :law
-  :rule/where "California"
-  :rule/when "Starts January 1, 2027"
-  :rule/says "Signed September 30, 2026. A lawyer responsible for a court filing must personally verify every citation in it, whoever or whatever found it. Lawyers can't delegate the practice of law to generative AI, must take reasonable steps to check its output, and must keep confidential information out of systems without proper access limits. Law firm summaries also describe a duty to tell the court when generative AI was used."
-  :rule/so-what "Citation checking becomes a fixed cost of every filing. Budget for it instead of counting it as time AI will save. The reported text speaks of papers filed in court, so ask counsel how it applies before the Workers' Compensation Appeals Board."
-  :rule/source {:label "Holland & Knight summary" :url "https://www.hklaw.com/en/insights/publications/2026/10/california-enacts-rules-governing-lawyers-use-of-generative-ai"}
+  :rule/where "Florida state courts"
+  :rule/when "Since June 15, 2026"
+  :rule/says "Whoever signs a filing represents that the legal authorities in it exist and are accurately cited. It applies to lawyers and to people without one, whether or not AI was used. After notice and a chance to be heard, a court can reprimand, hold the signer in contempt, strike the filing, dismiss the case or award costs and fees. The rule doesn't require anyone to disclose AI use."
+  :rule/so-what "Checking citations is part of the cost of every filing. The rule doesn't ask for a separate AI certificate, so there's no extra form to bill for."
+  :rule/source {:label "Florida Supreme Court, SC2026-0673" :url "https://flcourts-media.flcourts.gov/content/download/2489374/opinion/Opinion_SC2026-0673.pdf"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :fl-aosc26-12
+  :rule/state "FL"
+  :rule/title "Florida bars local AI disclosure rules"
+  :rule/kind :law
+  :rule/where "Florida state courts"
+  :rule/when "Since June 15, 2026"
+  :rule/says "Several circuits had ordered filers to disclose AI use and certify accuracy. The Florida Supreme Court replaced that patchwork with Rule 2.515. Courts may not impose their own AI disclosure or certification requirements, whether by local order, policy or a judge's procedures. They can still warn filers about sanctions."
+  :rule/so-what "One rule for every circuit. If a checklist or template still carries a circuit's AI certificate, take it out."
+  :rule/source {:label "Florida Supreme Court, AOSC26-12" :url "https://flcourts-media.flcourts.gov/content/download/2489379/file/AOSC26-12.pdf"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :fl-bar-24-1
+  :rule/state "FL"
+  :rule/title "Florida Bar Ethics Opinion 24-1"
+  :rule/kind :ethics
+  :rule/where "Florida, advisory"
+  :rule/when "January 19, 2024"
+  :rule/says "AI efficiency must not lead to inflated claims of time. A lawyer who wants to charge for an AI tool tells the client first, preferably in writing, and charges only the actual cost. If the cost can't be tied to one client's matter, it's overhead and can't be prorated. Time spent learning the basics of AI shouldn't be billed. The opinion suggests flat or contingent fees so that lawyer and client both gain. It also recommends the client's informed consent before confidential information goes to an outside AI tool."
+  :rule/so-what "On an hourly file the savings go to the carrier, and a monthly AI subscription usually can't be passed on. Unlike ABA Opinion 512, it points to flat fees as a way to share the gain."
+  :rule/source {:label "Florida Bar Ethics Opinion 24-1" :url "https://www.floridabar.org/etopinions/opinion-24-1/"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :fl-comp-judges
+  :rule/state "FL"
+  :rule/title "Florida's comp judges have no AI rule of their own"
+  :rule/kind :law
+  :rule/where "Florida workers' comp"
+  :rule/when "Rules amended November 26, 2026"
+  :rule/says "The procedural rules for judges of compensation claims were just amended and don't mention AI. Existing law still reaches a made-up citation. Under section 440.32, a lawyer's signature certifies that a filing is warranted by existing law after reasonable inquiry. For a frivolous claim or defense, costs and fees are assessed against the lawyer, who can't recover them from the client, and the order goes to a grievance committee. We found nothing that says whether Rule 2.515 applies before these judges, who sit in an executive agency."
+  :rule/so-what "Verify comp filings to the Rule 2.515 standard anyway. The penalty under section 440.32 falls on the lawyer, not the carrier."
+  :rule/source {:label "Rules of Procedure, chapter 60Q-6" :url "https://www.fljcc.org/JCC/rules/"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :fl-hb-527
+  :rule/state "FL" :rule/status :died
+  :rule/title "Not law: Florida's bill on AI claim denials (HB 527)"
+  :rule/kind :law
+  :rule/where "Florida"
+  :rule/when "Died March 13, 2026"
+  :rule/says "The bill would have barred workers' comp carriers, insurers and HMOs from denying or reducing a claim based solely on AI. A qualified person would have had to analyze the claim independently, and the carrier would have kept records of who decided and why. It passed the House 108 to 0 and died in the Senate Rules Committee. A 2025 version, SB 794, also died. Some websites say these bills are in force. They aren't."
+  :rule/so-what "It has failed two years running, but a unanimous House vote suggests it will be back. Recording who decided a denial and why is cheap to start now."
+  :rule/source {:label "Florida Senate, HB 527 (2026)" :url "https://www.flsenate.gov/Session/Bill/2026/527"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :fl-oir
+  :rule/state "FL"
+  :rule/title "Florida's insurance regulator has no AI bulletin"
+  :rule/kind :standard
+  :rule/where "Florida insurers"
+  :rule/when "As of autumn 2026"
+  :rule/says "Trackers list Florida among the states that haven't adopted the national model bulletin on insurers' use of AI, and report no AI memo from the Office of Insurance Regulation. The commissioner has reportedly begun sending insurers formal questions about AI, starting with life and health and moving to property and casualty. A House staff analysis from March 2026 says the Insurance Code doesn't regulate insurers' use of AI, though its claims handling rules still apply."
+  :rule/so-what "No Florida AI program is required today. A carrier that writes in other states probably needs one anyway."
+  :rule/source {:label "House staff analysis of HB 527, page 4" :url "https://www.flsenate.gov/Session/Bill/2026/527/Analyses/h0527c.COM.PDF"}
   :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
 
+ {:rule/id :fl-federal
+  :rule/state "FL"
+  :rule/title "Federal judges in Florida set their own AI rules"
+  :rule/kind :law
+  :rule/where "Federal, M.D. Florida"
+  :rule/when "2026"
+  :rule/says "Florida's state rule doesn't bind federal courts. In the Middle District, Judge Berger's order of April 2, 2026 reportedly requires a certificate on every paper saying either that no generative AI was used or that a person checked the result. Judge Moe reportedly requires a certification under penalty of perjury in cases where the order is entered. We found no district-wide AI filing rule in any of Florida's three districts."
+  :rule/so-what "A case removed to federal court can pick up a certificate that state court doesn't allow. Check the assigned judge's orders on removal."
+  :rule/source {:label "Judge Berger's standing order on AI" :url "https://www.flmd.uscourts.gov/standing-order-judge-berger-ai"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ ;; --- Nationwide and federal ---
  {:rule/id :aba-512
+  :rule/state "US"
   :rule/title "ABA Formal Opinion 512"
   :rule/kind :ethics
   :rule/where "National, advisory"
@@ -23,6 +97,7 @@
   :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
 
  {:rule/id :hartford-panel
+  :rule/state "US"
   :rule/title "The Hartford's AI rules for panel counsel"
   :rule/kind :carrier
   :rule/where "The Hartford's panel"
@@ -33,6 +108,7 @@
   :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
 
  {:rule/id :guidelines-survey
+  :rule/state "US"
   :rule/title "Few published guidelines mention AI, and few are insurers'"
   :rule/kind :data
   :rule/where "Worldwide, mostly public bodies"
@@ -43,6 +119,7 @@
   :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
 
  {:rule/id :who-pays
+  :rule/state "US"
   :rule/title "Payers haven't agreed on who buys the tools"
   :rule/kind :data
   :rule/where "United States"
@@ -53,6 +130,7 @@
   :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
 
  {:rule/id :ledes-ai
+  :rule/state "US" :rule/status :proposed
   :rule/title "LEDES group on AI in legal bills"
   :rule/kind :standard
   :rule/where "Legal e-billing"
@@ -62,17 +140,8 @@
   :rule/source {:label "LEDES.org" :url "https://ledes.org/2026/11/ai-disclosure-in-legal-billing-development-subcommittee/"}
   :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
 
- {:rule/id :wcab-lopez-mendoza
-  :rule/title "Lopez Mendoza v. SWI Finishing"
-  :rule/kind :court
-  :rule/where "California WCAB panel"
-  :rule/when "December 1, 2025"
-  :rule/says "A defense petition cited cases that don't exist, found with an AI research tool. The Board gave notice that it intended to impose sanctions under Labor Code 5813. We haven't confirmed the final amount."
-  :rule/so-what "The Board already had the power to sanction fabricated citations before any AI statute. The defense side was the one that slipped."
-  :rule/source {:label "WCAB panel decision, ADJ17889413" :url "https://www.dir.ca.gov/wcab/Panel-Decisions-2026/Gilberto-LOPEZ-MENDOZA-ADJ17889413.pdf"}
-  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
-
  {:rule/id :heppner
+  :rule/state "US"
   :rule/title "United States v. Heppner"
   :rule/kind :court
   :rule/where "Federal, S.D.N.Y."
@@ -82,27 +151,8 @@
   :rule/source {:label "Harvard Law Review" :url "https://harvardlawreview.org/blog/2026/03/united-states-v-heppner/"}
   :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
 
- {:rule/id :wcirb-alae
-  :rule/title "California workers' comp ALAE is about $13,900 a claim"
-  :rule/kind :data
-  :rule/where "California, private insurers"
-  :rule/when "July 2026"
-  :rule/says "The rating bureau puts average ALAE at $13,860 for each claim with lost-time benefits in 2025, up from $9,862 in 2021, or about 9% a year. It gives three reasons: claims stay open longer, more of them are litigated, and more involve cumulative trauma. California's ALAE is 22.6% of losses, the highest of any state shown, against a median of 10.4%. The report's notes disagree on whether the average includes medical cost containment, about $2,400 a claim. One line lists it as part of ALAE and another says the figures leave it out."
-  :rule/so-what "This is the trend AI has to beat. A 10% saving is about one recent year of growth. The average includes claims that were never litigated, so a litigated file should cost more."
-  :rule/source {:label "WCIRB 2026 State of the System, charts 35 to 37 and notes on page 72" :url "https://www.wcirb.com/content/report-state-workers-compensation-insurance-system"}
-  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
-
- {:rule/id :medical-legal
-  :rule/title "Why medical-legal cost keeps rising"
-  :rule/kind :data
-  :rule/where "California workers' comp"
-  :rule/when "July 2026"
-  :rule/says "Medical-legal costs rose 50% under the fee schedule that took effect April 1, 2021, according to the Department of Insurance, mainly because of records review and more services per claim. The rating bureau says higher fees drove the early increase and more services per claim drove the recent one, especially on cumulative trauma claims. Both count these costs as medical, not ALAE."
-  :rule/so-what "Defense time spent sorting records before they go to the evaluator raises ALAE and may lower medical cost. Look at both, or the good work will look like a bad result."
-  :rule/source {:label "Department of Insurance decision, page 18; WCIRB 2026 report, chart 42" :url "https://www.insurance.ca.gov/0400-news/0100-press-releases/2026/upload/Workers-Comp-Proposed-Decision-7-10-26.pdf"}
-  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
-
  {:rule/id :lawyering-trial
+  :rule/state "US"
   :rule/title "A controlled trial of AI on legal tasks"
   :rule/kind :data
   :rule/where "University of Minnesota and Michigan"
@@ -113,6 +163,7 @@
   :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
 
  {:rule/id :naic-dcc
+  :rule/state "US"
   :rule/title "How insurers classify defense cost"
   :rule/kind :standard
   :rule/where "United States, statutory accounting"
@@ -122,7 +173,75 @@
   :rule/source {:label "Casualty Actuarial Society paper on Schedule P" :url "https://www.casact.org/sites/default/files/database/forum_02fforum_02ff353.pdf"}
   :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
 
+ {:rule/id :naic-ai-bulletin
+  :rule/state "US"
+  :rule/title "The national model bulletin on insurers' AI"
+  :rule/kind :standard
+  :rule/where "About 27 states, plus D.C. and Puerto Rico"
+  :rule/when "Model from December 2023"
+  :rule/says "Reports based on the regulators' association map of October 8, 2026 count 27 states, D.C. and Puerto Rico as adopters. They include Illinois, Pennsylvania, New Jersey, Mississippi, South Carolina and North Dakota. California, Colorado, New York and Texas have their own rules or guidance. Florida is on neither list. The bulletin reportedly doesn't require human review of a claim decision."
+  :rule/so-what "In an adopting state, expect the regulator to ask for a written AI program, including for vendors used in claims."
+  :rule/source {:label "NAIC adoption map" :url "https://content.naic.org/sites/default/files/legal-adoption-map-ai-model-bulletin.pdf"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ ;; --- California ---
+ {:rule/id :ca-sb-574
+  :rule/state "CA"
+  :rule/title "SB 574, lawyers' use of generative AI"
+  :rule/kind :law
+  :rule/where "California"
+  :rule/when "Starts January 1, 2027"
+  :rule/says "Signed September 30, 2026. A lawyer responsible for a court filing must personally verify every citation in it, whoever or whatever found it. Lawyers can't delegate the practice of law to generative AI, must take reasonable steps to check its output, and must keep confidential information out of systems without proper access limits. Law firm summaries also describe a duty to tell the court when generative AI was used."
+  :rule/so-what "Citation checking becomes a fixed cost of every filing. Budget for it instead of counting it as time AI will save. The reported text speaks of papers filed in court, so ask counsel how it applies before the Workers' Compensation Appeals Board."
+  :rule/source {:label "Holland & Knight summary" :url "https://www.hklaw.com/en/insights/publications/2026/10/california-enacts-rules-governing-lawyers-use-of-generative-ai"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :wcab-lopez-mendoza
+  :rule/state "CA"
+  :rule/title "Lopez Mendoza v. SWI Finishing"
+  :rule/kind :court
+  :rule/where "California WCAB panel"
+  :rule/when "June 26, 2026"
+  :rule/says "A defense petition cited cases that a legal publisher's AI chatbot had made up. The Board had proposed up to $2,500 against the employer, insurer, administrator and counsel. It ordered $1,000 against the former defense lawyer and the firm only, after they admitted it, trained staff and changed firm policy. It said AI isn't prohibited, but a verified filing that misstates facts or law is on its face evidence of sanctionable conduct, however it was made."
+  :rule/so-what "The tool was a workers' comp research product, not a general chatbot, so a specialist tool is no defense. The proposed sanction named the carrier and the administrator too."
+  :rule/source {:label "WCAB decision, ADJ17889413" :url "https://www.dir.ca.gov/wcab/Panel-Decisions-2026/Gilberto-LOPEZ-MENDOZA-ADJ17889413.pdf"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :ca-cdi-workshop
+  :rule/state "CA" :rule/status :proposed
+  :rule/title "California is weighing AI rules for insurers"
+  :rule/kind :standard
+  :rule/where "California insurers"
+  :rule/when "Workshop held December 15, 2026"
+  :rule/says "The Department of Insurance asked for public input on possible changes to its regulations and is surveying insurers. There is no proposed text yet. Its 2022 bulletin already tells insurers to avoid bias from AI in claims and fraud referrals, and to give specific reasons when a complex algorithm leads to an adverse action."
+  :rule/so-what "A regulation could come next. Today's test is whether you can explain a decision that an algorithm shaped."
+  :rule/source {:label "Workshop invitation, REG-2026-00007" :url "https://www.insurance.ca.gov/0250-insurers/0500-legal-info/0300-workshop-insurers/upload/Responsible-Use-of-Artificial-Intelligence-in-Insurance-Discussion-Workshop-Invitation.pdf"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :wcirb-alae
+  :rule/state "CA"
+  :rule/title "California workers' comp ALAE is about $13,900 a claim"
+  :rule/kind :data
+  :rule/where "California, private insurers"
+  :rule/when "July 2026"
+  :rule/says "The rating bureau puts average ALAE at $13,860 for each claim with lost-time benefits in 2025, up from $9,862 in 2021, or about 9% a year. It gives three reasons: claims stay open longer, more of them are litigated, and more involve cumulative trauma. California's ALAE is 22.6% of losses, the highest of any state shown, against a median of 10.4%. The report's notes disagree on whether the average includes medical cost containment, about $2,400 a claim. One line lists it as part of ALAE and another says the figures leave it out."
+  :rule/so-what "This is the trend AI has to beat. A 10% saving is about one recent year of growth. The average includes claims that were never litigated, so a litigated file should cost more."
+  :rule/source {:label "WCIRB 2026 State of the System, charts 35 to 37 and notes on page 72" :url "https://www.wcirb.com/content/report-state-workers-compensation-insurance-system"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :medical-legal
+  :rule/state "CA"
+  :rule/title "Why medical-legal cost keeps rising"
+  :rule/kind :data
+  :rule/where "California workers' comp"
+  :rule/when "July 2026"
+  :rule/says "Medical-legal costs rose 50% under the fee schedule that took effect April 1, 2021, according to the Department of Insurance, mainly because of records review and more services per claim. The rating bureau says higher fees drove the early increase and more services per claim drove the recent one, especially on cumulative trauma claims. Both count these costs as medical, not ALAE."
+  :rule/so-what "Defense time spent sorting records before they go to the evaluator raises ALAE and may lower medical cost. Look at both, or the good work will look like a bad result."
+  :rule/source {:label "Department of Insurance decision, page 18; WCIRB 2026 report, chart 42" :url "https://www.insurance.ca.gov/0400-news/0100-press-releases/2026/upload/Workers-Comp-Proposed-Decision-7-10-26.pdf"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
  {:rule/id :civ-2782-05
+  :rule/state "CA"
   :rule/title "Civil Code 2782.05, sharing a builder's defense"
   :rule/kind :law
   :rule/where "California"
@@ -130,4 +249,98 @@
   :rule/says "On many private construction contracts, a subcontractor who gets a proper tender chooses to defend the claim or to pay a reasonable allocated share of the general contractor's defense cost. The tender must explain how the share was worked out."
   :rule/so-what "Sorting tenders, contracts and scopes of work is document work AI does well, and the share it produces has to be explained in writing."
   :rule/source {:label "Civil Code 2782.05" :url "https://california.public.law/codes/ca_civ_code_section_2782.05"}
-  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}]
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ ;; --- Georgia ---
+ {:rule/id :ga-sbwc
+  :rule/state "GA"
+  :rule/title "Georgia's comp board wants a certificate either way"
+  :rule/kind :law
+  :rule/where "Georgia workers' comp"
+  :rule/when "Since August 26, 2026"
+  :rule/says "Every filing needs a statement under penalty of perjury. If AI was used to draft, edit, review or check it, the signer certifies having reviewed the whole document and verified every citation, including to the record. If not, the signer certifies that no part was prepared with AI. Spell check doesn't count as AI. Evidence made or changed with AI must be disclosed. Willful violations cost $100 to $1,000 each. Mistake and time pressure aren't accepted as excuses."
+  :rule/so-what "The strictest comp rule we found. An AI medical summary used in a brief triggers it, so the firm has to know which files AI touched."
+  :rule/source {:label "State Board of Workers' Compensation order" :url "https://sbwc.georgia.gov/sbwc-ai-standing-order"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
+ ;; --- New York ---
+ {:rule/id :ny-part-161
+  :rule/state "NY"
+  :rule/title "New York doesn't make filers disclose AI"
+  :rule/kind :law
+  :rule/where "New York state courts"
+  :rule/when "Since June 1, 2026"
+  :rule/says "Part 161 reportedly allows AI in court papers and doesn't require disclosure, but the lawyer must verify that nothing filed is fabricated. Individual courts can adopt their own part rules."
+  :rule/so-what "Same direction as Florida, but with room for judges to differ. Check the part rules."
+  :rule/source {:label "Ropers Majeski summary" :url "https://insights.ropers.com/post/102n18i/what-attorneys-need-to-know-about-new-york-courts-new-ai-rule"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ ;; --- South Carolina ---
+ {:rule/id :sc-wcc
+  :rule/state "SC"
+  :rule/title "South Carolina's comp commission on AI"
+  :rule/kind :law
+  :rule/where "South Carolina workers' comp"
+  :rule/when "Since June 17, 2026, interim"
+  :rule/says "Litigants must make sure that work produced with generative AI is accurate. A memorandum of law that a commissioner asks for must include a signed statement saying whether AI was used. We read the commission's advisory, not the order itself."
+  :rule/so-what "Disclosure applies to requested memoranda, not to every filing."
+  :rule/source {:label "Workers' Compensation Commission advisory" :url "https://www.wcc.sc.gov/sites/wcc/files/Documents/Update.News/FC%20Business%20Meetings/SCWCC%20AI%20Bench%20Order%20Advisory%206.17.2026.pdf"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
+ ;; --- Tennessee ---
+ {:rule/id :tn-wcab
+  :rule/state "TN"
+  :rule/title "Tennessee's comp appeals board wants a label"
+  :rule/kind :law
+  :rule/where "Tennessee workers' comp"
+  :rule/when "August 2026"
+  :rule/says "A pleading, motion or brief prepared with AI must reportedly say so in bold on its first page: \"This document includes content written by an artificial intelligence tool.\""
+  :rule/so-what "A one-line step, but one that tells the other side how the brief was made."
+  :rule/source {:label "WorkCompCentral" :url "https://www.workcompcentral.com/news/article/id/544c9144179558fea681afb47c624d6cd924fde0"}
+  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+
+ ;; --- Texas ---
+ {:rule/id :tx-rule-13
+  :rule/state "TX"
+  :rule/title "Texas rewrites the rule on signing filings"
+  :rule/kind :law
+  :rule/where "Texas state courts"
+  :rule/when "Starts January 1, 2027"
+  :rule/says "Whoever signs a filing represents that they verified its accuracy, including that citations, quotations and holdings aren't fabricated, or made sure another attorney did. The court's comment says AI was the main reason, but the rule covers every filing. Sanctions must be proportionate, and lesser ones come first unless the court explains why they won't do."
+  :rule/so-what "It covers quotations and holdings, not just whether the case exists, so the check takes longer than a citation lookup. A second attorney can do it."
+  :rule/source {:label "Supreme Court of Texas, Misc. Docket 26-9092" :url "https://www.txcourts.gov/media/1463808/269092.pdf"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :tx-b-0003-26
+  :rule/state "TX"
+  :rule/title "Texas tells insurers a person must agree"
+  :rule/kind :standard
+  :rule/where "Texas insurers and their vendors"
+  :rule/when "June 12, 2026"
+  :rule/says "If AI is used to make a consequential decision, the Department of Insurance expects a person to review and agree with it before anyone acts. The bulletin applies existing law, including the unfair claim settlement rules and adjuster licensing, and extends its expectations to third parties working with an insurer. Insurers should be able to produce their AI procedures on request."
+  :rule/so-what "The clearest human review expectation we found from a regulator covering property and casualty. It sits in a bulletin, not a statute."
+  :rule/source {:label "Commissioner's Bulletin B-0003-26" :url "https://www.tdi.texas.gov/bulletins/2026/b-0003-26.html"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :tx-sb-815
+  :rule/state "TX"
+  :rule/title "Texas bars AI denials in utilization review"
+  :rule/kind :law
+  :rule/where "Texas health benefit plans"
+  :rule/when "Plans from January 1, 2026"
+  :rule/says "A utilization review agent may not use an automated decision system to make an adverse determination, wholly or partly. Administrative support and fraud detection are allowed. The act says it applies only to review done for a health benefit plan. Workers' comp review falls under the same chapter of the Insurance Code, so whether the ban reaches comp is an open question."
+  :rule/so-what "\"Partly\" is the word to watch: it goes further than the usual ban on AI as the sole basis. Ask Texas counsel before using AI in a comp denial."
+  :rule/source {:label "SB 815, enrolled text" :url "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00815F.HTM"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
+ ;; --- Virginia ---
+ {:rule/id :va-leo-1901
+  :rule/state "VA"
+  :rule/title "Virginia lets lawyers keep flat-fee savings"
+  :rule/kind :ethics
+  :rule/where "Virginia"
+  :rule/when "November 24, 2025"
+  :rule/says "Hourly bills can only reflect time actually spent. For other fees, it isn't automatically unreasonable to charge the same amount for work done with AI. The fee must still be reasonable on all the usual factors and be adequately explained to the client. The Supreme Court of Virginia approved the opinion."
+  :rule/so-what "The friendliest authority we found for a firm moving to flat fees. ABA Opinion 512 says the same flat fee may be unreasonable when AI makes the work much faster."
+  :rule/source {:label "Legal Ethics Opinion 1901" :url "https://vsb.org/common/Uploaded%20files/LEOs/1901.pdf"}
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}]

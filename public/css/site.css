@@ -16,7 +16,7 @@
 html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 /* Besley's fixed-width zero ignores weight, so its own numerals stay proportional. */
-h1,h2,.brand,.conclusion,.figures dd{font-family:Besley,Georgia,serif;font-variant-numeric:normal}
+h1,h2,h3,.brand,.conclusion,.figures dd{font-family:Besley,Georgia,serif;font-variant-numeric:normal}
 h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;font-weight:640;margin:0 0 14px;text-wrap:balance}
 h2{font-size:23px;line-height:1.2;font-weight:640;margin:0 0 12px}
 p{margin:0 0 14px;max-width:68ch}
@@ -144,7 +144,11 @@ pre{background:var(--wash);padding:16px 18px;overflow-x:auto;font:14.5px/1.6 ui-
 .draft{border:2px solid var(--rule);padding:14px 18px;max-width:none;margin-bottom:12px}
 .rule{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px 40px;padding:28px 0;border-bottom:1px solid var(--line)}
 .rule:last-child{border:0}
-.rule h2{font-size:21px}
+.rule h3{font-size:21px;line-height:1.2;font-weight:640;margin:0 0 12px}
+.state{margin-top:36px;scroll-margin-top:12px}
+.state>h2{margin:0;padding-bottom:10px;border-bottom:3px solid var(--rule);font-size:27px}
+.jumps{gap:0 20px;margin-top:8px}
+.jumps a{color:var(--link);text-decoration:underline}
 .facts{display:grid;align-content:start;gap:3px;font-size:14.5px;color:var(--soft)}
 .facts strong{color:var(--ink)}
 
