@@ -7,6 +7,7 @@
   (:require [aialae.engine :as engine]
             [aialae.expr :as expr]
             [aialae.jurisdiction :as jurisdiction]
+            [aialae.mso :as mso]
             [malli.core :as m]
             [malli.error :as me]))
 
@@ -110,6 +111,35 @@
    [:rule/read [:enum :primary :reported]]
    [:rule/checked [:re #"^\d{4}-\d{2}-\d{2}$"]]
    [:rule/review [:enum :draft :attorney-reviewed]]])
+
+(def MsoEvent
+  "One dated piece of news. `:from` is who says so and `:read` is whether we
+  read it ourselves."
+  [:map {:closed true}
+   [:event/date [:re #"^\d{4}-\d{2}(-\d{2})?$"]]
+   [:event/stage (into [:enum] mso/stages)]
+   [:event/from [:enum :filing :announcement :on-record :unnamed-sources :adviser]]
+   [:event/says Prose]
+   [:event/source [:map {:closed true} [:label Label] [:url Url]]]
+   [:event/read [:enum :primary :reported]]])
+
+(def Mso
+  "A company serving several defense firms (`:platform`), or one defense firm
+  setting up its own (`:firm`). Its stage isn't stored: `aialae.mso/stage`."
+  [:map {:closed true}
+   [:mso/id simple-keyword?]
+   [:mso/name Label]
+   [:mso/kind [:enum :platform :firm]]
+   [:mso/investor Label]
+   [:mso/size Label]
+   [:mso/about Prose]
+   [:mso/unknown Prose]
+   [:mso/events [:vector {:min 1} MsoEvent]]])
+
+(def Msos
+  [:map {:closed true}
+   [:checked [:re #"^\d{4}-\d{2}-\d{2}$"]]
+   [:entries [:vector {:min 1} Mso]]])
 
 ;; --- Checks a shape can't express -------------------------------------------
 

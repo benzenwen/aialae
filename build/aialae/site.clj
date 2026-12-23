@@ -3,6 +3,7 @@
   preview/index.html. Run it after `shadow-cljs release app`. The functions
   that end in `!` are the only ones that touch the disk."
   (:require [aialae.catalog :as catalog]
+            [aialae.mso :as mso]
             [aialae.schema :as schema]
             [aialae.state :as state]
             [aialae.views :as views]
@@ -10,6 +11,7 @@
             [clojure.string :as str]
             [clojure.walk :as walk]
             [malli.core :as m]
+            [malli.error :as me]
             [replicant.string :as rs]))
 
 (def origin "https://aialae.com")
@@ -18,7 +20,9 @@
   "Everything wrong with the site's data, or nil."
   []
   (seq (concat (for [c catalog/calculators, p (schema/problems c)] (assoc p :calculator (:calc/id c)))
-               (for [r catalog/rules :when (not (m/validate schema/Rule r))] {:problem :rule :id (:rule/id r)}))))
+               (for [r catalog/rules :when (not (m/validate schema/Rule r))] {:problem :rule :id (:rule/id r)})
+               (when-let [e (m/explain schema/Msos catalog/msos)] [{:problem :msos :detail (me/humanize e)}])
+               (mso/problems (:entries catalog/msos)))))
 
 (defn- escape [s] (str/escape s {\& "&amp;" \< "&lt;" \> "&gt;" \" "&quot;"}))
 
@@ -57,7 +61,7 @@
   [{:keys [css js font-uri]}]
   (html
    {:head (str "<title>AIALAE site preview</title>\n"
-               "<meta name=\"claude:search\" content=\"A working preview of a website about AI and allocated loss adjustment expense (ALAE), the cost of defending insurance claims. Calculators cover who gains from AI, fee splits, matter budgets, settlement, shared defense cost and eroding limits, with state pages and a rules tracker. White pages with a blue band, like court paper.\">\n"
+               "<meta name=\"claude:search\" content=\"A working preview of a website about AI and allocated loss adjustment expense (ALAE), the cost of defending insurance claims. Calculators cover who gains from AI, fee splits, matter budgets, settlement, shared defense cost and eroding limits, with state pages, a rules tracker and a tracker of outside money in defense firms. White pages with a blue band, like court paper.\">\n"
                "<style>" (str/replace css #"url\(\"?/fonts/([^)\"]+)\"?\)" (fn [[_ f]] (str "url(" (font-uri f) ")"))) "</style>")
     :body (str "<div id=\"app\" data-mode=\"preview\" data-page=\"home\">"
                (render (views/page {:mode :preview} :home state/initial)) "</div>")

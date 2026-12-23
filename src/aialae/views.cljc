@@ -11,6 +11,7 @@
             [aialae.expr :as expr]
             [aialae.format :as fmt]
             [aialae.jurisdiction :as jurisdiction]
+            [aialae.mso :as mso]
             [clojure.string :as str]
             [clojure.walk :as walk]))
 
@@ -54,7 +55,9 @@
         (for [{:calc/keys [id title question]} catalog/calculators]
           {:id id :path (str "/calculators/" (name id) "/") :title title :description question})
         [{:id :rules :path "/rules/" :title "Rules and evidence"
-          :description "The laws, ethics opinions, carrier rules and studies that shape AI and defense cost, each with its source."}]
+          :description "The laws, ethics opinions, carrier rules and studies that shape AI and defense cost, each with its source."}
+         {:id :defense-msos :path "/defense-msos/" :title (:title content/defense-msos)
+          :description (:intro content/defense-msos)}]
         (for [{:keys [id doc]} reading-pages]
           {:id id :path (str "/" (name id) "/") :title (:title doc) :description (:intro doc)})
         [{:id :states :path "/states/" :title "Defense cost and AI rules by state"
@@ -498,6 +501,52 @@
            (for [[state found] states]
              [:li {:replicant/key state} [:strong state] ". " found])]))]]]))
 
+(def ^:private stage-names
+  {:closed "Deals closed" :announced "Investment announced" :letter "Letter of intent"
+   :talks "In talks" :looking "Looking for investors" :funded "Raised money"})
+
+(def ^:private from-names
+  {:filing "Government filing" :announcement "Announced by the parties" :on-record "Said on the record"
+   :unnamed-sources "Unnamed sources" :adviser "An investment bank"})
+
+(defn- stage-label [entry]
+  (str (stage-names (mso/stage entry)) (when (mso/reported? entry) ", reported")))
+
+(defn- mso-entry [{:mso/keys [id name about unknown events] :as entry}]
+  [:section.state {:replicant/key id :id (str "mso-" (clojure.core/name id))}
+   [:h2 name]
+   [:p about]
+   [:p [:strong "Not public: "] unknown]
+   (for [{:event/keys [date stage from says source read]} (rseq events)]
+     [:article.rule {:replicant/key date}
+      [:div.facts [:strong (stage-names stage)] [:span (fmt/day date)] [:span (from-names from)]]
+      [:div
+       [:p says]
+       [:p.source "Source: " [:a {:href (:url source)} (:label source)] ". "
+        (if (= :primary read) "We read the source." "We've read only excerpts.")]]])])
+
+(defn- msos-page [ctx]
+  (let [{:keys [title intro sections]} content/defense-msos
+        entries (mso/ranked (:entries catalog/msos))]
+    [:main
+     [:div.band.blue [:div.inner [:h1 title] [:p.lead intro]]]
+     [:div.band
+      [:div.inner
+       [:p.draft [:strong "Read this first."] " \"Reported\" means the news comes from unnamed sources or a banker, not from the firm or its investor. Talks often end without a deal. Last checked " (fmt/day (:checked catalog/msos)) "."]
+       [:div.scroll
+        [:table.reading.msos
+         [:thead [:tr [:th "Who"] [:th "Stage"] [:th "Investor"] [:th "Size"] [:th "Latest news"]]]
+         [:tbody
+          (for [{:mso/keys [id name kind investor size] :as entry} entries]
+            [:tr {:replicant/key id}
+             [:td [:strong name] [:br] (if (= :platform kind) "Serves several firms" "A single firm")]
+             [:td (stage-label entry)] [:td investor] [:td size]
+             [:td (fmt/day (:event/date (mso/latest entry)))]])]]]
+       [:p.source "Know of one we missed, or spotted a mistake? "
+        [:a {:href (str repo-url "/issues")} "Tell us"] "."]]]
+     [:div.band.lines [:div.inner (map mso-entry entries)]]
+     [:div.band [:div.inner [:article.reading (resolve-links ctx (seq sections))]]]]))
+
 (defn- florida-page [ctx {:keys [title intro sections more]}]
   [:main
    [:div.band.blue [:div.inner [:h1 title] [:p.lead intro]]]
@@ -594,6 +643,7 @@
     [:nav {:aria-label "Main"}
      (nav-link ctx :home "Calculators" (or (= :home page-id) (catalog/by-id page-id)))
      (nav-link ctx :rules "Rules" (= :rules page-id))
+     (nav-link ctx :defense-msos "MSO tracker" (= :defense-msos page-id))
      (menu ctx page-id "States" (state-page? page-id) (cons {:id :states :nav "All states"} state-pages))
      (menu ctx page-id "Lines" (line-page? page-id) (filter (comp line-page? :id) reading-pages))
      (for [{:keys [id nav]} (remove (comp line-page? :id) reading-pages)]
@@ -618,6 +668,7 @@
       (cond
         (catalog/by-id page-id) (calculator-page ctx (catalog/by-id page-id) state)
         (= :rules page-id)      (rules-page ctx)
+        (= :defense-msos page-id) (msos-page ctx)
         (= :florida page-id)    (florida-page ctx doc)
         (= :states page-id)     (states-page ctx)
         (state-page? page-id)   (state-page ctx (some #(when (= page-id (:id %)) %) state-pages))
