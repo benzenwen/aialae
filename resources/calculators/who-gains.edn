@@ -1,0 +1,73 @@
+{:calc/id :who-gains
+ :calc/title "Who pays, who gains"
+ :calc/question "AI saves time on both sides of a claim. Who ends up better off, and how much does the outcome matter?"
+ :calc/lines #{:wc :gl :cd}
+ :calc/intro "Most of the argument is about the defense bill, but most of the money is in the payment. This puts the carrier, both law firms and the injured person on one page. Change who pays for the tool, who keeps the savings and what happens to the payment."
+
+ :calc/inputs
+ [{:id hours :label "Defense hours on the claim" :unit :hours :default 100 :min 0}
+  {:id rate :label "Defense billing rate" :unit :usd-per-hour :default 200 :min 0}
+  {:id cost :label "What an hour costs the defense firm" :unit :usd-per-hour :default 130 :min 0}
+  {:id cut :label "Defense hours AI saves" :unit :percent :default 0.15 :min 0 :max 1
+   :hint "After the time spent checking it."}
+  {:id refill :label "Freed hours filled with other work" :unit :percent :default 0.5 :min 0 :max 1}
+  {:id kept :label "Savings the defense firm keeps" :unit :percent :default 0 :min 0 :max 1
+   :hint "0% is an hourly bill. 100% is a flat fee at the old price."}
+  {:id tool :label "Defense AI cost for this claim" :unit :usd :default 500 :min 0}
+  {:id tool-billed :label "AI cost the carrier pays" :unit :percent :default 0 :min 0 :max 1
+   :hint "In a 2026 survey, no claims executive said carriers should contribute."}
+  {:id payment :label "Settlement or judgment" :unit :usd :default 60000 :min 0}
+  {:id change :label "Change in that payment" :unit :percent :default 0 :min -1 :max 1
+   :hint "Use a minus sign for a drop. This is the number nobody can give you yet."}
+  {:id fee :label "Plaintiff firm's share" :unit :percent :default 0.4 :min 0 :max 1}
+  {:id freed :label "Plaintiff firm's fee freed by AI" :unit :percent :default 0.058 :min 0 :max 1
+   :hint "Mostly office work, not lawyers' time. One plaintiff-side company puts what's possible at 5.8%."}]
+
+ :calc/formulas
+ [{:id bill-before :label "Defense bill before AI" :unit :usd :expr (* hours rate)}
+  {:id share :label "Defense share of the claim's cost" :unit :percent :expr (/ bill-before (+ bill-before payment))}
+  {:id hours-saved :label "Defense hours saved" :unit :hours :expr (* hours cut)}
+  {:id bill-saved :label "Cut in the defense bill" :unit :usd :expr (* hours-saved rate (- 1 kept))}
+  {:id tool-carrier :label "AI cost the carrier carries" :unit :usd :expr (* tool tool-billed)}
+  {:id net-bill :label "Carrier's saving on defense" :unit :usd :expr (- bill-saved tool-carrier)}
+  {:id pay-change :label "Change in the payment, in dollars" :unit :usd :expr (* payment change)}
+  {:id pay-drop :label "Fall in the payment" :unit :usd :expr (max (- 0 pay-change) 0)}
+  {:id carrier :label "Carrier" :unit :usd :expr (- net-bill pay-change)}
+  {:id carrier-loss :label "Carrier's loss" :unit :usd :expr (max (- 0 carrier) 0)}
+  {:id labor-moved :label "Defense firm labor cost moved to other work" :unit :usd :expr (* hours-saved cost refill)}
+  {:id defense :label "Defense firm" :unit :usd :expr (- (+ labor-moved tool-carrier) bill-saved tool)}
+  {:id freed-money :label "Plaintiff firm's cost freed by AI" :unit :usd :expr (* (+ payment pay-change) fee freed)}
+  {:id plaintiff :label "Plaintiff's firm" :unit :usd :expr (+ (* pay-change fee) freed-money)}
+  {:id claimant :label "Injured person" :unit :usd :expr (* pay-change (- 1 fee))}
+  {:id break-even :label "Rise in the payment that erases the carrier's saving" :unit :percent :expr (/ net-bill payment)}]
+
+ :calc/conclusions
+ [{:when (< net-bill 0)
+   :say ["The carrier's share of the AI cost is more than it saves on the defense bill."]}
+  {:when (< carrier 0)
+   :say ["The carrier saves " net-bill " on defense and pays " pay-change " more to resolve the claim. It ends up " carrier-loss " worse off."]}
+  {:when (> pay-drop 0)
+   :say ["The carrier saves " net-bill " on defense and " pay-drop " on the payment. The second number comes from better judgment, not cheaper hours."]}
+  {:say ["The carrier saves " net-bill " on defense. A " break-even " rise in the payment would wipe that out."]}]
+ :calc/figures [net-bill break-even share]
+ :calc/bars-title "Change from today, for each side"
+ :calc/bars
+ [{:label "Paying for the defense" :bars [{:label "Carrier" :id carrier :tone :payer} {:label "Defense firm" :id defense :tone :firm}]}
+  {:label "Bringing the claim" :bars [{:label "Plaintiff's firm" :id plaintiff :tone :total} {:label "Injured person" :id claimant :tone :total}]}]
+ :calc/watch carrier
+
+ :calc/presets
+ [{:label "Workers' comp claim" :inputs {hours 30 rate 185 cost 125 tool 50 payment 55000 fee 0.19}}
+  {:label "Payment rises 10%" :inputs {change 0.1}}
+  {:label "Payment falls 5%" :inputs {change -0.05}}
+  {:label "Flat defense fee" :inputs {kept 1}}
+  {:label "Carrier buys the tool" :inputs {tool-billed 1}}]
+
+ :calc/starting "The settlement of $60,000, the 40% fee and the 5.8% come from an investor presentation by Atticor, a company that runs back offices for plaintiff firms. It calls them illustrative. The defense bill is set so that defense is 25% of the total, the median in the 2026 CLM study. The other starting numbers are made up. Replace them all with yours."
+
+ :calc/cautions
+ ["Nobody has published an independent measure of what AI does to settlements. That's why the change starts at zero. Try a range."
+  "The hours saved make the difference between the two firms. An hourly defense firm loses the fee. A plaintiff's firm on a percentage keeps it."
+  "Payments move from one side to the other, so a carrier's loss there is a gain for the injured person and their lawyer. This page doesn't say what a fair payment is."
+  "The 40% fee fits an injury lawsuit. The same company assumes about 19% in workers' comp, and it says nothing about construction defect."
+  "The injured person's share leaves out medical liens and case costs, which come out of it."]}

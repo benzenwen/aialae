@@ -80,9 +80,15 @@
    [:calc/bars {:optional true} [:vector BarGroup]]
    [:calc/watch simple-symbol?]
    [:calc/presets [:vector Preset]]
+   [:calc/starting {:optional true} Prose]
    [:calc/cautions [:vector {:min 1} Prose]]])
 
 (def State (into [:enum] (sort (keys jurisdiction/state-names))))
+
+(def Checked
+  [:map {:closed true}
+   [:checked [:re #"^\d{4}-\d{2}-\d{2}$"]]
+   [:states [:map-of State Prose]]])
 
 (def Url [:re #"^https://[^\s]+$"])
 

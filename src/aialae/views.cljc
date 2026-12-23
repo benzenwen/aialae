@@ -21,29 +21,44 @@
 ;; --- Pages and links --------------------------------------------------------
 
 (def reading-pages
-  [{:id :where-it-lands :nav "Where it lands" :doc content/where-it-lands}
+  [{:id :plaintiff-side :nav "The other side" :doc content/plaintiff-side}
+   {:id :where-it-lands :nav "Where it lands" :doc content/where-it-lands}
    {:id :workers-comp :nav "Workers' comp" :doc content/workers-comp}
    {:id :general-liability :nav "General liability" :doc content/general-liability}
    {:id :construction-defect :nav "Construction defect" :doc content/construction-defect}
    {:id :method :nav "Method" :doc content/method}])
 
-(def state-pages
-  "One page per state, all listed in the States menu. Add a state here."
-  [{:id :florida :nav "Florida" :doc content/florida}])
+(def ^:private by-hand
+  "States with words of their own. Every other state's page is made from its data."
+  {"FL" content/florida})
 
-(def ^:private state-page? (set (map :id state-pages)))
+(def state-pages
+  "One page for each state we have a rule for, all listed in the States menu."
+  (vec (sort-by :nav
+                (for [state (distinct (concat (map :law/state jurisdiction/laws) (map :rule/state catalog/rules)))
+                      :when (not= "US" state)
+                      :let [nav (jurisdiction/state-names state)]]
+                  {:id (keyword (str/replace (str/lower-case nav) " " "-")) :state state :nav nav
+                   :doc (or (by-hand state)
+                            {:title (str "AI and defense cost in " nav)
+                             :intro (str "What we've found so far on what defense costs in " nav ", who pays for it, and the rules on using AI.")})}))))
+
+(def ^:private state-page? (into #{:states} (map :id) state-pages))
+(def ^:private line-page? #{:workers-comp :general-liability :construction-defect})
 
 (def pages
   "Every page: its id, path, title and the description search engines show."
   (vec (concat
-        [{:id :home :path "/" :title "AIALAE: what AI does to defense cost"
-          :description "Free calculators and plain-language notes on how AI changes allocated loss adjustment expense in workers' comp, general liability and construction defect."}]
+        [{:id :home :path "/" :title "AIALAE: who pays and who gains from AI in claims"
+          :description "Free calculators and plain-language notes on what AI does to defense cost and claim payments in workers' comp, general liability and construction defect."}]
         (for [{:calc/keys [id title question]} catalog/calculators]
           {:id id :path (str "/calculators/" (name id) "/") :title title :description question})
         [{:id :rules :path "/rules/" :title "Rules and evidence"
           :description "The laws, ethics opinions, carrier rules and studies that shape AI and defense cost, each with its source."}]
         (for [{:keys [id doc]} reading-pages]
           {:id id :path (str "/" (name id) "/") :title (:title doc) :description (:intro doc)})
+        [{:id :states :path "/states/" :title "Defense cost and AI rules by state"
+          :description "What defending a claim costs, who pays for it and what courts and regulators say about AI, state by state."}]
         (for [{:keys [id doc]} state-pages]
           {:id id :path (str "/states/" (name id) "/") :title (:title doc) :description (:intro doc)}))))
 
@@ -230,7 +245,7 @@
      [:button.quiet {:type "button" :on {:click [:link/copy id]}} "Copy link"])
    [:span.notice {:role "status"} (:notice state)]])
 
-(defn- calculator-page [ctx {:calc/keys [id title question intro inputs tables cautions lines] :as calc} state]
+(defn- calculator-page [ctx {:calc/keys [id title question intro inputs tables cautions lines starting] :as calc} state]
   (let [entry  (get-in state [:entries id])
         {:keys [env errors]} (engine/run calc entry)
         names  (engine/labels calc)]
@@ -259,7 +274,7 @@
         [:section.cautions
          [:h2 "Before you rely on this"]
          [:ul (for [c cautions] [:li {:replicant/key c} c])
-          [:li "The starting numbers are made up. Replace them with yours."]]
+          [:li (or starting "The starting numbers are made up. Replace them with yours.")]]
          [:p "Useful for: " (str/join ", " (map line-names (filter lines [:wc :gl :cd]))) "."]]]]]]))
 
 ;; --- Reading pages ----------------------------------------------------------
@@ -338,7 +353,7 @@
    [:div.band
     [:div.inner
      draft-note
-     [:p "Rules on who pays for a defense in Florida are on " (link ctx :florida "the Florida page") "."]
+     [:p "Rules on who pays for a defense are on " (link ctx :states "each state's page") "."]
      (state-jumps ctx)
      (for [[state rules] rules-by-state]
        [:section.state {:replicant/key state :id (state-anchor state)}
@@ -372,6 +387,100 @@
               (str "Our estimate, and the least certain number here. The line also holds umbrella, D&O, E&O and cyber. " (:disclaimer naic))
               (:source naic)]])]]]))
 
+(defn- laws-in [state] (filter #(= state (:law/state %)) jurisdiction/laws))
+(defn- rules-in [state] (filter #(= state (:rule/state %)) catalog/rules))
+
+(defn- ai-rules [state]
+  (when-let [rules (seq (rules-in state))]
+    [:section
+     [:h2.next "AI, courts and claims"]
+     (map rule-entry rules)]))
+
+(def ^:private measure-names
+  {[:expense-to-loss :alae]                    "claim expense (ALAE) against losses"
+   [:expense-to-loss :dcc]                     "defense cost against losses"
+   [:expense-to-payment :alae-counsel-and-other] "defense cost against payments"
+   [:defense-fees-paid :attorney-fees]         "defense lawyers' fees"
+   [:claimant-fees-approved :attorney-fees]    "claimants' lawyers' fees"
+   [:defense-fees-per-petition :attorney-fees] "defense fees per petition"
+   [:expense-per-claim :alae]                  "claim expense (ALAE) per claim"})
+
+(defn- figure-name [{:figure/keys [line measure definition period]}]
+  (str ({:wc "Workers' comp" :gl "General liability" :cd "Construction defect" :cmp-liability "Business package liability"} line)
+       " " (measure-names [measure definition] "defense cost") ", " period))
+
+(defn- state-costs [state]
+  (if-let [figures (seq (filter #(= state (:figure/state %)) jurisdiction/figures))]
+    [:div.scroll
+     [:table.reading
+      [:thead [:tr [:th "What"] [:th "Amount"] [:th "Read this first"]]]
+      [:tbody
+       (for [{:figure/keys [value unit caution source] :as figure} figures]
+         (figure-row [(figure-name figure) (fmt/number unit value) caution source]))]]]
+    [:p "We don't have a cost figure for this state yet."]))
+
+(defn- state-page
+  "A state's page, made from the data alone. Nothing here is written by hand."
+  [ctx {:keys [state nav doc]}]
+  [:main
+   [:div.band.blue [:div.inner [:h1 (:title doc)] [:p.lead (:intro doc)]]]
+   [:div.band
+    [:div.inner
+     [:article.reading
+      [:section [:h2 "What defense costs here"] (state-costs state)]]]]
+   [:div.band.lines
+    [:div.inner
+     draft-note
+     (if-let [laws (seq (laws-in state))]
+       [:section [:h2.next "The rules behind the bill"] (map law-entry laws)]
+       [:section [:h2.next "The rules behind the bill"]
+        [:p "We haven't looked into who pays for a defense in " nav " yet."]])
+     (or (ai-rules state)
+         [:section [:h2.next "AI, courts and claims"]
+          [:p "We haven't looked for " nav "'s rules on AI yet. " (link ctx :rules "National rules still apply") "."]])]]])
+
+(defn- wc-alae
+  "Workers' comp ALAE against losses: one report, one definition, so states compare."
+  [state]
+  (some #(when (and (= state (:figure/state %)) (= [:wc :expense-to-loss :alae] ((juxt :figure/line :figure/measure :figure/definition) %))) %)
+        jurisdiction/figures))
+
+(defn- states-page [ctx]
+  (let [{:figure/keys [value source]} (wc-alae "US")]
+    [:main
+     [:div.band.blue
+      [:div.inner
+       [:h1 "State by state"]
+       [:p.lead "The same claim costs different amounts to defend, and different people pay, depending on where it's filed."]]]
+     [:div.band
+      [:div.inner
+       draft-note
+       [:div.scroll
+        [:table.reading.states
+         [:thead [:tr [:th "State"] [:th "Workers' comp expense against losses"] [:th "Who pays for the defense"] [:th "Using AI"]]]
+         [:tbody
+          (for [{:keys [id state nav]} state-pages
+                :let [found (fn [xs title]
+                              (if-let [x (first xs)]
+                                (list (title x) (when (next xs) (str ", and " (dec (count xs)) " more")))
+                                "Not yet"))]]
+            [:tr {:replicant/key (name id)}
+             [:td [:strong (link ctx id nav)]]
+             [:td (if-let [f (wc-alae state)] (fmt/number :percent (:figure/value f)) "Not yet")]
+             [:td (found (laws-in state) :law/title)]
+             [:td (found (rules-in state) :rule/title)]])]]]
+       [:p.source "The report puts the median state at " (fmt/number :percent value) ". Its state figures come from a small map, and some states aren't on it. Source: "
+        [:a {:href (:url source)} (:label source)] ". \"Not yet\" means we haven't looked or haven't found a source we trust. It doesn't mean there's no rule."]
+       (when-let [states (seq (sort-by first (for [[state found] (:states catalog/checked)
+                                                   :when (empty? (rules-in state))]
+                                               [(jurisdiction/state-names state) found])))]
+         (list
+          [:h2.next "Searched, with nothing on AI to list"]
+          [:p "On " (:checked catalog/checked) " our searches of these states found no AI rule for lawyers' filings or claims. That isn't proof there's none."]
+          [:ul.checked
+           (for [[state found] states]
+             [:li {:replicant/key state} [:strong state] ". " found])]))]]]))
+
 (defn- florida-page [ctx {:keys [title intro sections more]}]
   [:main
    [:div.band.blue [:div.inner [:h1 title] [:p.lead intro]]]
@@ -384,31 +493,31 @@
     [:div.inner
      [:section
       [:h2 "The rules behind the bill"]
-      [:p "Florida's rules on using AI are on " (link ctx :rules "the rules page") "."]
       draft-note
-      (map law-entry (filter #(= "FL" (:law/state %)) jurisdiction/laws))]]]
+      (map law-entry (laws-in "FL"))]
+     (ai-rules "FL")]]
    [:div.band [:div.inner [:article.reading (resolve-links ctx (seq more))]]]])
 
 (defn- home-page [ctx state]
-  (let [calc    (catalog/by-id :savings-split)
+  (let [calc    (catalog/by-id :who-gains)
         id      (:calc/id calc)
         entry   (get-in state [:entries id])
         {:keys [env errors]} (engine/run calc entry)
         names   (engine/labels calc)
-        shown   '#{hours rate cut review}]
+        shown   '#{hours rate payment change}]
     [:main.home
      [:div.band.blue
       [:div.inner.hero
        [:div
-        [:h1 "AI will cut defense hours. Who keeps the money?"]
-        [:p.lead "Allocated loss adjustment expense is what it costs to defend a claim. AI is changing it faster than fee agreements are. Work out what it means for your files."]
+        [:h1 [:span "AI will cut defense hours. "] [:span "The bigger money is in the outcome."]]
+        [:p.lead "Claims executives say defense takes about 25 cents of each dollar spent on a lawsuit. The other 75 go to the settlement or judgment. See who pays for AI, and who gains, across the whole dollar."]
         [:form.fields.short {:on {:submit [:form/ignore id]}}
          (for [spec (:calc/inputs calc) :when (shown (:id spec))]
            (input-field calc entry errors (dissoc spec :hint)))]]
        [:div.sheet
         (conclusion-line calc names env errors)
         (bars names env (:calc/bars-title calc) (:calc/bars calc))
-        [:p.source "The starting numbers are made up. " (link ctx id "Change all of them")]]]]
+        [:p.source "These are example numbers, not averages. " (link ctx id "Change all of them, and see where they came from")]]]]
      [:div.band
       [:div.inner
        [:h2 "Calculators"]
@@ -429,9 +538,13 @@
         [:p "From January 1, 2027, a California lawyer has to personally verify every citation in a court filing. That's checking time AI can't remove."]
         [:p (link ctx :rules "Read the rules and evidence")]]
        [:section
-        [:h2 "Working in Florida?"]
-        [:p "Three deadlines there make fast file review worth more than the hours it saves."]
-        [:p (link ctx :florida "See Florida's costs and rules")]]
+        [:h2 "The other side keeps its savings"]
+        [:p "A plaintiff's firm works for a share of the result, so time it saves is money it can spend on finding more clients."]
+        [:p (link ctx :plaintiff-side "See how the other side makes money")]]
+       [:section
+        [:h2 "What does your state say?"]
+        [:p "In Florida, three deadlines make fast file review worth more than the hours it saves. Other states differ on who pays, and on whether you have to say you used AI."]
+        [:p (link ctx :states "Compare the states")]]
        [:section
         [:h2 "Is it a saving, or did it move?"]
         [:p "The same AI work can show up as defense cost, firm overhead or a carrier's technology budget. Only one of those is ALAE."]
@@ -447,14 +560,14 @@
 (defn- nav-link [ctx id text current?]
   [:a {:replicant/key (name id) :href (href ctx id) :aria-current (when current? "page")} text])
 
-(defn- states-menu
+(defn- menu
   "A plain <details>, so it opens on pages that load no script. The key gives
   each page a fresh, closed one."
-  [ctx page-id]
-  [:details.menu {:replicant/key (str "states-" (name page-id))}
-   [:summary {:class (when (state-page? page-id) "current")} "States"]
-   [:div.menu-items
-    (for [{:keys [id nav]} state-pages]
+  [ctx page-id label current? items]
+  [:details.menu {:name "menu" :replicant/key (str label "-" (name page-id))}
+   [:summary {:class (when current? "current")} label]
+   [:div.menu-items {:class (when (< 12 (count items)) "long")}
+    (for [{:keys [id nav]} items]
       (nav-link ctx id nav (= id page-id)))]])
 
 (defn- header [ctx page-id]
@@ -464,8 +577,9 @@
     [:nav {:aria-label "Main"}
      (nav-link ctx :home "Calculators" (or (= :home page-id) (catalog/by-id page-id)))
      (nav-link ctx :rules "Rules" (= :rules page-id))
-     (states-menu ctx page-id)
-     (for [{:keys [id nav]} reading-pages]
+     (menu ctx page-id "States" (state-page? page-id) (cons {:id :states :nav "All states"} state-pages))
+     (menu ctx page-id "Lines" (line-page? page-id) (filter (comp line-page? :id) reading-pages))
+     (for [{:keys [id nav]} (remove (comp line-page? :id) reading-pages)]
        (nav-link ctx id nav (= id page-id)))]]])
 
 (defn- footer [ctx]
@@ -488,6 +602,8 @@
         (catalog/by-id page-id) (calculator-page ctx (catalog/by-id page-id) state)
         (= :rules page-id)      (rules-page ctx)
         (= :florida page-id)    (florida-page ctx doc)
+        (= :states page-id)     (states-page ctx)
+        (state-page? page-id)   (state-page ctx (some #(when (= page-id (:id %)) %) state-pages))
         doc                     (reading-page ctx doc)
         (= :not-found page-id)  (not-found-page ctx)
         :else                   (home-page ctx state))]

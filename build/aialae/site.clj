@@ -57,7 +57,7 @@
   [{:keys [css js font-uri]}]
   (html
    {:head (str "<title>AIALAE site preview</title>\n"
-               "<meta name=\"claude:search\" content=\"A working preview of a website about AI and allocated loss adjustment expense (ALAE), the cost of defending insurance claims. Six calculators cover fee splits, matter budgets, settlement, shared defense cost and eroding limits, with reading pages and a rules tracker. White pages with a blue band, like court paper.\">\n"
+               "<meta name=\"claude:search\" content=\"A working preview of a website about AI and allocated loss adjustment expense (ALAE), the cost of defending insurance claims. Calculators cover who gains from AI, fee splits, matter budgets, settlement, shared defense cost and eroding limits, with state pages and a rules tracker. White pages with a blue band, like court paper.\">\n"
                "<style>" (str/replace css #"url\(\"?/fonts/([^)\"]+)\"?\)" (fn [[_ f]] (str "url(" (font-uri f) ")"))) "</style>")
     :body (str "<div id=\"app\" data-mode=\"preview\" data-page=\"home\">"
                (render (views/page {:mode :preview} :home state/initial)) "</div>")

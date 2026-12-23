@@ -1,0 +1,52 @@
+{:calc/id :plaintiff-growth
+ :calc/title "When plaintiff firms reinvest"
+ :calc/question "If a plaintiff firm spends its AI savings on finding clients, how many more claims arrive?"
+ :calc/lines #{:gl}
+ :calc/intro "A defense firm that works faster bills less. A plaintiff firm that works faster keeps the money and can spend it on advertising. This follows that money to the claims it brings in."
+
+ :calc/inputs
+ [{:id cases :label "Cases the firm resolves a year" :unit :count :default 1000 :min 0}
+  {:id fee :label "Average fee per resolved case" :unit :usd :default 11954 :min 0}
+  {:id freed :label "Share of fees AI frees up" :unit :percent :default 0.058 :min 0 :max 1
+   :hint "The company's own estimate of what's possible, not a result."}
+  {:id reinvest :label "Freed money spent on marketing" :unit :percent :default 1 :min 0 :max 1}
+  {:id acquire :label "Marketing cost per signed client" :unit :usd :default 4267 :min 0
+   :hint "The next client usually costs more than the average one. Try a higher number."}
+  {:id resolved :label "Signed cases that end in payment" :unit :percent :default 0.65 :min 0 :max 1}
+  {:id new :label "Extra cases that are new claims" :unit :percent :default 0.25 :min 0 :max 1
+   :hint "The rest would have gone to another firm. We made this number up, and it matters most."}
+  {:id payment :label "Average payment per case" :unit :usd :default 32308 :min 0}
+  {:id suit :label "Cases that reach a lawsuit" :unit :percent :default 0.31 :min 0 :max 1}
+  {:id defense :label "Defense cost per lawsuit" :unit :usd :default 20000 :min 0}]
+
+ :calc/formulas
+ [{:id freed-money :label "Money AI frees for marketing" :unit :usd :expr (* cases fee freed reinvest)}
+  {:id extra-signed :label "Extra clients signed" :unit :count :expr (/ freed-money acquire)}
+  {:id extra-resolved :label "Extra cases that end in payment" :unit :count :expr (* extra-signed resolved)}
+  {:id growth :label "Growth in the firm's cases" :unit :percent :expr (/ extra-resolved cases)}
+  {:id new-claims :label "Claims that wouldn't have been made" :unit :count :expr (* extra-resolved new)}
+  {:id payments :label "Payments on new claims" :unit :usd :expr (* new-claims payment)}
+  {:id defense-total :label "Defense cost on new claims" :unit :usd :expr (* new-claims suit defense)}
+  {:id total :label "New cost to carriers" :unit :usd :expr (+ payments defense-total)}]
+
+ :calc/conclusions
+ [{:say ["AI frees " freed-money " a year for this firm. Spent on marketing, it brings in enough clients for " growth
+         " more paid cases. The ones nobody would otherwise have brought cost carriers " total " a year."]}]
+ :calc/figures [freed-money growth total]
+ :calc/bars-title "Dollars a year"
+ :calc/bars
+ [{:label "Plaintiff firm" :bars [{:label "Freed by AI" :id freed-money :tone :firm}]}
+  {:label "Carriers" :bars [{:label "Payments" :id payments :tone :payer} {:label "Defense" :id defense-total :tone :payer}]}]
+ :calc/watch total
+
+ :calc/presets
+ [{:label "Clients cost $2,000, as in the company's example" :inputs {acquire 2000}}
+  {:label "Half goes to profit" :inputs {reinvest 0.5}}
+  {:label "No new claims" :inputs {new 0}}]
+
+ :calc/starting "Fees, payments and the share resolved come from an example in an investor presentation by Atticor, a company that runs back offices for plaintiff firms. It calls them illustrative. The marketing cost is what it says its injury firms paid in September 2026, unaudited. The share of new claims, the cost per lawsuit and the number of cases are made up."
+
+ :calc/cautions
+ ["This is one firm. If every firm spends more on the same audience, each client costs more and the growth shrinks."
+  "Most extra clients probably move from one firm to another. Only claims that nobody would have brought add to what carriers pay."
+  "A claim that wouldn't have been brought isn't a false claim. Many injured people never ask for a lawyer."]}

@@ -115,6 +115,48 @@
       [:li "Who owns that index when a carrier leaves the case?"]
       [:li "Can expert cost come down if experts start from a sorted file?"]]]]})
 
+(def ^:private atticor-deck
+  "https://www.sec.gov/Archives/edgar/data/2122505/000110465926137173/tm2631684d1_ex99-2.htm")
+
+(def plaintiff-side
+  {:title "How the other side makes money"
+   :intro "A plaintiff's firm is paid a share of what it recovers. When it gets faster, it keeps the money. An hourly defense firm that gets faster loses it. Anyone paying for a defense needs to know what the other side does with the difference."
+   :sections
+   [[:section
+     [:h2 "A rare look at the numbers"]
+     [:p "Injury firms are private and don't publish their books. Atticor runs marketing, intake and back offices for a group of them, and it plans to go public by merging with a listed company. So its " [:a {:href atticor-deck} "investor presentation"] " is on file with the SEC. It gives this example of one firm's cases, on page 17."]
+     [:div.scroll
+      [:table.reading
+       [:thead [:tr [:th "Atticor's example"] [:th "All paid cases"] [:th "Settled before a lawsuit"] [:th "After a lawsuit"]]]
+       [:tbody
+        [:tr [:td "Paid cases from 100 inquiries"] [:td "13"] [:td "9"] [:td "4"]]
+        [:tr [:td "Average payment"] [:td "$32,308"] [:td "$20,000"] [:td "$60,000"]]
+        [:tr [:td "Lawyers' share"] [:td "37%"] [:td "33%"] [:td "40%"]]
+        [:tr [:td "Fee per case"] [:td "$11,954"] [:td "$6,600"] [:td "$24,000"]]]]]
+     [:p "In the example, 20 of the 100 people who call sign up, and each costs $2,000 in marketing. The company's own injury firms paid more than twice that in September 2026, about $4,267 (page 45). Read all of this with care. The company calls the example illustrative, it isn't audited, and it was written to sell shares."]]
+    [:section
+     [:h2 "Where the fee goes"]
+     [:p "Page 20 splits a typical firm's revenue: 30% marketing, 30% payroll, 10% other costs and 30% profit. Its firms' reported 2025 figures put payroll nearer 40% (page 42). The company estimates that AI could take on work worth 5.8% of revenue. Most of that is office work on cases. Lawyers' time is only 0.7 points of it."]
+     [:p "That's a modest number. What matters is the plan for it, which is to reinvest in growth. Money a plaintiff's firm saves can buy more clients, and some of those clients are claims a carrier wouldn't otherwise have seen. " [:page/link :plaintiff-growth "Follow that money"] "."]]
+    [:section
+     [:h2 "What it means for the defense"]
+     [:ul
+      [:li "Most cases settle before defense counsel arrives, though the larger ones don't. The company says about 70% of its firms' settlements come before a lawsuit, so extra claims would reach adjusters first."]
+      [:li "It tells investors that cost and pressure on the defendant rise as a case goes on. Time is part of the plaintiff's position, and a defense that answers early takes some of it away."]
+      [:li "Claims executives have noticed. In a 2026 survey, more than 80% called AI on the plaintiff side a moderate or significant concern, and inaccurate exposure analysis was their top complaint about their own lawyers. See " [:page/link :rules "the rules and evidence"] "."]
+      [:li "On one claim, a small change in the payment outweighs the whole saving on the defense bill. " [:page/link :who-gains "Try it with your numbers"] "."]]]
+    [:section
+     [:h2 "Outside money, on both sides"]
+     [:p "In most states only lawyers can own a law firm. Investors own a separate service company instead, called a management services organization, and the firm pays it for marketing, technology and administration. Atticor says its charges aren't a share of legal fees. It also lists California, Colorado, Illinois and South Carolina as places where recent laws or opinions restrict this kind of investment."]
+     [:p "Defense firms are trying the same structure. Wood Smith Henning & Berman announced one in October 2026 with " [:a {:href "https://www.charlesbank.com/news/wood-smith-henning-berman-announces-formation-of-mso-and-strategic-growth-investment-from-charlesbank-capital-partners/"} "money from Charlesbank"] ", partly to pay for technology. We've read only excerpts of that announcement. The two sides aren't in the same position, though. Carriers largely set what a defense firm can charge, so its investors can't count on fees growing with results."]]
+    [:section
+     [:h2 "What nobody has shown yet"]
+     [:ul
+      [:li "Whether AI raises settlements. Companies that sell these tools say so, and we found no independent study."]
+      [:li "How many extra clients bring new claims, and how many just change firms."]
+      [:li "Whether these numbers hold beyond injury cases. The presentation doesn't cover construction defect, and it assumes a much lower share, about 19%, in workers' comp."]]
+     [:p "This page explains how a business works. It isn't investment advice."]]]})
+
 (def florida
   "The state page. `aialae.views/florida-page` adds the numbers and the rules
   from the state data."

@@ -116,11 +116,11 @@
 
  {:law/id :tx-anti-indemnity
   :law/state "TX" :law/lines #{:cd :gl} :law/topic :contract-indemnity
-  :law/title "Insurance Code 151.102 to 151.104" :law/when "Contracts from January 1, 2012"
-  :law/says "A construction contract can't make one party indemnify or defend another for the other's own negligence, except for injuries to the indemnitor's own workforce. Additional insured coverage is void to the same extent. A law firm summary says single-family homes, townhouses and duplexes are outside the rule."
-  :law/so-what "On covered projects, a tender has to be sorted by whose fault is alleged. On houses it may not, so the project type decides who carries the defense."
+  :law/title "Insurance Code 151.102 to 151.105" :law/when "Contracts from January 1, 2012"
+  :law/says "A construction contract can't make one party indemnify or defend another for the other's own negligence, except for injuries to the indemnitor's own workforce. Additional insured coverage is void to the same extent. Section 151.105 leaves out single-family houses, townhouses, duplexes and a city's public works projects. We read the 2011 act, not later amendments."
+  :law/so-what "On covered projects, a tender has to be sorted by whose fault is alleged. On houses and city jobs it may not, so the project type decides who carries the defense."
   :law/source {:label "Texas H.B. 2093, enrolled" :url "https://capitol.texas.gov/tlodocs/82R/billtext/html/HB02093F.htm"}
-  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :ny-reg-107
   :law/state "NY" :law/lines #{:gl :cd} :law/topic :defense-in-limits
@@ -165,10 +165,10 @@
  {:law/id :nv-defense-outside-limits
   :law/state "NV" :law/lines #{:gl :cd} :law/topic :defense-in-limits
   :law/title "AB 398, defense outside limits" :law/when "Policies issued or renewed from October 1, 2023"
-  :law/says "Liability policies can't reduce the limit by defense cost, apply defense cost to the deductible, or otherwise limit defense coverage. The emergency regulation confined the law to authorized insurers and let insureds choose a separate defense limit, even zero. We haven't confirmed the permanent regulation or any later change."
+  :law/says "Liability policies can't reduce the limit by defense cost or otherwise limit the availability of coverage for it. An early version of the bill also covered applying defense cost to the deductible, but the enacted text we saw quoted doesn't. The emergency regulation confined the law to authorized insurers and let insureds choose a separate defense limit, even zero. We haven't confirmed the permanent regulation or any later change."
   :law/so-what "Surplus lines policies, common in construction, may still erode. Read the policy instead of assuming."
-  :law/source {:label "Nevada AB 398 (2023)" :url "https://archive.leg.state.nv.us/Session/82nd2023/Bills/AB/AB398.pdf"}
-  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+  :law/source {:label "Nevada AB 398, enrolled (LegiScan)" :url "https://legiscan.com/NV/text/AB398/id/2820434/Nevada-2023-AB398-Enrolled.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
 
  {:law/id :nv-recoupment
   :law/state "NV" :law/lines #{:gl :cd} :law/topic :recoupment
@@ -208,4 +208,332 @@
   :law/says "A construction agreement can't make one party indemnify, insure or defend another for the other's own fault. An obligation limited to the first party's own share of fault is still allowed."
   :law/so-what "Defense cost follows percentages of fault, so the evidence for those percentages is worth organizing early."
   :law/source {:label "C.R.S. 13-21-111.5" :url "https://law.justia.com/codes/colorado/2016/title-13/damages-and-limitations-on-actions/article-21/part-1/section-13-21-111.5/index.html"}
-  :law/read :reported :law/checked "2026-12-22" :law/review :draft}]
+  :law/read :reported :law/checked "2026-12-22" :law/review :draft}
+
+ {:law/id :tx-recoupment
+  :law/state "TX" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "Aldous v. Darwin, getting defense cost back" :law/when "March 16, 2017"
+  :law/says "A federal appeals court refused to recognize an insurer's right under Texas law to win back defense costs it said it had overpaid, where the claim rested on fairness and not on the policy. It relied on two Texas Supreme Court decisions about settlements, including Frank's Casing in 2008. The Texas Supreme Court hasn't decided the point for defense costs in anything we found."
+  :law/so-what "Settle rates and scope before the bills are paid. A later claim for overpayment is unlikely to work unless the policy provides for it."
+  :law/source {:label "Fifth Circuit, No. 16-10537" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ca5-16-10537/pdf/USCOURTS-ca5-16-10537-0.pdf"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :co-recoupment
+  :law/state "CO" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "Cribari v. Allstate, getting defense cost back" :law/when "June 3, 2021"
+  :law/says "A federal appeals court restated its 2010 prediction that Colorado lets an insurer recover defense costs when a court finds it had no duty to defend, and extended it to other payments made under a reservation of rights. It noted that Colorado's own appeals court has cited the 2010 decision. For construction professionals, section 13-20-808 adds its own conditions."
+  :law/so-what "Reserving the right early and in writing is what keeps the money recoverable."
+  :law/source {:label "Tenth Circuit, No. 19-1425" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ca10-19-01425/pdf/USCOURTS-ca10-19-01425-0.pdf"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :ca-recoupment
+  :law/state "CA" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "Buss v. Superior Court, getting defense cost back" :law/when "1997"
+  :law/says "When a suit mixes claims, the insurer must defend all of it if any claim is potentially covered. It can then seek repayment of the defense cost for claims that weren't even potentially covered, if it reserved that right. We read this in two federal court opinions that apply Buss, not in Buss itself."
+  :law/so-what "Only cost that belongs to an uncovered claim comes back, so time entries coded by claim are the evidence."
+  :law/source {:label "E.D. Cal., No. 16-1238, applying Buss (2018)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-caed-2_16-cv-01238/pdf/USCOURTS-caed-2_16-cv-01238-0.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :ny-recoupment
+  :law/state "NY" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "American Western Home v. Gjonaj Realty" :law/when "December 30, 2020"
+  :law/says "A New York appeals court held that an insurer can't recover defense costs after a finding of no coverage unless the policy says so, even if it reserved the right. Commentators say an earlier decision from another appeals department in the state went the other way. We found no ruling from New York's highest court."
+  :law/so-what "The answer may turn on where in New York the case is filed. Check the policy for a repayment clause first."
+  :law/source {:label "New York Official Reports, 2020 NY Slip Op 08027" :url "https://www.nycourts.gov/REPORTER/3dseries/2020/2020_08027.htm"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :il-defect-occurrence
+  :law/state "IL" :law/lines #{:cd} :law/topic :who-pays-the-defense
+  :law/title "Acuity v. M/I Homes, defects and the duty to defend" :law/when "2023"
+  :law/says "The Illinois Supreme Court overruled appeals decisions that had kept many construction defect suits outside general liability coverage. In 2024 a federal appeals court applied it and said an architect's insurer owes a defense. We read the federal opinion, not the Illinois one."
+  :law/so-what "Tenders that were refused under the old rule may be worth sending again."
+  :law/source {:label "Seventh Circuit, No. 23-1152, applying Acuity (2024)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ca7-23-01152/pdf/USCOURTS-ca7-23-01152-0.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :il-155
+  :law/state "IL" :law/lines #{:gl :cd} :law/topic :who-pays-the-other-side
+  :law/title "215 ILCS 5/155, unreasonable claim handling" :law/when "Text quoted in 2023"
+  :law/says "If an insurer's refusal or delay is vexatious and unreasonable, a court can add the policyholder's attorney fees plus one further amount. That amount is capped by one of three measures: 60% of the recovery, $60,000, or the gap between the recovery and the insurer's best offer."
+  :law/so-what "The added amount can be small next to the fees, so the cost of a coverage fight is mostly two sets of lawyers."
+  :law/source {:label "N.D. Ill., No. 20-5293, quoting the statute (2023)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_20-cv-05293/pdf/USCOURTS-ilnd-1_20-cv-05293-0.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :az-faulty-work
+  :law/state "AZ" :law/lines #{:cd} :law/topic :who-pays-the-defense
+  :law/title "Lennar v. Auto-Owners, faulty work and damage" :law/when "2007"
+  :law/says "Faulty work alone isn't covered by a general liability policy, but damage the faulty work causes to other property can be. A claim that alleges resulting damage is enough to raise the duty to defend. We read this in a 2020 federal opinion that applies the Arizona case."
+  :law/so-what "Sorting repair cost from resulting damage, defect by defect, decides what the carrier owes."
+  :law/source {:label "D. Ariz., No. 18-8092, applying Lennar (2020)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-azd-3_18-cv-08092/pdf/USCOURTS-azd-3_18-cv-08092-4.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :az-fee-shifting
+  :law/state "AZ" :law/lines #{:gl :cd} :law/topic :who-pays-the-other-side
+  :law/title "A.R.S. 12-341.01, fees in contract cases" :law/when "Text quoted in 2020"
+  :law/says "In a contested case arising from a contract, the court may award the successful party reasonable attorney fees. Insurance policies are contracts, so this reaches coverage fights. In the 2020 case we read, an association got back part of its defense costs and was treated as the successful party."
+  :law/so-what "Losing a dispute over who defends can mean paying the other side's coverage lawyer too."
+  :law/source {:label "D. Ariz., No. 18-4857, quoting the statute (2020)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-azd-2_18-cv-04857/pdf/USCOURTS-azd-2_18-cv-04857-1.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :pa-no-recoupment
+  :law/state "PA" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "American and Foreign v. Jerry's Sport Center" :law/when "August 17, 2010"
+  :law/says "The Pennsylvania Supreme Court held that an insurer can't recover defense costs after a finding of no coverage unless the written policy gives it that right. A reservation of rights letter can't create one."
+  :law/so-what "Paying for a defense in Pennsylvania is usually final. The place to change that is the policy form."
+  :law/source {:label "Pennsylvania Supreme Court opinion (Justia)" :url "https://law.justia.com/cases/pennsylvania/supreme-court/2010/j-48-2009mo.html"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :pa-faulty-work
+  :law/state "PA" :law/lines #{:cd} :law/topic :who-pays-the-defense
+  :law/title "Kvaerner v. Commercial Union, faulty work" :law/when "2006"
+  :law/says "The Pennsylvania Supreme Court held that a claim based only on faulty workmanship isn't an accident, so it isn't an occurrence and the general liability insurer owed no defense. Courts still argue over damage to property other than the insured's own work. We read this in a 2017 federal opinion that quotes the case."
+  :law/so-what "In Pennsylvania the wording of the defect complaint can decide whether a carrier pays for any defense."
+  :law/source {:label "E.D. Pa., No. 15-6509, quoting Kvaerner (2017)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-paed-5_15-cv-06509/pdf/USCOURTS-paed-5_15-cv-06509-0.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :pa-wc-contest
+  :law/state "PA" :law/lines #{:wc} :law/topic :who-pays-the-other-side
+  :law/title "Workers' Compensation Act section 440" :law/when "Current"
+  :law/says "When a worker wins a contested claim, the insurer pays the worker's attorney unless it shows it had a reasonable basis for the contest. The judge sets the amount from the difficulty of the case, the skill needed and the time spent."
+  :law/so-what "The file has to show why the claim was contested on the day it was contested. That is a records task as much as a legal one."
+  :law/source {:label "Ramich v. WCAB, Commonwealth Court of Pennsylvania (Justia)" :url "https://law.justia.com/cases/pennsylvania/commonwealth-court/1999/3055cd97.html"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :pa-repose
+  :law/state "PA" :law/lines #{:cd} :law/topic :deadline
+  :law/title "42 Pa.C.S. 5536, twelve years to sue" :law/when "Text applied in 2017"
+  :law/says "Claims over the design or construction of an improvement to real property end 12 years after it is finished. A federal court used the limit in 2017 to end a case about playground equipment. We haven't checked the exceptions."
+  :law/so-what "Twelve years of project records may be needed, against seven in Florida. Old files are where search tools help most."
+  :law/source {:label "M.D. Pa., No. 14-1376, applying the statute (2017)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-pamd-1_14-cv-01376/pdf/USCOURTS-pamd-1_14-cv-01376-1.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :nj-wc-fee-cap
+  :law/state "NJ" :law/lines #{:wc} :law/topic :who-pays-the-other-side
+  :law/title "N.J.S.A. 34:15-64, claimant fee cap" :law/when "August 22, 2024"
+  :law/says "New Jersey raised the cap on a worker's attorney fee from 20% to 25% of the award, for every claim pending on that date or later. One firm says judges commonly put 60% of the fee on the employer's side in approved settlements."
+  :law/so-what "The other side's fee went up by law, so a before-and-after comparison of claim cost in New Jersey has to account for August 2024."
+  :law/source {:label "New Jersey P.L. 2024, chapter 55" :url "https://pub.njleg.gov/Bills/2024/AL24/55_.HTM"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :nj-coverage-fees
+  :law/state "NJ" :law/lines #{:gl :cd} :law/topic :who-pays-the-other-side
+  :law/title "Rule 4:42-9(a)(6), fees in coverage fights" :law/when "Text quoted in 2020"
+  :law/says "A court may award attorney fees to whoever succeeds in a suit on a liability or indemnity policy. That includes another insurer that had to pay for a defense the first one wrongly refused. The award is at the judge's discretion. We haven't checked for later changes to the rule."
+  :law/so-what "Turning down a tender can cost the defense, plus the fees of the carrier that took it."
+  :law/source {:label "D.N.J., No. 10-6235, quoting the rule (2020)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-njd-2_10-cv-06235/pdf/USCOURTS-njd-2_10-cv-06235-2.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :nj-anti-indemnity
+  :law/state "NJ" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "N.J.S.A. 2A:40A-1, construction indemnity" :law/when "Text quoted in 2021"
+  :law/says "A construction contract can't make one party indemnify another for the other's sole negligence. Shared fault is different. New Jersey courts have said that a promise to cover someone who is 99% at fault may be enforced."
+  :law/so-what "Broad clauses mostly survive here, so defense cost tends to move down to subcontractors."
+  :law/source {:label "D.N.J., No. 20-3815, quoting the statute (2021)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-njd-3_20-cv-03815/pdf/USCOURTS-njd-3_20-cv-03815-0.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :ga-no-recoupment
+  :law/state "GA" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "Continental Casualty v. Winder Laboratories" :law/when "July 13, 2023"
+  :law/says "A federal appeals court predicted that Georgia's Supreme Court wouldn't let an insurer recover defense costs on the strength of a reservation of rights letter alone. The policy has to provide for it. Federal courts in Georgia still call the question open under state law."
+  :law/so-what "The faster route to saving money is an early ruling on coverage, because the duty to defend ends when the court rules."
+  :law/source {:label "Eleventh Circuit, No. 21-11758" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ca11-21-11758/pdf/USCOURTS-ca11-21-11758-0.pdf"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :ga-wc-fees
+  :law/state "GA" :law/lines #{:wc} :law/topic :who-pays-the-other-side
+  :law/title "Board Rule 108, claimant fees" :law/when "2026 rules"
+  :law/says "A claimant's fee contract can't exceed 25% of weekly benefits, or run past 400 weeks unless the Board approves. Separately, under section 34-9-108 the Board can put the other side's fees on a party that defended without reasonable grounds. An agreement to drop that claim in exchange for starting benefits is void. We read the Board's rules, and only excerpts of the statute."
+  :law/so-what "Fees assessed for an unreasonable defense can't be bargained away by paying late, so the first decision on the claim matters most."
+  :law/source {:label "Georgia State Board of Workers' Compensation, 2026 Rules" :url "https://sbwc.georgia.gov/document/publication/2026-rules/download"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :ga-anti-indemnity
+  :law/state "GA" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "O.C.G.A. 13-8-2(b), construction indemnity" :law/when "Text quoted in 2021"
+  :law/says "A construction contract can't make one party indemnify, insure or defend another for the other's sole negligence. Georgia courts test the wording of the clause, so a clause broad enough to reach sole negligence can fail entirely."
+  :law/so-what "Read the clause before tendering. If it is void, the defense stays where it started."
+  :law/source {:label "N.D. Ga., No. 17-5147, quoting the statute (2021)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-gand-1_17-cv-05147/pdf/USCOURTS-gand-1_17-cv-05147-0.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :nc-no-recoupment
+  :law/state "NC" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "Hanover v. Blue Ridge Property Management" :law/when "September 28, 2020"
+  :law/says "A federal trial court found no North Carolina decision on point and predicted that an insurer can't recover defense costs when the policy doesn't provide for it, even though the insurer reserved the right."
+  :law/so-what "One trial court's prediction isn't settled law, but plan as if defense dollars don't come back."
+  :law/source {:label "M.D.N.C., No. 18-1018" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ncmd-1_18-cv-01018/pdf/USCOURTS-ncmd-1_18-cv-01018-0.pdf"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :nc-anti-indemnity
+  :law/state "NC" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "N.C.G.S. 22B-1, construction indemnity" :law/when "Text quoted in 2014 and 2016"
+  :law/says "A construction contract can't make one party indemnify another for the other's negligence, in whole or in part. A promise to cover your own negligence is still good."
+  :law/so-what "Each party's own share of fault drives who pays, so evidence that divides fault is worth paying for early."
+  :law/source {:label "Bankr. E.D.N.C., No. 10-00023, quoting the statute (2016)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-nceb-8_10-ap-00023/pdf/USCOURTS-nceb-8_10-ap-00023-56.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :nc-wc-fees
+  :law/state "NC" :law/lines #{:wc} :law/topic :who-pays-the-other-side
+  :law/title "N.C.G.S. 97-88.1, fees without reasonable ground" :law/when "Current"
+  :law/says "If the Industrial Commission finds that a hearing was brought or defended without reasonable ground, it may charge the whole cost, including attorney fees, to the side responsible."
+  :law/so-what "The test looks at the reasons for the defense. Write them down when the claim is denied."
+  :law/source {:label "North Carolina Industrial Commission, G.S. 97-88.1" :url "https://www.ic.nc.gov/ncic/pages/statute/97-881.htm"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :la-anti-indemnity
+  :law/state "LA" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "La. R.S. 9:2780.1, construction indemnity" :law/when "Text quoted in 2025"
+  :law/says "A construction contract can't make one party indemnify or defend another for the other's own negligence, or for third parties the first party doesn't control. Additional insured coverage is allowed if there is evidence that the contractor recovered the cost of that insurance in the contract price."
+  :law/so-what "A line in the bid showing the insurance cost can decide who pays for the defense years later."
+  :law/source {:label "E.D. La., No. 23-5428, quoting the statute (2025)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-laed-2_23-cv-05428/pdf/USCOURTS-laed-2_23-cv-05428-0.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :la-prorated-defense
+  :law/state "LA" :law/lines #{:gl} :law/topic :who-pays-the-defense
+  :law/title "Arceneaux v. Amstar, defense cost by years covered" :law/when "2016"
+  :law/says "The Louisiana Supreme Court split defense cost by each insurer's time on the risk in a long-exposure case, and tied that result to the policy language. In 2025 a federal court refused to split it under a different policy that had no duty to defend. We read the 2025 opinion, not Arceneaux itself."
+  :law/so-what "If a policyholder has gaps in its coverage history, it can end up paying part of its own defense. Finding old policies is worth real money."
+  :law/source {:label "E.D. La., No. 21-958, discussing Arceneaux (2025)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-laed-2_21-cv-00958/pdf/USCOURTS-laed-2_21-cv-00958-10.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :la-wc-fees
+  :law/state "LA" :law/lines #{:wc} :law/topic :who-pays-the-other-side
+  :law/title "La. R.S. 23:1201(F), unreasonable denial" :law/when "From court decisions"
+  :law/says "An employer or insurer that doesn't pay comp benefits on time can owe penalties and the worker's attorney fees, unless it reasonably disputed the claim with facts or medical evidence. Courts read this penalty narrowly. We haven't read the current statute."
+  :law/so-what "Medical evidence in hand before the denial is the defense to the fee."
+  :law/source {:label "McCarroll v. Airport Shuttle, Louisiana Supreme Court (Justia)" :url "https://law.justia.com/cases/louisiana/supreme-court/2000/00cc1123-opn.html"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :wa-no-recoupment
+  :law/state "WA" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "National Surety v. Immunex" :law/when "March 7, 2013"
+  :law/says "The Washington Supreme Court held, 5 to 4, that an insurer defending under a reservation of rights can't make the insured repay defense costs if a court later finds no duty to defend. If the insured gave notice late, the insurer can still reduce what it owes by proving real harm from the delay."
+  :law/so-what "Get the coverage ruling early. Until then the insurer pays for good."
+  :law/source {:label "Washington Supreme Court, No. 86535-3" :url "https://www.courts.wa.gov/opinions/pdf/865353.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :wa-coverage-fees
+  :law/state "WA" :law/lines #{:gl :cd} :law/topic :who-pays-the-other-side
+  :law/title "Olympic Steamship v. Centennial, coverage fees" :law/when "1991"
+  :law/says "An insured that has to sue to get the benefit of its policy is entitled to its attorney fees. That applies to disputes about whether there is coverage, not about how much a claim is worth. We read this in a 2021 federal opinion that quotes the case."
+  :law/so-what "A wrong denial means paying for the defense and for the lawyer who proved it was owed."
+  :law/source {:label "E.D. Wash., No. 18-031, quoting Olympic Steamship (2021)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-waed-2_18-cv-00031/pdf/USCOURTS-waed-2_18-cv-00031-8.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :wa-anti-indemnity
+  :law/state "WA" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "RCW 4.24.115, construction indemnity" :law/when "Current"
+  :law/says "A construction contract can't make one party cover another's sole negligence. When both are at fault, the promise is good only up to the first party's own share, and only if the contract says so expressly. Since 2012 the statute has named the duty and cost to defend."
+  :law/so-what "Defense cost is supposed to follow each party's share of fault, so expect a fight over percentages."
+  :law/source {:label "Washington Legislature, RCW 4.24.115" :url "https://lawfilesext.leg.wa.gov/Law/RCWPDF/RCW%20%20%204%20%20TITLE/RCW%20%20%204%20.%2024%20%20CHAPTER/RCW%20%20%204%20.%2024%20.115.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :ma-no-recoupment
+  :law/state "MA" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "Berkley National v. Atlantic-Newport Realty" :law/when "February 22, 2024"
+  :law/says "A federal appeals court refused to let an insurer recover either a settlement payment or its defense costs from the insured. On settlements it followed Massachusetts's highest court. On defense costs the ruling is narrower: the insurer hadn't shown that it reserved the right to get them back."
+  :law/so-what "Massachusetts hasn't settled what a clear reservation would do. Don't count on repayment."
+  :law/source {:label "First Circuit, No. 22-1959" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ca1-22-01959/pdf/USCOURTS-ca1-22-01959-0.pdf"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :ma-wc-fees
+  :law/state "MA" :law/lines #{:wc} :law/topic :who-pays-the-other-side
+  :law/title "452 CMR 1.19, the insurer pays when it loses" :law/when "Amended January 27, 2017"
+  :law/says "When the worker wins, the insurer pays the worker's attorney a fee set under section 13A, and the lawyer can't charge more on top. The insurer avoids the fee if it made a written offer in time, two days before a conference or five days before a hearing, and the order doesn't award more than the offer."
+  :law/so-what "A good early offer removes a fee. Valuing the claim faster has a direct price here."
+  :law/source {:label "452 CMR 1.19 (Cornell LII)" :url "https://www.law.cornell.edu/regulations/massachusetts/452-CMR-1-19"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :ma-anti-indemnity
+  :law/state "MA" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "M.G.L. c. 149, section 29C" :law/when "Text quoted in 2021"
+  :law/says "A construction contract can't make a subcontractor indemnify anyone for injury or damage that the subcontractor, its employees, agents or own subcontractors didn't cause."
+  :law/so-what "Causation decides who pays, so evidence on what each trade did is the first thing to organize."
+  :law/source {:label "D. Mass., No. 18-40197, quoting the statute (2021)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-mad-4_18-cv-40197/pdf/USCOURTS-mad-4_18-cv-40197-2.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :sc-reservation
+  :law/state "SC" :law/lines #{:cd :gl} :law/topic :who-pays-the-defense
+  :law/title "Stoneledge v. Cincinnati, vague reservation letters" :law/when "December 13, 2022"
+  :law/says "A federal appeals court held that two insurers couldn't deny coverage for judgments over defective townhomes, because their reservation of rights letters were too vague. It followed a 2017 South Carolina Supreme Court decision, Harleysville v. Heritage Communities, which said that a general denial with pasted policy text isn't enough."
+  :law/so-what "A form letter can turn an uncovered claim into a covered one. Writing a specific one is cheap by comparison."
+  :law/source {:label "Fourth Circuit, No. 19-2009" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ca4-19-02009/pdf/USCOURTS-ca4-19-02009-0.pdf"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :sc-time-on-risk
+  :law/state "SC" :law/lines #{:cd} :law/topic :who-pays-the-defense
+  :law/title "Crossmann v. Harleysville, damage over many years" :law/when "2011"
+  :law/says "When damage builds up over several policy periods, each insurer owes only the share for its own time on the risk. The policyholder carries the years it was uninsured or underinsured. This is about paying for damage, not defense cost. We read it in a 2020 federal opinion that explains the case."
+  :law/so-what "The dates when damage began and spread set each carrier's share. That is a data problem."
+  :law/source {:label "M.D.N.C., No. 18-932, explaining Crossmann (2020)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ncmd-1_18-cv-00932/pdf/USCOURTS-ncmd-1_18-cv-00932-1.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :sc-wc-fees
+  :law/state "SC" :law/lines #{:wc} :law/topic :who-pays-the-other-side
+  :law/title "Regulation 67-1205, claimant fees" :law/when "Current"
+  :law/says "A claimant's lawyer can charge up to a third of the compensation. If the lawyer was hired after a written settlement offer, the fee comes only from what is won above the offer."
+  :law/so-what "An early written offer shrinks the fee at stake, and so the reason to fight."
+  :law/source {:label "S.C. Code Regs. 67-1205 (Cornell LII)" :url "https://www.law.cornell.edu/regulations/south-carolina/R-67-1205"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :sc-anti-indemnity
+  :law/state "SC" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "S.C. Code 32-2-10, construction indemnity" :law/when "Current"
+  :law/says "A construction contract can't make one party indemnify another for damage caused solely by the other's negligence. A promise to cover your own negligence, total or partial, is fine."
+  :law/so-what "Only sole-fault clauses fail, so most tenders to subcontractors still have to be answered."
+  :law/source {:label "South Carolina Legislature, title 32, chapter 2" :url "https://www.scstatehouse.gov/code/t32c002.php"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :tn-wc-fees
+  :law/state "TN" :law/lines #{:wc} :law/topic :who-pays-the-other-side
+  :law/title "Tenn. Code 50-6-226, fees for a wrongful denial" :law/when "Applied in 2020"
+  :law/says "A claimant's fee is capped at 20% of the award. Separately, a court can make the employer pay the worker's reasonable fees when it wrongly denied the claim. The worker has to ask for it on that ground: in the case we read, the lawyer relied only on the 20% provision and got no fee on the medical bills. We haven't checked whether the wrongful-denial provision has been changed since."
+  :law/so-what "Wrong denials carry a second lawyer's bill, on top of the benefits."
+  :law/source {:label "Tennessee Workers' Compensation Appeals Board, Bowlin v. Servall" :url "https://www.tn.gov/content/dam/tn/workforce/documents/injuries/decisions/Bowlin_v_Servall_Pest_Control_LLC_Appeals_Board_Opinion.pdf"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :tn-anti-indemnity
+  :law/state "TN" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "Tenn. Code 62-6-123, construction indemnity" :law/when "Text quoted in 2020"
+  :law/says "A construction contract can't make one party indemnify another for damage caused by the other's sole negligence. How much of a broad clause survives was disputed in the case we read."
+  :law/so-what "Expect an argument over whether an overbroad clause falls entirely or only in part."
+  :law/source {:label "M.D. Tenn., No. 18-346, quoting the statute (2020)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-tnmd-3_18-cv-00346/pdf/USCOURTS-tnmd-3_18-cv-00346-0.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :va-anti-indemnity
+  :law/state "VA" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "Va. Code 11-4.1, construction indemnity" :law/when "Uniwest v. Amtech, 2010"
+  :law/says "The Virginia Supreme Court read this statute to void any construction clause broad enough to cover the other side's own negligence, even if that party was only partly at fault. Courts look at the wording of the contract and not at what happened."
+  :law/so-what "Many standard forms fail here. Check the clause before building a budget on passing the defense down."
+  :law/source {:label "Virginia Lawyer, February 2026" :url "https://virginialawyer.vsb.org/articles/is-that-indemnification-provision-enforceable-lessons-from-15-years-of-case-law-applying-va-code-11-4-1"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :va-wc-fees
+  :law/state "VA" :law/lines #{:wc} :law/topic :who-pays-the-other-side
+  :law/title "Va. Code 65.2-713, defending without grounds" :law/when "Current"
+  :law/says "If an employer or insurer defends a comp claim, or delays payment, without reasonable grounds, the Commission can charge it the whole cost of the proceeding, including the worker's attorney fee. Interest is added when the ground is delay."
+  :law/so-what "Reasonableness is judged from what the employer knew, so the record of what it knew and when is the defense."
+  :law/source {:label "Virginia Code 65.2-713 (FindLaw)" :url "https://codes.findlaw.com/va/title-65-2-workers-compensation/va-code-sect-65-2-713/"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :oh-recoupment
+  :law/state "OH" :law/lines #{:gl :cd} :law/topic :recoupment
+  :law/title "United National v. SST Fitness, applied in 2022" :law/when "November 1, 2022"
+  :law/says "Federal courts read Ohio law to let an insurer recover defense costs as an implied contract, if it clearly reserved the right in time and gave notice that it might ask for the money back. The rule comes from a 2002 federal appeals decision, repeated by a trial court in 2022. We found no Ohio Supreme Court ruling."
+  :law/so-what "The opposite of Pennsylvania next door. For a contractor working in both states, which law governs the policy is worth a look first."
+  :law/source {:label "E.D. Mich., No. 19-11294, applying Ohio law" :url "https://www.govinfo.gov/content/pkg/USCOURTS-mied-2_19-cv-11294/pdf/USCOURTS-mied-2_19-cv-11294-3.pdf"}
+  :law/read :primary :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :oh-anti-indemnity
+  :law/state "OH" :law/lines #{:cd :gl} :law/topic :contract-indemnity
+  :law/title "Ohio Rev. Code 2305.31, construction indemnity" :law/when "Text quoted in 2023"
+  :law/says "A construction contract can't make the party hired to do the work indemnify the hiring party for damage caused by the hiring party's negligence. Buying insurance for your own protection is still allowed."
+  :law/so-what "Each side usually pays for its own fault, so expect several defense firms on one project."
+  :law/source {:label "N.D. Ohio, No. 22-1108, quoting the statute (2023)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ohnd-3_22-cv-01108/pdf/USCOURTS-ohnd-3_22-cv-01108-0.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}
+
+ {:law/id :oh-faulty-work
+  :law/state "OH" :law/lines #{:cd} :law/topic :who-pays-the-defense
+  :law/title "Westfield v. Custom Agri, faulty work" :law/when "2012"
+  :law/says "The Ohio Supreme Court held that a claim for defective workmanship, by itself, isn't property damage caused by an occurrence under a general liability policy. Damage that follows from the work can still be covered. We read this in two federal opinions that apply it."
+  :law/so-what "How the complaint describes the damage decides whether there is a funded defense."
+  :law/source {:label "S.D. Ohio, No. 14-1676, applying Custom Agri (2016)" :url "https://www.govinfo.gov/content/pkg/USCOURTS-ohsd-2_14-cv-01676/pdf/USCOURTS-ohsd-2_14-cv-01676-2.pdf"}
+  :law/read :reported :law/checked "2026-12-23" :law/review :draft}]

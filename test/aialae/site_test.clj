@@ -1,5 +1,7 @@
 (ns aialae.site-test
-  (:require [aialae.catalog :as catalog]
+  (:require [malli.core :as m]
+            [aialae.schema :as schema]
+            [aialae.catalog :as catalog]
             [aialae.jurisdiction :as jurisdiction]
             [aialae.site :as site]
             [aialae.state :as state]
@@ -70,8 +72,28 @@
 
 (deftest every-page-reaches-every-state-from-the-menu
   (doseq [[path page] html
-          :let [menu (second (re-find #"(?s)<details class=\"menu\"[^>]*>(.*?)</details>" page))]]
-    (is (= (map #(str "/states/" (name (:id %)) "/") views/state-pages)
+          :let [menu (second (re-find #"(?s)<details[^>]* class=\"menu\"[^>]*>(.*?)</details>" page))]]
+    (is (= (cons "/states/" (map #(str "/states/" (name (:id %)) "/") views/state-pages))
            (all #"href=\"([^\"]+)\"" menu))
         path)
     (is (= (str/starts-with? path "/states/") (str/includes? menu "aria-current")) path)))
+
+(deftest every-state-rule-and-figure-is-on-its-page
+  (doseq [{:keys [id state]} views/state-pages
+          :let [page (html (str "/states/" (name id) "/"))]]
+    (testing state
+      (doseq [law jurisdiction/laws :when (= state (:law/state law))]
+        (is (str/includes? page (str "id=\"law-" (name (:law/id law)) "\"")) (:law/id law)))
+      (doseq [rule catalog/rules :when (= state (:rule/state rule))]
+        (is (str/includes? page (str "id=\"rule-" (name (:rule/id rule)) "\"")) (:rule/id rule))))))
+
+(deftest only-florida-shows-a-number-made-from-naic-data
+  ;; The site owner is still deciding how to use the NAIC's figures. Until then, no other page may.
+  (doseq [[path page] html :when (not= "/states/florida/" path)]
+    (is (not (str/includes? page "warns against drawing conclusions from one year")) path)))
+
+(deftest searched-states-are-valid-and-listed
+  (is (m/validate schema/Checked catalog/checked))
+  (doseq [[state found] (:states catalog/checked)
+          :when (not-any? #(= state (:rule/state %)) catalog/rules)]
+    (is (str/includes? (html "/states/") (jurisdiction/state-names state)) found)))

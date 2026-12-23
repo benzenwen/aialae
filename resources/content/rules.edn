@@ -79,10 +79,10 @@
   :rule/kind :law
   :rule/where "Federal, M.D. Florida"
   :rule/when "2026"
-  :rule/says "Florida's state rule doesn't bind federal courts. In the Middle District, Judge Berger's order of April 2, 2026 reportedly requires a certificate on every paper saying either that no generative AI was used or that a person checked the result. Judge Moe reportedly requires a certification under penalty of perjury in cases where the order is entered. We found no district-wide AI filing rule in any of Florida's three districts."
+  :rule/says "Florida's state rule doesn't bind federal courts. The Florida Bar Journal reports that Judge Berger's order of April 2, 2026 requires a certificate saying either that no generative AI was used or that a person reviewed the filing and checked every authority. It reports that Judge Moe's May 2026 order requires detailed certifications, word for word, under penalty of perjury. We haven't read either order. We found no district-wide AI filing rule in any of Florida's three districts."
   :rule/so-what "A case removed to federal court can pick up a certificate that state court doesn't allow. Check the assigned judge's orders on removal."
-  :rule/source {:label "Judge Berger's standing order on AI" :url "https://www.flmd.uscourts.gov/standing-order-judge-berger-ai"}
-  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+  :rule/source {:label "Florida Bar Journal, The Listening Courtroom" :url "https://www.floridabar.org/the-florida-bar-journal/the-listening-courtroom-recording-devices-ai-notetakers-and-generative-ai-in-florida-state-and-federal-court-proceedings/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
 
  ;; --- Nationwide and federal ---
  {:rule/id :aba-512
@@ -120,14 +120,47 @@
 
  {:rule/id :who-pays
   :rule/state "US"
-  :rule/title "Payers haven't agreed on who buys the tools"
+  :rule/title "No carrier in the survey offered to buy the tools"
   :rule/kind :data
   :rule/where "United States"
-  :rule/when "April 2026"
-  :rule/says "In a survey of claims and litigation executives, half said law firms should pay for AI tools. The other half hadn't settled on a policy."
-  :rule/so-what "If the firm buys the tool and the carrier keeps the hours, the firm has little reason to use it. Test that with your own numbers."
-  :rule/source {:label "Claims Journal" :url "https://www.claimsjournal.com/news/national/2026/04/20/337005.htm"}
-  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+  :rule/when "March 2026"
+  :rule/says "Half of the claims executives surveyed said law firms should absorb the cost of AI tools as overhead. The other half had no policy yet. None chose the answer that carriers should contribute. More than 70 chief claim and litigation officers took part, though not all answered every question. The sponsors include companies that sell AI to claims departments."
+  :rule/so-what "The authors, who support carriers paying, say the hourly bill gives firms the least reason to adopt AI and asks them to fund it."
+  :rule/source {:label "2026 CLM Litigation Management Study, pages 64 and 65" :url "https://static1.squarespace.com/static/5c2a1aceaa49a1c4beb75645/t/69c012102b5c1a4793a3445d/1774195216992/2026+CLM+Litigation+Management+Study_Report+of+Findings_vfinal_03.23.26.pdf"}
+  :rule/read :primary :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :clm-quarter
+  :rule/state "US"
+  :rule/title "Defense is about a quarter of what a lawsuit costs"
+  :rule/kind :data
+  :rule/where "United States"
+  :rule/when "March 2026"
+  :rule/says "Asked what share of total case cost goes to legal fees and expenses, claims executives gave a median of 25%. The rest is the settlement or judgment. The survey asked for rough estimates, so this is opinion from people who see the numbers, not a count. About 64% said spending more on defense doesn't lower the payment, down from 81% in 2023."
+  :rule/so-what "Cutting a defense bill by 15% is worth as much as a 5% change in the payment. Measure both."
+  :rule/source {:label "2026 CLM Litigation Management Study, pages 36 and 39" :url "https://static1.squarespace.com/static/5c2a1aceaa49a1c4beb75645/t/69c012102b5c1a4793a3445d/1774195216992/2026+CLM+Litigation+Management+Study_Report+of+Findings_vfinal_03.23.26.pdf"}
+  :rule/read :primary :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :clm-exposure
+  :rule/state "US"
+  :rule/title "Carriers' top complaint is bad exposure analysis"
+  :rule/kind :data
+  :rule/where "United States"
+  :rule/when "March 2026"
+  :rule/says "Claims executives ranked inaccurate exposure analysis first among recurring problems with outside counsel, up from sixth. Billing fell to fifth. About 85% said most lawsuits settle later than they need to."
+  :rule/so-what "A firm that uses AI to value a case sooner and better is answering the question carriers are asking. A cheaper bill answers the fifth one."
+  :rule/source {:label "2026 CLM Litigation Management Study, pages 80 and 81" :url "https://static1.squarespace.com/static/5c2a1aceaa49a1c4beb75645/t/69c012102b5c1a4793a3445d/1774195216992/2026+CLM+Litigation+Management+Study_Report+of+Findings_vfinal_03.23.26.pdf"}
+  :rule/read :primary :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :atticor-deck
+  :rule/state "US"
+  :rule/title "What a plaintiff firm expects from AI"
+  :rule/kind :data
+  :rule/where "Injury firms in about 20 states"
+  :rule/when "December 2026"
+  :rule/says "Atticor, which runs back offices for injury firms, told investors that AI could take on work worth 5.8% of a firm's revenue, mostly office work on cases. It presents the savings as money to reinvest in growth. The figures are its own estimates, unaudited, and written to attract investors."
+  :rule/so-what "Expect plaintiff firms to use AI savings to find more clients. That adds claims, which no cut in the defense bill will show."
+  :rule/source {:label "Atticor investor presentation, pages 17 to 20" :url "https://www.sec.gov/Archives/edgar/data/2122505/000110465926137173/tm2631684d1_ex99-2.htm"}
+  :rule/read :primary :rule/checked "2026-12-23" :rule/review :draft}
 
  {:rule/id :ledes-ai
   :rule/state "US" :rule/status :proposed
@@ -177,12 +210,12 @@
   :rule/state "US"
   :rule/title "The national model bulletin on insurers' AI"
   :rule/kind :standard
-  :rule/where "About 27 states, plus D.C. and Puerto Rico"
+  :rule/where "About 28 states, plus D.C. and Puerto Rico"
   :rule/when "Model from December 2023"
-  :rule/says "Reports based on the regulators' association map of October 8, 2026 count 27 states, D.C. and Puerto Rico as adopters. They include Illinois, Pennsylvania, New Jersey, Mississippi, South Carolina and North Dakota. California, Colorado, New York and Texas have their own rules or guidance. Florida is on neither list. The bulletin reportedly doesn't require human review of a claim decision."
-  :rule/so-what "In an adopting state, expect the regulator to ask for a written AI program, including for vendors used in claims."
+  :rule/says "One December 2026 tracker says the regulators' association lists 28 states, D.C. and Puerto Rico: AK, AR, CT, DE, HI, IL, IA, KY, MD, MA, MI, MS, NE, NV, NH, NJ, NC, ND, OK, PA, RI, SC, TX, VT, VA, WA, WV and WI. Others count 27, without Texas, whose June 2026 bulletin is its own guidance. California, Colorado and New York have their own rules. Florida isn't on either list. The bulletin reportedly doesn't require human review of a claim decision."
+  :rule/so-what "In a listed state, expect the regulator to ask for a written AI program, including for vendors used in claims."
   :rule/source {:label "NAIC adoption map" :url "https://content.naic.org/sites/default/files/legal-adoption-map-ai-model-bulletin.pdf"}
-  :rule/read :reported :rule/checked "2026-12-22" :rule/review :draft}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
 
  ;; --- California ---
  {:rule/id :ca-sb-574
@@ -343,4 +376,499 @@
   :rule/says "Hourly bills can only reflect time actually spent. For other fees, it isn't automatically unreasonable to charge the same amount for work done with AI. The fee must still be reasonable on all the usual factors and be adequately explained to the client. The Supreme Court of Virginia approved the opinion."
   :rule/so-what "The friendliest authority we found for a firm moving to flat fees. ABA Opinion 512 says the same flat fee may be unreasonable when AI makes the work much faster."
   :rule/source {:label "Legal Ethics Opinion 1901" :url "https://vsb.org/common/Uploaded%20files/LEOs/1901.pdf"}
-  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}]
+  :rule/read :primary :rule/checked "2026-12-22" :rule/review :draft}
+
+ {:rule/id :il-iwcc-ai-ban
+  :rule/state "IL"
+  :rule/title "Illinois bars AI tools in comp hearings"
+  :rule/kind :law
+  :rule/where "Illinois Workers' Compensation Commission"
+  :rule/when "Notice of April 16, 2025"
+  :rule/says "The Commission's notice reportedly prohibits any AI device or software during status calls, pre-trials, trials, review conferences and oral arguments. A lawyer or party found using one is removed from the proceeding at once. As reported, it covers conduct in the proceeding. We found no Commission rule on using AI to prepare a brief. We also found nothing withdrawing the notice, but couldn't confirm it's still posted."
+  :rule/so-what "An AI notetaker or live transcript tool can get defense counsel removed from a hearing. Turn them off, and don't plan on AI hearing summaries to cut reporting time in Illinois comp."
+  :rule/source {:label "Commission notice on AI and recording devices" :url "https://iwcc.illinois.gov/content/dam/soi/en/web/iwcc/documents/public-notices/USE%20of%20AI%20and%20Recording%20Devices%20Prohibited.pdf"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :il-court-policy
+  :rule/state "IL"
+  :rule/title "Illinois Supreme Court policy on AI"
+  :rule/kind :standard
+  :rule/where "Illinois state courts"
+  :rule/when "Since January 1, 2025"
+  :rule/says "The policy reportedly allows lawyers, parties and judges to use AI, and says disclosure should not be required in a pleading. Whoever files is accountable for the final product, and the existing rule on signing a pleading, Rule 137, still allows sanctions."
+  :rule/so-what "No extra certificate to prepare for state court. The cost is checking every citation, as before."
+  :rule/source {:label "2Civility on the court's policy" :url "https://www.2civility.org/illinois-supreme-court-releases-policy-on-ai-in-state-courts/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :il-doi-2024-08
+  :rule/state "IL"
+  :rule/title "Illinois bulletin on insurers' AI"
+  :rule/kind :standard
+  :rule/where "Illinois Department of Insurance"
+  :rule/when "March 13, 2024"
+  :rule/says "Company Bulletin 2024-08 follows the national model bulletin. It reportedly reminds insurers that decisions made or supported by AI must meet existing law on unfair trade practices and discrimination, expects a written AI program, and lists what the Department may ask for in an exam."
+  :rule/so-what "A carrier using AI on Illinois claims should be able to produce its written program, including for vendors."
+  :rule/source {:label "HeplerBroom on Bulletin 2024-08" :url "https://heplerbroom.com/blog/ai-illinois-department-insurance-bulletin"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :pa-filing-proposal
+  :rule/state "PA" :rule/status :proposed
+  :rule/title "Proposed: Pennsylvania AI certification for filings"
+  :rule/kind :law
+  :rule/where "Pennsylvania state courts"
+  :rule/when "Comments closed November 24, 2026"
+  :rule/says "A Supreme Court advisory committee published a proposal in October 2026. Anyone who uses generative AI in a filing would certify that they checked it: that the authorities exist, the quotes and summaries are right and the facts are in the record. Sanctions would run from a reprimand to dismissal. The committee can still revise it, and the justices haven't voted. Some counties, including Butler, already have their own AI rules."
+  :rule/so-what "Nothing to do statewide yet. Check the county's local rules now, and expect a certificate on every AI-assisted filing if this passes."
+  :rule/source {:label "Spotlight PA, November 2026" :url "https://www.spotlightpa.org/news/2026/11/pennsylvania-supreme-court-ai-verification-rule-justice-system/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :pa-joint-2024-200
+  :rule/state "PA"
+  :rule/title "Pennsylvania and Philadelphia Bar Joint Opinion 2024-200"
+  :rule/kind :ethics
+  :rule/where "Pennsylvania, advisory"
+  :rule/when "2024"
+  :rule/says "Summaries say fees must reflect the time actually spent, AI charges must be disclosed to the client, and the cost of learning AI shouldn't be passed on unless the client asked for that tool. One summary says it suggests value-based fees where AI makes the work faster."
+  :rule/so-what "On an hourly file the time AI saves goes to the carrier. Put any AI charge in the engagement terms before it appears on an invoice."
+  :rule/source {:label "Law Journal Newsletters on the opinion" :url "https://www.lawjournalnewsletters.com/2024/07/01/pennsylvania-bar-issues-opinion-on-ethical-use-of-ai/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :pa-notice-2024-04
+  :rule/state "PA"
+  :rule/title "Pennsylvania notice on insurers' AI"
+  :rule/kind :standard
+  :rule/where "Pennsylvania Insurance Department"
+  :rule/when "April 6, 2024"
+  :rule/says "Notice 2024-04 follows the national model bulletin. Insurers that use AI are expected to keep a written program, and AI-supported decisions must meet existing law, including the rules on claims settlement. The Department says its best practices aren't binding, but an insurer's AI conduct can be investigated and examined."
+  :rule/so-what "It isn't a new claims rule. It tells carriers what an examiner will ask to see when AI touches a claim."
+  :rule/source {:label "Insurance Journal, April 10, 2024" :url "https://www.insurancejournal.com/news/east/2024/04/10/768942.htm"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :nv-villanueva
+  :rule/state "NV"
+  :rule/title "Villanueva v. Las Vegas Metropolitan Police Department"
+  :rule/kind :court
+  :rule/where "Federal, D. Nevada"
+  :rule/when "September 29, 2026"
+  :rule/says "An expert had used an AI tool to research and draft a report. The court reportedly ordered the AI-generated case summaries the expert considered to be produced, but protected the expert's prompts, deposition preparation and draft report. A Connecticut federal court had ordered an expert's prompts disclosed in May 2026, so courts differ."
+  :rule/so-what "An AI summary sent to a defense expert may have to be handed over. Check medical summaries before they go to an expert, because errors in them can become cross-examination."
+  :rule/source {:label "Mayer Brown on the order" :url "https://www.mayerbrown.com/en/insights/publications/2026/10/federal-court-splits-on-disclosure-of-expert-witness-ai-prompts"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :nv-doi-24-001
+  :rule/state "NV"
+  :rule/title "Nevada bulletin on insurers' AI"
+  :rule/kind :standard
+  :rule/where "Nevada Division of Insurance"
+  :rule/when "February 23, 2024"
+  :rule/says "Bulletin 24-001 follows the national model bulletin. It reportedly covers insurers under Title 57, says AI-supported decisions must meet existing insurance law, and describes what the Division may ask for in an exam. We found no statewide Nevada court rule or ethics opinion on AI."
+  :rule/so-what "Expect a request for the written AI program. For court filings, check the assigned judge, because some set their own rules."
+  :rule/source {:label "Nevada Bulletin 24-001" :url "https://epubs.nsla.nv.gov/statepubs/epubs/41785-2024-001.pdf"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :az-bar-guidance
+  :rule/state "AZ"
+  :rule/title "Arizona guidance on billing for AI-assisted work"
+  :rule/kind :ethics
+  :rule/where "Arizona, advisory"
+  :rule/when "Checked December 2026"
+  :rule/says "Guidance on the State Bar's website reportedly says a lawyer who bills by the hour charges for the time actually spent, not for time AI saved. Clients needn't be told of every use, but must be told when they'd need to know to make an informed decision. We found no formal Arizona ethics opinion on AI."
+  :rule/so-what "The same result as the national opinion: on hourly files the savings go to the carrier."
+  :rule/source {:label "State Bar of Arizona AI guidance" :url "https://www.azbar.org/for-legal-professionals/practice-tools-management/state-bar-of-arizona-ai-guidance"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :co-rule-change-2026-02
+  :rule/state "CO"
+  :rule/title "Colorado adds AI to its lawyer conduct rules"
+  :rule/kind :ethics
+  :rule/where "Colorado"
+  :rule/when "Since January 8, 2026"
+  :rule/says "Rule Change 2026(02) reportedly adds language saying that technology, including AI, doesn't reduce a lawyer's duties, and that a lawyer can be disciplined for a violation that results from using it. New comments to Rule 1.1 cover keeping up with technology and using independent judgment. It doesn't require disclosure in filings. At least one federal judge in Colorado does require an AI certification."
+  :rule/so-what "Relying on a vendor's tool is no defense to a conduct complaint. In federal court, check the judge's practice standards."
+  :rule/source {:label "Colorado Supreme Court, Rule Change 2026(02)" :url "https://www.coloradojudicial.gov/sites/default/files/2026-01/Rule%20Change%202026%2802%29.pdf"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :co-sb-26-189
+  :rule/state "CO"
+  :rule/title "Colorado's automated decision law (SB 26-189)"
+  :rule/kind :law
+  :rule/where "Colorado"
+  :rule/when "Starts January 1, 2027"
+  :rule/says "It replaces Colorado's earlier AI act. It covers automated tools that materially influence important decisions about people, insurance included, with notice, an explanation after an adverse outcome, correction of wrong data and human review. Law firm summaries say an insurer subject to Colorado's insurance statute on algorithms and outside data (section 10-3-1104.9) is treated as compliant for its insurance business. We haven't read the bill."
+  :rule/so-what "Most carriers may fall under the insurance statute instead. Ask counsel whether that covers your line, and whether it reaches a third-party administrator or claims vendor."
+  :rule/source {:label "Crowell on SB 26-189" :url "https://www.crowell.com/en/insights/client-alerts/colorado-hits-reset-on-ai-regulation-sb-26-189-repeals-and-reenacts-the-colorado-ai-act"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :nj-amtrust
+  :rule/state "NJ"
+  :rule/title "AmTrust North America v. Liberty Mutual"
+  :rule/kind :court
+  :rule/where "New Jersey Appellate Division"
+  :rule/when "March 27, 2026"
+  :rule/says "A comp carrier sued to recover benefits it had paid. Its lawyer's briefs cited four cases that don't exist, which the court called a hallmark of generative AI. The lawyer didn't fix them after they were pointed out and was reportedly sanctioned $1,000. The carrier's claim itself was revived, because it should have been dismissed without prejudice."
+  :rule/so-what "This was routine carrier recovery work. Correct a bad citation as soon as it's raised: the failure to fix it was part of the reason for the sanction."
+  :rule/source {:label "Business Insurance on the ruling" :url "https://www.businessinsurance.com/appeals-court-revives-coverage-dispute-sanctions-attorney-over-ai-cited-cases/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :nj-court-guidelines
+  :rule/state "NJ"
+  :rule/title "New Jersey court guidance on lawyers' AI use"
+  :rule/kind :ethics
+  :rule/where "New Jersey"
+  :rule/when "January 2024, updated March 30, 2026"
+  :rule/says "The Supreme Court's preliminary guidelines reportedly create no duty to disclose AI use, and hold lawyers to the existing conduct rules. A March 2026 notice encourages firms to adopt written AI policies. AI becomes part of the technology education requirement on January 1, 2027."
+  :rule/so-what "Carriers can ask New Jersey panel firms for the written AI policy the court has encouraged."
+  :rule/source {:label "Esquire on New Jersey's AI education rule" :url "https://www.esquiresolutions.com/new-jersey-high-court-calls-for-cle-on-artificial-intelligence/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :ca-bar-guidance-2026
+  :rule/state "CA"
+  :rule/title "California Bar guidance on AI, 2026 version"
+  :rule/kind :ethics
+  :rule/where "California, advisory"
+  :rule/when "Approved May 14, 2026"
+  :rule/says "It replaces the 2023 guidance and now covers AI agents. Hourly bills must reflect time actually spent. Lawyers may consider flat fees and build the time AI saves into their rates. A general subscription is typically overhead. A cost tied to one matter can be charged if the fee agreement says so, at actual cost, with no markup unless the client gives informed written consent. Lawyers must follow client guidelines that restrict AI. An agent may not file or communicate with a court without a lawyer's review."
+  :rule/so-what "Carrier guidelines on AI carry ethical weight here. It also says plainly that flat fees can let a firm keep part of the gain, which hourly billing can't."
+  :rule/source {:label "State Bar of California, Practical Guidance" :url "https://www.calbar.ca.gov/sites/default/files/portals/0/documents/ethics/Generative-AI-Practical-Guidance.pdf"}
+  :rule/read :primary :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :ct-practice-book-4-9
+  :rule/state "CT"
+  :rule/title "Connecticut's court rule on generative AI"
+  :rule/kind :law
+  :rule/where "Connecticut state courts"
+  :rule/when "Since June 23, 2026"
+  :rule/says "Practice Book section 4-9 reportedly makes anyone who files a document verify what AI produced, including citations and evidence. Signing the filing certifies compliance. Sanctions can go as far as a nonsuit or default judgment. It doesn't require disclosure. Matching appellate rules started July 14, 2026."
+  :rule/so-what "A default judgment is a claim-sized risk, not a cost-sized one. Build the check into every filing and keep a record that someone did it."
+  :rule/source {:label "Text of section 4-9 as reproduced online" :url "https://rulesofcivilprocedure.com/ct/rule-4-9/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :in-trial-rule-11
+  :rule/state "IN"
+  :rule/title "Indiana's signature rule now covers made-up citations"
+  :rule/kind :law
+  :rule/where "Indiana state courts"
+  :rule/when "Since August 1, 2026"
+  :rule/says "The Supreme Court's order 26S-MS-8 reportedly amended Trial Rule 11. A signature now certifies that every cited authority is authentic, including in filings prepared with AI. A companion rule applies the same standard to people without lawyers, and another gives courts tools against abusive litigation. There's no duty to disclose AI use."
+  :rule/so-what "The rule covers every citation, not just AI ones. The companion rules may also help a defense facing AI-written filings from people without lawyers."
+  :rule/source {:label "Barrett McNagny on the amendments" :url "https://www.barrettlaw.com/blog/litigation/supreme-courts-trial-rule-amendments-target-abusive-litigation-fabricated-authorities-and-ai-assisted-filings"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :wa-claims-rule
+  :rule/state "WA"
+  :rule/title "Washington limits claim decisions based only on a database"
+  :rule/kind :law
+  :rule/where "Washington insurance claims"
+  :rule/when "Since October 18, 2026"
+  :rule/says "The Insurance Commissioner's rule (WSR 26-17-089) reportedly says a reasonable investigation may not rely solely on a database, and that includes estimating software. If an insurer used software or benchmarks to set prices or labor rates, it must say on request when and where the data came from. The Commissioner's filing mentions the move to AI and photo-based adjusting. We saw excerpts of the rule, not the full text."
+  :rule/so-what "This is one of the few rules here that reaches property and casualty claims handling directly. Keep a person's investigation in the file, because a software-only estimate can now support an unfair claims argument."
+  :rule/source {:label "Washington State Register 26-17-089" :url "https://lawfilesext.leg.wa.gov/law/wsr/2026/17/26-17-089.htm"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :wa-advisory-202505
+  :rule/state "WA"
+  :rule/title "Washington State Bar Advisory Opinion 202505"
+  :rule/kind :ethics
+  :rule/where "Washington, advisory"
+  :rule/when "2025"
+  :rule/says "Summaries say it's unreasonable to bill the hours a task used to take when AI cut the work. Lawyers should bill the time they actually spent, or consider value-based fees. It also covers AI agents and says to review a vendor's terms before using its tool."
+  :rule/so-what "Hourly savings go to the carrier. A flat or value-based fee is the route it leaves open for a firm to share in them."
+  :rule/source {:label "Washington State Bar blog on ethical AI use" :url "https://nwsidebar.wsba.org/2026/01/20/navigating-the-ethical-use-of-ai-in-law-practice/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :nc-feo-2024-1
+  :rule/state "NC"
+  :rule/title "North Carolina 2024 Formal Ethics Opinion 1"
+  :rule/kind :ethics
+  :rule/where "North Carolina"
+  :rule/when "November 1, 2024"
+  :rule/says "Summaries say a lawyer may not bill three hours for work that took one hour because of AI. The opinion reportedly points to flat fees, or to charging the cost of using AI with the client's consent, as alternatives. We found no statewide AI rule for North Carolina's state courts, and nothing from its Industrial Commission."
+  :rule/so-what "The three-hours-for-one example is a plain test to use when auditing hourly bills for AI-assisted work."
+  :rule/source {:label "Lawyers Mutual NC on using AI ethically" :url "https://lawyersmutualnc.com/article/embracing-ai-in-your-law-practice-safely-and-ethically/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :ma-shealy
+  :rule/state "MA"
+  :rule/title "Shealy v. Seaside Investments"
+  :rule/kind :court
+  :rule/where "Massachusetts Superior Court"
+  :rule/when "June 16, 2026"
+  :rule/says "A plaintiff's partner ran deal documents through ChatGPT without a lawyer being involved. The court reportedly ordered the prompts and the output produced, holding that they weren't work product because counsel hadn't directed the work. A trial court's order doesn't bind other courts."
+  :rule/so-what "In discovery, ask whether a claimant used a chatbot about the claim. The same logic applies to an adjuster's own AI use, so route it through counsel once litigation is likely."
+  :rule/source {:label "Nixon Peabody on Shealy v. Seaside" :url "https://www.nixonpeabody.com/insights/alerts/2026/07/29/lessons-from-shealy-v-seaside-when-client-ai-use-can-sink-work-product-protection"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :la-act-250
+  :rule/state "LA"
+  :rule/title "Louisiana's law on AI-altered evidence (Act 250)"
+  :rule/kind :law
+  :rule/where "Louisiana civil courts"
+  :rule/when "Since August 1, 2025"
+  :rule/says "Article 371 of the Code of Civil Procedure reportedly now makes a lawyer use reasonable diligence to verify that evidence is authentic before offering it. A party who knows, or has reason to know, that its evidence was made or altered by AI must say so before trial. Violations can be contempt. Demonstrative exhibits are exempt."
+  :rule/so-what "Add an authenticity check for photos, video, estimates and records on both sides. A suspicion about the other side's evidence has to be raised before trial."
+  :rule/source {:label "Mondaq on Act 250" :url "https://www.mondaq.com/unitedstates/new-technology/1656204/ai-meets-the-courtroom-louisiana-sets-ground-rules-for-artificial-evidence"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :md-rule-1-311
+  :rule/state "MD" :rule/status :proposed
+  :rule/title "Proposed: Maryland signature rule on cited authority"
+  :rule/kind :law
+  :rule/where "Maryland state courts"
+  :rule/when "Court may consider it January 5, 2027"
+  :rule/says "A proposed change to Rule 1-311 would make a lawyer's signature certify that each cited authority exists and is authentic. Sources differ on when the Supreme Court will act. Existing rules already let a court strike a filing over made-up citations."
+  :rule/so-what "It would put in writing a duty Maryland courts already enforce. It isn't law yet."
+  :rule/source {:label "eDiscovery LLC on the proposal" :url "https://www.ediscoveryllc.com/marylands-proposed-artificial-intelligence-rules/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :oh-ethics-guide
+  :rule/state "OH"
+  :rule/title "Ohio Ethics Guide on AI"
+  :rule/kind :ethics
+  :rule/where "Ohio, not binding"
+  :rule/when "June 2, 2026"
+  :rule/says "The Board of Professional Conduct's guide reportedly allows AI, and expects a person to check citations and filings and to keep client material out of public tools. It's advisory. We found no statewide filing rule, but some county courts require disclosure or ban AI in filings. We didn't confirm what the guide says about billing."
+  :rule/so-what "Ohio's binding rules are local. Check the county court's rules before each filing."
+  :rule/source {:label "Court News Ohio on the guide" :url "https://www.courtnewsohio.gov/happening/2026/AIEthics_063026.asp"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :mo-ed114731
+  :rule/state "MO"
+  :rule/title "Missouri appeals court on unverified AI citations"
+  :rule/kind :court
+  :rule/where "Missouri Court of Appeals"
+  :rule/when "September 8, 2026"
+  :rule/says "In case ED114731 the court reportedly awarded $1,750 under Rule 55.03 for citing cases that don't exist. It said the sanction wasn't for using generative AI, but for not checking. Missouri has no statewide AI filing rule that we found, though Clay County and one Jackson County division have their own."
+  :rule/so-what "The cost that matters is the check, not the tool. Budget time for it whether or not AI helped."
+  :rule/source {:label "The Leveraged Years on ED114731" :url "https://www.theleveragedyears.com/ai-regulation-news/missouri-ed114731-ai-incidental-rule-5503-verification-sanction-2026"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :ok-two-courts
+  :rule/state "OK"
+  :rule/title "Oklahoma's two top courts differ on AI"
+  :rule/kind :law
+  :rule/where "Oklahoma appellate courts"
+  :rule/when "February and March 2026"
+  :rule/says "The Supreme Court, which hears civil cases, said on March 23, 2026 that disclosing AI help shall not be required in a filing. Filers stay responsible for accuracy. The Court of Criminal Appeals has its own Rule 1.17, which requires anything AI produced or changed to be verified. That rule covers only its cases."
+  :rule/so-what "For civil and comp appeals, the Supreme Court's order is the relevant one: no disclosure, same duty to check."
+  :rule/source {:label "Oklahoma Supreme Court, 2026 OK 19" :url "https://law.justia.com/cases/oklahoma/supreme-court/2026/2026-ok-19.html"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :al-fo-2026-01
+  :rule/state "AL"
+  :rule/title "Alabama State Bar Formal Opinion 2026-01"
+  :rule/kind :ethics
+  :rule/where "Alabama, advisory"
+  :rule/when "Spring 2026"
+  :rule/says "Summaries say lawyers may bill only for time actually spent, not for the time a task would have taken without AI. The opinion also covers AI agents, confidentiality and supervision. We found no statewide AI filing rule."
+  :rule/so-what "On hourly files the savings go to the carrier."
+  :rule/source {:label "National Law Review on the opinion" :url "https://natlawreview.com/article/alabama-state-bar-issues-ai-ethics-guidance-lawyers-key-questions-and-practical"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :ms-opinion-267
+  :rule/state "MS"
+  :rule/title "Mississippi Bar Ethics Opinion 267"
+  :rule/kind :ethics
+  :rule/where "Mississippi, advisory"
+  :rule/when "November 14, 2024"
+  :rule/says "Summaries say lawyers shouldn't bill for time AI saved or for learning AI in general. An outside AI cost can be charged as an expense only if the client was told first."
+  :rule/so-what "Reject a line for AI training, and ask for notice before an AI expense appears on an invoice."
+  :rule/source {:label "Mississippi Bar Ethics Opinion 267" :url "https://msbar.ctsites.net/media/2tvbldoc/et-op-267.pdf"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :ky-e-457
+  :rule/state "KY"
+  :rule/title "Kentucky Bar Ethics Opinion E-457"
+  :rule/kind :ethics
+  :rule/where "Kentucky, advisory"
+  :rule/when "March 15, 2024"
+  :rule/says "Summaries say a lawyer needn't tell a client about routine AI use unless the client is charged for it or a court requires disclosure. Lawyers should consider lowering fees when AI cuts the work. There's no statewide filing rule that we found, but some circuits have their own."
+  :rule/so-what "Don't assume a Kentucky firm will volunteer that it uses AI. If a carrier wants to know, its guidelines should ask."
+  :rule/source {:label "Kentucky tracker, Legal AI Governance" :url "https://legalaigovernance.com/tracker/states/kentucky/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :wv-leo-24-01
+  :rule/state "WV"
+  :rule/title "West Virginia Legal Ethics Opinion 24-01"
+  :rule/kind :ethics
+  :rule/where "West Virginia, advisory"
+  :rule/when "June 14, 2024"
+  :rule/says "The opinion reportedly says AI's efficiency must not lead to double billing or inflated claims of time. Sources differ on whether it requires the client's informed consent before AI is used on a matter. In a November 2026 case, In re A.S., the state's top court warned about unchecked AI filings and referred the matter to disciplinary counsel."
+  :rule/so-what "If consent is required, it belongs in the panel agreement rather than being asked for case by case. Read the opinion before relying on either view."
+  :rule/source {:label "Jackson Kelly on In re A.S." :url "https://www.jacksonkelly.com/the-legal-brief/when-ai-shapes-the-brief-a-warning-from-west-virginias-highest-court/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :or-courts-ai
+  :rule/state "OR"
+  :rule/title "Oregon courts on AI-assisted filings"
+  :rule/kind :court
+  :rule/where "Oregon appellate courts"
+  :rule/when "April and June 2026"
+  :rule/says "A Court of Appeals notice reportedly tells anyone using generative AI to check that cases exist, that quotations are in them and that paraphrases are fair. In June 2026 the Supreme Court issued its first AI orders, striking filings with made-up citations in two cases. We found nothing from the Workers' Compensation Board."
+  :rule/so-what "A struck filing means redoing the work, and that shouldn't be billed to the carrier."
+  :rule/source {:label "Oregon Judicial Department, first AI orders" :url "https://apps.oregon.gov/oregon-newsroom/OR/OJD/Posts/Post/Oregon-Supreme-Court-issues-first-AI-orders"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :ri-interim-guidelines
+  :rule/state "RI"
+  :rule/title "Rhode Island's interim AI guidelines for lawyers"
+  :rule/kind :ethics
+  :rule/where "Rhode Island, mostly advisory"
+  :rule/when "June 17, 2026"
+  :rule/says "The Supreme Court's guidelines reportedly say to bill actual time, treat AI cost as overhead unless the client asks for a specialty tool, and check all output before filing. They say to tell clients about AI use when asked or when client information goes into the tool. The guidelines are advisory. A change to the comment on competence is binding."
+  :rule/so-what "Unlike most states, this one treats AI cost as overhead by default. A carrier can point to it when an AI fee shows up on a bill."
+  :rule/source {:label "Rhode Island tracker, Legal AI Governance" :url "https://legalaigovernance.com/tracker/states/rhode-island/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :id-posey
+  :rule/state "ID"
+  :rule/title "Posey v. Bushnell"
+  :rule/kind :court
+  :rule/where "Idaho Supreme Court"
+  :rule/when "September 22, 2026"
+  :rule/says "The court reportedly used this appeal to warn that relying on generative AI without checking could be sanctioned under Idaho Appellate Rule 11.2. It imposed no sanction in the case. We found no Idaho AI filing rule, and nothing from the Industrial Commission, which decides comp claims."
+  :rule/so-what "A warning now makes leniency less likely next time."
+  :rule/source {:label "Clearon AI on appellate courts and AI citations" :url "https://clearon-ai.com/appellate-courts-ai-fabricated-authorities-sanctions-2026/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :ne-brief-stricken
+  :rule/state "NE"
+  :rule/title "Nebraska Supreme Court strikes a brief with made-up cases"
+  :rule/kind :court
+  :rule/where "Nebraska"
+  :rule/when "March 2026"
+  :rule/says "The court reportedly struck an appeal brief with made-up citations, dismissed the appeal and referred the lawyer for discipline. It said existing conduct and court rules are enough, so there's no new AI rule. Nebraska's federal court has its own rule on verifying filings."
+  :rule/so-what "The client lost the appeal over the lawyer's citations. That's the risk to weigh when a bill shows no time for checking."
+  :rule/source {:label "WOWT on the ruling" :url "https://www.wowt.com/2026/03/20/nebraska-supreme-court-rules-case-involving-ai-use-court-brief/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :mt-local-rules
+  :rule/state "MT"
+  :rule/title "Montana's AI rules differ by district"
+  :rule/kind :law
+  :rule/where "Some Montana district courts"
+  :rule/when "Yellowstone rule since January 1, 2026"
+  :rule/says "Yellowstone County's Local Rule 35 reportedly makes filers who used generative AI name the type of AI and certify that every citation was checked. Missoula and Mineral counties have a similar rule. We found no statewide rule, and nothing from the Workers' Compensation Court."
+  :rule/so-what "Expect a certificate in some counties and none in others. Check the local rules for each venue."
+  :rule/source {:label "Thirteenth Judicial District local rules" :url "https://courts.mt.gov/External/dcourt/dc_rules/13th.pdf"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :ak-2025-1
+  :rule/state "AK"
+  :rule/title "Alaska Bar Ethics Opinion 2025-1"
+  :rule/kind :ethics
+  :rule/where "Alaska, advisory"
+  :rule/when "April 2025"
+  :rule/says "The opinion reportedly lets a lawyer charge a client for generative AI costs after telling the client, and says a lawyer can't duplicate charges for work. One source says Alaska has no court rule requiring AI disclosure. We found nothing from the Workers' Compensation Board."
+  :rule/so-what "Ask for the disclosure in writing at the start of the engagement."
+  :rule/source {:label "Alaska Bar Ethics Opinion 2025-1" :url "https://alaskabar.org/wp-content/uploads/2025-1.pdf"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :dc-opinion-388
+  :rule/state "DC"
+  :rule/title "D.C. Bar Ethics Opinion 388"
+  :rule/kind :ethics
+  :rule/where "District of Columbia, advisory"
+  :rule/when "April 2024"
+  :rule/says "Summaries say a lawyer on a time-based fee may bill only the time actually spent, even when AI speeds up the work, and may pass on AI tool costs only if the client agreed to pay expenses like that. A March 2026 order told a group to work on court rules for AI in filings. We found none adopted."
+  :rule/so-what "AI charges need a term in the engagement letter or guidelines before they're billed."
+  :rule/source {:label "D.C. Bar Ethics Opinion 388" :url "https://www.dcbar.org/for-lawyers/legal-ethics/ethics-opinions-210-present/ethics-opinion-388"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :ks-federal-26-01
+  :rule/state "KS"
+  :rule/title "Kansas federal court order on AI in filings"
+  :rule/kind :law
+  :rule/where "Federal, D. Kansas"
+  :rule/when "2026"
+  :rule/says "Standing Order 26-01 reportedly makes filers answerable for anything an AI tool drafted or helped with, and requires them to check it before filing. We found no statewide rule for Kansas state courts. A state court committee has been studying AI since February 2025."
+  :rule/so-what "The same duty as elsewhere, now in writing for cases removed to federal court."
+  :rule/source {:label "Order 26-01, Legal AI Governance" :url "https://legalaigovernance.com/tracker/court-orders/dks-standing-order-26-01/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :nm-guidelines
+  :rule/state "NM"
+  :rule/title "New Mexico bars judges from adding their own AI rules"
+  :rule/kind :standard
+  :rule/where "New Mexico state courts"
+  :rule/when "December 2026"
+  :rule/says "The Supreme Court's new guidelines cover judges, lawyers, firms and people without lawyers. They reportedly bar individual judges from adding their own disclosure or certification rules, and leave existing duties as they were. They reportedly call for three hours of AI training every other year. Reports date them to December 4, 2026. We haven't seen the text."
+  :rule/so-what "One standard for the state, like Florida's. No local AI certificates to track."
+  :rule/source {:label "Albuquerque Journal opinion column" :url "https://www.abqjournal.com/opinion/stalter-new-mexico-supreme-court-hits-the-mark-with-ai-guidance/3176831"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :nd-notice
+  :rule/state "ND"
+  :rule/title "North Dakota courts don't require AI disclosure"
+  :rule/kind :standard
+  :rule/where "North Dakota state courts"
+  :rule/when "Notice of June 1, 2026"
+  :rule/says "A public notice reportedly says filers needn't disclose AI use just because they used it. Rule 11 still applies, and filings that break the rules can be sanctioned. A separate order covers the courts' own use of AI."
+  :rule/so-what "No extra form for state filings."
+  :rule/source {:label "North Dakota tracker, Legal AI Governance" :url "https://legalaigovernance.com/tracker/states/north-dakota/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :wi-petition-26-02
+  :rule/state "WI" :rule/status :died
+  :rule/title "Not a rule: Wisconsin's AI disclosure petition"
+  :rule/kind :law
+  :rule/where "Wisconsin"
+  :rule/when "Dismissed October 15, 2026"
+  :rule/says "The petition would have made lawyers, parties and courts disclose generative AI use. The petitioner asked to withdraw it and the Supreme Court dismissed it. Some websites still list it as pending. A different petition, on giving litigants equal access to AI tools, was filed in November 2026."
+  :rule/so-what "No statewide AI certificate to prepare. The usual duty to check a filing still applies."
+  :rule/source {:label "Wisconsin Supreme Court order on petition 26-02" :url "https://www.wicourts.gov/sc/rulhear/DisplayDocument.pdf?content=pdf&seqNo=1192324"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :hi-declaration
+  :rule/state "HI" :rule/status :proposed
+  :rule/title "Proposed: Hawaii declaration for AI-drafted filings"
+  :rule/kind :law
+  :rule/where "Hawaii state courts"
+  :rule/when "Report of December 2025"
+  :rule/says "A Supreme Court committee reportedly found that existing rules already cover lawyers' use of AI, but also offered a draft order. It would make a filer declare that AI was used and that the authorities were checked. We found no sign that it's been adopted."
+  :rule/so-what "Nothing to do yet in state court. Check the judge's orders in federal court."
+  :rule/source {:label "Hawaii tracker, Legal AI Governance" :url "https://legalaigovernance.com/tracker/states/hawaii/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :ar-order-25
+  :rule/state "AR"
+  :rule/title "Arkansas order on AI and confidential court data"
+  :rule/kind :law
+  :rule/where "Arkansas state courts"
+  :rule/when "December 11, 2025"
+  :rule/says "Administrative Order 25 reportedly tells everyone in the court system to take care before putting client or court data into a tool that uses generative AI. It bars court staff from exposing internal court data to public AI models. We found no Arkansas rule requiring disclosure or a certificate in filings."
+  :rule/so-what "Sealed or confidential records shouldn't go into a public AI tool. Ask vendors where claim files are processed."
+  :rule/source {:label "Arkansas Supreme Court, Administrative Order 25" :url "https://www.courtlistener.com/opinion/10753381/in-re-adoption-of-arkansas-supreme-court-administrative-order-no-25/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :az-appeals-ai
+  :rule/state "AZ"
+  :rule/title "Arizona's first published opinion on AI citations"
+  :rule/kind :court
+  :rule/where "Arizona Court of Appeals"
+  :rule/when "July 2026"
+  :rule/says "The court reportedly held that citing made-up cases can be sanctioned whether or not it was intentional, for lawyers and for people without one. Sanctions can include contempt, dismissal, fines or attorney's fees. We found no AI rule from the Industrial Commission of Arizona, which handles comp."
+  :rule/so-what "Intent is no defense. If a claimant without a lawyer files made-up citations, this supports asking for the cost of answering them."
+  :rule/source {:label "KJZZ, July 16, 2026" :url "https://www.kjzz.org/kjzz-news/2026-07-16/arizona-lawyers-using-ai-to-write-legal-briefs-could-be-sanctioned-for-citing-nonexistent-cases"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :tx-opinion-705
+  :rule/state "TX"
+  :rule/title "Texas Ethics Opinion 705"
+  :rule/kind :ethics
+  :rule/where "Texas, advisory"
+  :rule/when "February 2025"
+  :rule/says "Summaries say a lawyer billing by the hour may charge for time spent using, refining and checking AI output, but not for time the tool saved. Reasonable AI usage fees can be passed on if the client agreed beforehand."
+  :rule/so-what "The same split as the national opinion. Carriers can decide in their guidelines whether to agree to AI usage fees."
+  :rule/source {:label "Mondaq on Texas fee ethics and AI" :url "https://www.mondaq.com/unitedstates/new-technology/1649682/ai-or-not-texas-fee-ethics-stay-the-same"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}
+
+ {:rule/id :tenth-circuit-46-5
+  :rule/state "US"
+  :rule/title "Tenth Circuit rule on checking citations"
+  :rule/kind :law
+  :rule/where "Federal appeals: CO, KS, NM, OK, UT, WY"
+  :rule/when "Starts January 1, 2027"
+  :rule/says "Rule 46.5 reportedly makes a signature certify that a person checked the authorities, quotations and legal analysis, whether or not AI was used. It doesn't require disclosure. Sanctions can reach the lawyer, the client or both, and can include dismissal of the appeal. An earlier draft covered only AI-assisted filings."
+  :rule/so-what "The client can be sanctioned too. For a carrier, that's a reason to ask appellate counsel how citations are checked."
+  :rule/source {:label "Brownstein on the Tenth Circuit's rule" :url "https://www.bhfs.com/insight/tenth-circuit-latest-court-to-require-ai-certification/"}
+  :rule/read :reported :rule/checked "2026-12-23" :rule/review :draft}]
