@@ -62,6 +62,17 @@ Formulas are prefix EDN over inputs and other formulas, in any order:
 - Percentages are stored as fractions, so 40% is `0.4`.
 - A value that can't be worked out is `nil` and shows as "n/a". User input never throws.
 
+## The zoom
+
+`/zoom/` flies from the US economy to one billed hour. `resources/zoom/levels.edn`
+lists the levels, `src/aialae/zoom.cljc` turns them into positions (pure), and
+`src/aialae/zoom/view.cljc` draws them. The case at the bottom is an ordinary
+calculator, `resources/calculators/zoom.edn`.
+
+A band's height is always its money, at one scale for everything on screen. Each
+level says whether it's `:published`, our `:estimate`, a made-up `:example` or the
+visitor's own `:case`. Keep that honest when you add one.
+
 ## Rules entries
 
 `:rule/read` is `:primary` only when someone has read the source itself.

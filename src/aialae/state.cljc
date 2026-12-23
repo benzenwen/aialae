@@ -3,16 +3,19 @@
   state and an event and returns the next state plus a list of effects for
   `aialae.app` to carry out.
 
-  State is {:entries {calc-id entry} :past {calc-id [entry ...]} :notice text}."
+  State is {:entries {calc-id entry} :past {calc-id [entry ...]} :notice text
+            :zoom {:at :motion :size}}. See `aialae.zoom` for the last one."
   (:require [aialae.catalog :as catalog]
             [aialae.codec :as codec]
             [aialae.engine :as engine]
             [aialae.format :as fmt]
+            [aialae.zoom :as zoom]
             [clojure.string :as str]))
 
 (def initial
   {:entries (update-vals catalog/by-id engine/default-entry)
-   :past {}})
+   :past {}
+   :zoom zoom/initial})
 
 (def ^:private undo-depth 50)
 
@@ -24,7 +27,8 @@
       (-> state
           (assoc-in [:entries calc-id] after)
           (update-in [:past calc-id] #(vec (take-last undo-depth (conj (or % []) before))))
-          (dissoc :notice)))))
+          (dissoc :notice)
+          (cond-> (= :zoom calc-id) (update :zoom zoom/show-case))))))
 
 (defn- without [v i] (into (subvec v 0 i) (subvec v (inc i))))
 
@@ -77,4 +81,6 @@
                      :effects [[:copy-text (summary calc (get-in state [:entries calc-id]))]]}
       :link/open    {:state (assoc-in state [:entries calc-id] (codec/decode calc (first args)))}
       :form/ignore  {:state state}
-      :notice/show  {:state (assoc state :notice (first args))})))
+      :notice/show  {:state (assoc state :notice (first args))}
+      (:zoom/go :zoom/step :zoom/play :zoom/scrub :zoom/size :zoom/tick)
+      {:state (update state :zoom zoom/handle event (first args))})))

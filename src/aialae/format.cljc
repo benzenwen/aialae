@@ -52,3 +52,20 @@
   shows that beside it."
   [unit x]
   (decimal (if (= :percent unit) (* 100 x) x) 2))
+
+(def ^:private sizes [[1e12 "trillion" "T"] [1e9 "billion" "B"] [1e6 "million" "M"]])
+
+(defn- scaled-usd [x suffix]
+  (if-let [[size word letter] (some (fn [[size :as s]] (when (>= x (* 0.9995 size)) s)) sizes)]
+    (str "$" (decimal (/ x size) (if (< (/ x size) 10) 2 1)) (suffix word letter))
+    (number :usd x)))
+
+(defn words-usd
+  "A dollar amount to read: $116.8 billion, $60 million, $8,033."
+  [x]
+  (scaled-usd x (fn [word _] (str " " word))))
+
+(defn short-usd
+  "The same, for a crowded label: $116.8B."
+  [x]
+  (scaled-usd x (fn [_ letter] letter)))

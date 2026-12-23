@@ -183,3 +183,66 @@ footer a{color:inherit}
   .numbers th:not(:first-child),.numbers td:not(:first-child){padding-left:8px}
 }
 @media print{.toolbar,nav,.remove,.quiet{display:none}.blue,footer{background:none;color:inherit}}
+
+/* The zoom. The picture stays put while the words and the form scroll. */
+.zoom{--flow:var(--payer);--rest:light-dark(#c9dcef,#2a4460);--risk:light-dark(#e2938e,#a34a43);--check:light-dark(#8b95a2,#77848f)}
+.zoom .band.blue{padding-block:clamp(20px,3vw,36px)}
+.zoom .band.blue h1{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.zoom-bench{max-width:1400px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(340px,1fr);align-items:start}
+.stage{position:sticky;top:0;height:min(100vh,780px);height:min(100svh,780px);display:flex;flex-direction:column;background:var(--paper);z-index:1}
+.stage-head{position:absolute;left:max(16px,2vw);top:18px;pointer-events:none}
+.stage-head h2{margin:0;font-size:clamp(18px,1.8vw,23px)}
+.worth{margin:0;font:760 clamp(26px,3.4vw,44px)/1.1 Besley,Georgia,serif;color:var(--flow)}
+.picture{flex:1;min-height:0;overflow:hidden}
+.flows{display:block;width:100%;height:100%}
+.flows .trunk{fill:var(--flow)}
+.flows .rest{fill:var(--rest)}.flows .money{fill:var(--flow)}.flows .risk{fill:var(--risk)}.flows .check{fill:var(--check)}
+.flows .inflow{fill:var(--rest)}
+.flows .current{fill:none;stroke:#fff;stroke-width:1.5;stroke-dasharray:2 26;stroke-linecap:round;opacity:.6;animation:down 1.6s linear infinite}
+.flows .risk-line{fill:none;stroke:var(--firm);stroke-width:2;stroke-dasharray:7 7;animation:down 1s linear infinite}
+.flows .hit{fill:transparent;cursor:zoom-in}
+.flows text{fill:var(--ink);font-size:14px;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.flows .amount,.flows .next{font-weight:700}
+.flows .money-way{fill:light-dark(#fff,#0e1319);stroke:none;font-weight:600}
+.flows .risk-way{fill:var(--firm);font-weight:600}
+.flows .tenths{stroke:var(--paper);stroke-width:1.5;opacity:.7}
+.ruler path{fill:none;stroke:var(--soft);stroke-width:1.5}
+.flows .ruler text{fill:var(--soft);font-size:13px}
+@keyframes down{to{stroke-dashoffset:-28}}
+.controls{display:flex;align-items:center;gap:8px;padding:8px max(16px,2vw) 14px}
+.controls input{flex:1;accent-color:var(--flow);height:44px;margin:0 6px}
+.controls .quiet{width:44px;padding:0;font-size:22px;line-height:1}
+.play{background:var(--blue);color:var(--on-blue);border:0;min-height:44px;min-width:116px;padding:0 16px;font-weight:640}
+.zoom-side{padding:26px max(16px,2vw) 48px}
+.reading-level{min-height:430px}
+.basis{font-size:14px;font-weight:640;color:var(--soft);display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.basis::before{content:"";width:11px;height:11px;border:2px solid var(--soft)}
+.basis.published::before{background:var(--soft)}
+.basis.estimate::before{background:linear-gradient(135deg,var(--soft) 50%,transparent 50%)}
+.basis.case::before{background:var(--flow);border-color:var(--flow)}
+.risk-note{border-left:2px dashed var(--firm);padding-left:14px}
+.echo{background:var(--wash);padding:12px 14px}
+.zoom-case{border-top:1px solid var(--line);padding-top:26px}
+.zoom-case .conclusion{font-size:19px;margin:0 0 16px}
+.zoom-case .fields{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:26px}
+.zoom-case .row{grid-template-columns:var(--columns);border:0;padding:0;margin-bottom:8px}
+.link{background:none;border:0;padding:0;min-height:32px;text-align:left;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.after-math{margin-top:36px}
+@media(max-width:900px){
+  .zoom-bench{grid-template-columns:minmax(0,1fr)}
+  .stage{height:56vh;height:56svh;border-bottom:1px solid var(--line)}
+  .stage-head{top:10px}
+  .flows text{font-size:12.5px}
+  .reading-level{min-height:0}
+  /* The on-screen keyboard leaves no room for both, so let the picture scroll away. */
+  .zoom-bench:has(form :focus) .stage{position:relative}
+}
+@media(max-width:900px) and (max-height:560px){.stage{position:relative;height:340px}}
+@media(max-width:640px){
+  .zoom-case .row .wide{grid-column:auto;padding-right:0}
+  .zoom-case .cell-label{display:none}
+  .zoom-case .head{display:grid}
+  .zoom-case .remove{position:static}
+}
+@media(prefers-reduced-motion:reduce){.flows .current,.flows .risk-line{animation:none}}
+@media(forced-colors:active){.flows .band{stroke:CanvasText}}

@@ -6,6 +6,7 @@
             [aialae.schema :as schema]
             [aialae.state :as state]
             [aialae.views :as views]
+            [aialae.zoom.schema :as zoom-schema]
             [clojure.java.io :as io]
             [clojure.string :as str]
             [clojure.walk :as walk]
@@ -17,8 +18,9 @@
 (defn data-problems
   "Everything wrong with the site's data, or nil."
   []
-  (seq (concat (for [c catalog/calculators, p (schema/problems c)] (assoc p :calculator (:calc/id c)))
-               (for [r catalog/rules :when (not (m/validate schema/Rule r))] {:problem :rule :id (:rule/id r)}))))
+  (seq (concat (for [c (vals catalog/by-id), p (schema/problems c)] (assoc p :calculator (:calc/id c)))
+               (for [r catalog/rules :when (not (m/validate schema/Rule r))] {:problem :rule :id (:rule/id r)})
+               (zoom-schema/problems))))
 
 (defn- escape [s] (str/escape s {\& "&amp;" \< "&lt;" \> "&gt;" \" "&quot;"}))
 

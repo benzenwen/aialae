@@ -26,7 +26,11 @@
                   (rc/inline "calculators/defense-share.edn")
                   (rc/inline "calculators/eroding-limits.edn")])))
 
-(def by-id (into {} (map (juxt :calc/id identity)) calculators))
+(def zoom-case
+  "The case on the zoom page. It works like any calculator but isn't listed as one."
+  (edn/read-string #?(:clj (text "calculators/zoom.edn") :cljs (rc/inline "calculators/zoom.edn"))))
+
+(def by-id (into {} (map (juxt :calc/id identity)) (conj calculators zoom-case)))
 
 (def rules
   (edn/read-string #?(:clj (text "content/rules.edn") :cljs (rc/inline "content/rules.edn"))))

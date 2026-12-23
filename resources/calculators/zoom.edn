@@ -1,0 +1,82 @@
+;; The case at the bottom of the zoom page. It's a normal calculator, so typing,
+;; undo, presets and links work the way they do everywhere else. Its id is also
+;; the page's id. resources/zoom/levels.edn reads the formulas below by name.
+{:calc/id :zoom
+ :calc/title "From the economy to one hour"
+ :calc/question "Follow a dollar from the whole economy down to one billed hour, then change the case and fly back up."
+ :calc/lines #{:gl}
+ :calc/intro "Change anything. The picture follows, and so do the lawyer, firm and insurer above it."
+
+ :calc/inputs
+ [{:id rate :label "Lawyer's rate" :unit :usd-per-hour :default 210 :min 0}
+  {:id check :label "Checking, per hour AI saves" :unit :percent :default 0.25 :min 0 :max 3
+   :hint "25% means 15 minutes of checking for each hour saved."}
+  {:id chance :label "Chance you end up paying" :unit :percent :default 0.5 :min 0 :max 1}
+  {:id award :label "What you'd pay if so" :unit :usd :default 180000 :min 0}]
+ :calc/tables
+ [{:id tasks :label "Lawyer's time" :add-label "Add a task"
+   :columns [{:id tasks/name :label "Task"}
+             {:id tasks/hours :label "Hours" :unit :hours}
+             {:id tasks/cut :label "AI cut" :unit :percent}]
+   :rows [["Early analysis" 14 0.2]
+          ["Pleadings" 10 0.3]
+          ["Written discovery" 30 0.4]
+          ["Records review" 40 0.5]
+          ["Depositions" 45 0.2]
+          ["Expert discovery" 20 0.1]
+          ["Motions" 30 0.3]
+          ["Settlement" 16 0.1]]}
+  {:id costs :label "Costs AI doesn't reach" :add-label "Add a cost"
+   :columns [{:id costs/name :label "Cost"}
+             {:id costs/amount :label "Amount" :unit :usd}]
+   :rows [["Experts" 25000]
+          ["Court reporters" 7000]
+          ["Mediator" 4000]]}]
+
+ :calc/formulas
+ [{:id tasks/checking :label "Hours checking AI" :unit :hours :expr (* tasks/hours tasks/cut check)}
+  {:id tasks/billed :label "Hours billed" :unit :hours :expr (+ (* tasks/hours (- 1 tasks/cut)) tasks/checking)}
+  {:id tasks/before :label "Fee before" :unit :usd :expr (* tasks/hours rate)}
+  {:id tasks/fee :label "Fee with AI" :unit :usd :expr (* tasks/billed rate)}
+  {:id other :label "Costs AI doesn't reach" :unit :usd :expr (sum costs/amount)}
+  {:id fees-before :label "Lawyer's fees before AI" :unit :usd :expr (sum tasks/before)}
+  {:id fees :label "Lawyer's fees with AI" :unit :usd :expr (sum tasks/fee)}
+  {:id defense-before :label "Defense cost before AI" :unit :usd :expr (+ fees-before other)}
+  {:id defense :label "Defense cost with AI" :unit :usd :expr (+ fees other)}
+  {:id saved :label "Saved" :unit :usd :expr (- defense-before defense)}
+  {:id saved-share :label "Share of the defense bill saved" :unit :percent :expr (/ saved defense-before)}
+  {:id fee-cut :label "Share of the lawyer's fees lost" :unit :percent :expr (/ saved fees-before)}
+  {:id expected :label "Expected payment" :unit :usd :expr (* chance award)}
+  {:id erase :label "Rise in expected payment that erases the savings" :unit :percent :expr (/ saved expected)}]
+
+ :calc/conclusions
+ [{:when (< saved 0)
+   :say ["Checking costs more than AI saves here. Defending this case goes from " defense-before " to " defense "."]}
+  {:when (> expected 0)
+   :say ["AI takes the defense bill from " defense-before " to " defense ". If the expected payment rises "
+         erase ", the saving is gone."]}
+  {:say ["AI takes the defense bill from " defense-before " to " defense "."]}]
+ :calc/figures [saved saved-share erase]
+ :calc/bars-title "The bill, and the risk it's managing"
+ :calc/bars
+ [{:label "Defense cost" :bars [{:label "Before AI" :id defense-before :tone :total} {:label "With AI" :id defense :tone :payer}]}
+  {:label "Risk" :bars [{:label "Expected" :id expected :tone :firm}]}]
+ :calc/watch defense
+
+ :calc/presets
+ [{:label "Injury suit" :inputs {}}
+  {:label "Small claim"
+   :inputs {chance 0.3 award 25000}
+   :tables {tasks [["Early analysis" 5 0.3] ["Records review" 8 0.5] ["Written discovery" 10 0.4]
+                   ["Depositions" 9 0.1] ["Settlement" 6 0.1]]
+            costs [["Court reporters" 1500] ["Mediator" 1200]]}}
+  {:label "Construction defect"
+   :inputs {rate 225 chance 0.7 award 900000}
+   :tables {tasks [["Early analysis" 30 0.2] ["Tenders" 40 0.4] ["Job file review" 180 0.55]
+                   ["Defect matrix" 50 0.5] ["Written discovery" 60 0.4] ["Depositions" 120 0.15]
+                   ["Expert discovery" 60 0.1] ["Settlement" 60 0.1]]
+            costs [["Experts" 140000] ["Testing" 45000] ["Court reporters" 25000] ["Mediator" 12000]]}}]
+
+ :calc/cautions
+ ["The case, the lawyer, the firm and the insurer are made-up examples. The levels above them use published figures."
+  "The expected payment is an average over many cases like this one. It says nothing about the worst outcome."]}

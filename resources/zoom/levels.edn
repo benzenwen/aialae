@@ -1,0 +1,142 @@
+;; The zoom, biggest level first. Each level is one amount of money and the parts
+;; it splits into. The next level's amount is always one of those parts, which is
+;; what lets the picture fly from one to the next at a true scale.
+;;
+;; :facts are published numbers. `aialae.zoom/facts` adds the ones worked out from
+;; the state data, such as `fl-defense`.
+;; :examples are made up. They stand in for what no one publishes.
+;; :level/amount and part amounts are formulas (see aialae.expr) over the facts,
+;; the examples and the case calculator, resources/calculators/zoom.edn.
+;; :level/basis  :published = a source prints it, :estimate = our arithmetic on
+;;               published figures, :example = made up, :case = typed in
+;; :level/rest   names whatever the parts and the next level leave over
+;; :level/inflow names the money that covers parts adding up to more than the amount
+;; :level/defense is the defense cost inside this level, where anyone can say
+{:facts
+ [{:id gdp :label "US gross domestic product, 2024" :unit :usd :value 29380991000000 :source :gdp}
+  {:id pc :label "Property and casualty premium, all lines, 2024" :unit :usd :value 1014454341000 :source :naic :page 238}
+  {:id auto :label "Personal auto premium, 2024" :unit :usd :value 350282204000 :source :naic :page 196}
+  {:id home :label "Homeowners premium, 2024" :unit :usd :value 162488006000 :source :naic :page 204}
+  {:id fl-selling :label "Florida liability selling expense, share of premium" :unit :percent :value 0.208 :source :naic :page 217}
+  {:id fl-general :label "Florida liability general expense, share of premium" :unit :percent :value 0.063 :source :naic :page 217}
+  {:id fl-taxes :label "Florida liability taxes, fees and dividends, share of premium" :unit :percent :value 0.010 :source :naic :page 217}]
+
+ :examples
+ [{:id other-firms :label "The insurer's other Florida defense spending" :unit :usd :value 54000000}
+  {:id other-lawyers :label "The rest of the firm's work for the insurer" :unit :usd :value 5400000}
+  {:id other-cases :label "The lawyer's other cases" :unit :usd :value 530000}]
+
+ :sources
+ {:naic {:label "NAIC, Report on Profitability by Line by State in 2024"
+         :url "https://content.naic.org/sites/default/files/publication-pbl-pb-profitability-line-state.pdf"
+         :read :primary}
+  :gdp {:label "Bureau of Economic Analysis, Gross Domestic Product, from FRED series GDPA"
+        :url "https://fred.stlouisfed.org/series/GDPA"
+        :read :primary}
+  :adjusting {:label "Texas Department of Insurance, Insurance Expense Exhibits 2024"
+              :url "https://www.tdi.texas.gov/reports/pc/documents/2024ieereport.pdf"
+              :read :primary}}
+
+ :levels
+ [{:level/id :economy :level/name "The US economy" :level/basis :published
+   :level/amount gdp :level/rest "Everything else"
+   :level/parts []
+   :level/money "Everything the country produced in 2024. The thin blue band is what people and businesses paid to insure property and guard against lawsuits."
+   :level/note "Premium is drawn here for scale. GDP counts only part of it, because most premium goes back out as claims."
+   :level/holder "everyone"
+   :level/risk "Fires, crashes, falls and lawsuits land on whoever is standing there. Insurance is how that risk gets handed to someone else for a price."
+   :level/defense us-defense :level/defense-in "all US liability defense cost"
+   :level/sources [:gdp :naic]}
+
+  {:level/id :insurance :level/name "Property and casualty insurance" :level/basis :published
+   :level/amount pc :level/rest "Other lines"
+   :level/parts [{:label "Personal auto" :amount auto}
+                 {:label "Homeowners" :amount home}
+                 {:label "Business packages" :amount us-cmp}
+                 {:label "Workers' comp" :amount us-wc}]
+   :level/money "A year of premium across every line. We follow what the reports call \"other liability\": general liability, plus umbrella, D&O, E&O and cyber."
+   :level/holder "insurers and their reinsurers"
+   :level/risk "Millions of policyholders have handed theirs over. Pooled together, it becomes predictable enough to price."
+   :level/defense us-defense :level/defense-in "all US liability defense cost"
+   :level/sources [:naic]}
+
+  {:level/id :liability :level/name "US liability premium" :level/basis :published
+   :level/amount us-gl :level/rest "Everywhere else"
+   :level/parts [{:label "California" :amount ca-gl}
+                 {:label "New York" :amount ny-gl}
+                 {:label "Texas" :amount tx-gl}]
+   :level/money "Four states pay about four of every ten dollars. We take the turn to Florida."
+   :level/holder "liability insurers"
+   :level/risk "What's insured here is being sued: the injury or damage claim, and the cost of answering it."
+   :level/defense us-defense :level/defense-in "all US liability defense cost"
+   :level/sources [:naic]}
+
+  {:level/id :florida :level/name "Florida liability premium" :level/basis :published
+   :level/amount fl-gl :level/inflow "Investments, capital"
+   :level/parts [{:label "Paid on claims" :amount (* fl-gl fl-losses) :tone :risk}
+                 {:label "Commissions, selling" :amount (* fl-gl fl-selling)}
+                 {:label "Overhead and taxes" :amount (* fl-gl (+ fl-general fl-taxes))}
+                 {:label "Adjusting claims" :amount fl-adjusting}]
+   :level/money "Premium didn't cover it. Claims and costs came to more than insurers earned in premium, and investments and capital made up the difference. The blue band is lawyers, experts and courts."
+   :level/note "Costs are for 2024 alone, before reinsurance. The split between defending and adjusting claims is our estimate."
+   :level/holder "Florida's liability insurers"
+   :level/risk "The red band is risk that came true. It's nearly five times what was spent on defense, so a small slip in outcomes outweighs a large saving on lawyers."
+   :level/defense fl-defense :level/defense-in "all Florida liability defense cost"
+   :level/sources [:naic :adjusting]}
+
+  {:level/id :defense :level/name "Florida liability defense" :level/basis :estimate
+   :level/amount fl-defense :level/rest "Every other insurer"
+   :level/parts []
+   :level/money "This is ALAE, or close to it: the cost of defending claims, charged to the claims themselves. From here down, everything is somebody's bill."
+   :level/holder "each insurer, on its own policies"
+   :level/risk "Defense money is spent to keep the red band from growing. Cutting it only pays if outcomes hold."
+   :level/defense fl-defense :level/defense-in "all Florida liability defense cost"
+   :level/sources [:naic :adjusting]}
+
+  {:level/id :insurer :level/name "One insurer's Florida defense" :level/basis :example
+   :level/amount (+ other-firms other-lawyers other-cases defense) :level/rest "Its other firms"
+   :level/parts []
+   :level/money "An insurer sends its cases to a panel of approved firms, under billing guidelines that increasingly mention AI."
+   :level/holder "this insurer"
+   :level/risk "It holds every one of these cases up to the policy limit, and sets reserves for them."
+   :level/defense (+ other-firms other-lawyers other-cases defense) :level/defense-in "all this insurer's defense spending"
+   :level/sources []}
+
+  {:level/id :firm :level/name "One panel firm" :level/basis :example
+   :level/amount (+ other-lawyers other-cases defense) :level/rest "Its other lawyers"
+   :level/parts []
+   :level/money "What the insurer pays on this firm's cases, including experts and court reporters. If AI cuts hours and the rate stays put, this is the revenue that shrinks."
+   :level/holder "the insurer"
+   :level/risk "Billing by the hour, the firm is paid win or lose. A flat fee would move some of the risk here."
+   :level/defense (+ other-lawyers other-cases defense) :level/defense-in "the bill for all this firm's cases"
+   :level/sources []}
+
+  {:level/id :lawyer :level/name "One lawyer's cases" :level/basis :example
+   :level/amount (+ other-cases defense) :level/rest "Other cases"
+   :level/parts []
+   :level/money "A year of defense spending on one lawyer's cases. The blue band is the one you can edit."
+   :level/holder "the insurer"
+   :level/risk "The lawyer's judgment decides how much of it turns into losses."
+   :level/defense (+ other-cases defense) :level/defense-in "the bill for all this lawyer's cases"
+   :level/sources []}
+
+  {:level/id :case :level/name "One case" :level/basis :case
+   :level/amount defense :level/parts :case-lines :level/rest "Smaller items"
+   :level/money "The defense bill with AI at work, split by task. AI reaches the lawyer's hours. It doesn't reach the expert's invoice."
+   :level/holder "the insurer, up to the limit, then the insured"
+   :level/risk "The chance of paying, times what you'd pay. Here it is beside the bill."
+   :level/sources []}
+
+  {:level/id :task :level/name "The largest task" :level/basis :case
+   :level/amount (largest tasks/fee) :level/parts [] :level/rest "The other hours"
+   :level/money "Whichever task costs the most once AI has made its cut and someone has checked it."
+   :level/holder "the insurer"
+   :level/risk "Work done badly here comes back two levels up, as a worse outcome."
+   :level/sources []}
+
+  {:level/id :hour :level/name "One billed hour" :level/basis :case
+   :level/amount (min (largest tasks/fee) (* rate one-hour)) :level/parts :hour-lines
+   :level/money "Lawyers bill in tenths of an hour, so this is up to ten entries of six minutes. Some of them now go to checking what AI produced."
+   :level/holder "whoever signs the filing"
+   :level/risk "If AI invents a citation and no one catches it, the lawyer who signed answers for it."
+   :level/sources []}]}
