@@ -7,10 +7,14 @@
  :calc/inputs
  [{:id planned :label "Hours a normal case takes" :unit :hours :default 100 :min 1}
   {:id rate :label "Hourly rate" :unit :usd-per-hour :default 200 :min 0}
+  {:id cost :label "What an hour costs the firm" :unit :usd-per-hour :default 100 :min 0
+   :hint "Pay, benefits and overhead."}
   {:id pace :label "Time this case really takes" :unit :percent :default 0.8 :min 0.4 :max 2.5
    :hint "100% is a case that goes to plan."}
-  {:id client-share :label "Client's share of the difference" :unit :percent :default 0.5 :min 0 :max 1
-   :hint "Only for the shared fee. The firm takes the rest."}]
+  {:id client-share :label "Client's share of savings" :unit :percent :default 0.25 :min 0 :max 1
+   :hint "Only for the shared fee. The firm keeps the rest."}
+  {:id over-share :label "Client's share of an overrun" :unit :percent :default 0.5 :min 0 :max 1
+   :hint "Only for the shared fee. The firm absorbs the rest."}]
 
  :calc/formulas
  [{:id worked :label "Hours worked" :unit :hours :expr (* planned pace)}
@@ -19,27 +23,37 @@
   {:id gap :label "Value of the hours over or under" :unit :usd :expr (* (max saved over) rate)}
   {:id flat :label "Client pays, flat fee" :unit :usd :expr (* planned rate)}
   {:id hourly :label "Client pays, hourly" :unit :usd :expr (* worked rate)}
-  {:id shared :label "Client pays, shared fee" :unit :usd :expr (+ flat (* client-share (- hourly flat)))}
-  {:id hourly-earns :label "Firm earns per hour, hourly" :unit :usd-per-hour :expr (/ hourly worked)}
-  {:id flat-earns :label "Firm earns per hour, flat fee" :unit :usd-per-hour :expr (/ flat worked)}
-  {:id shared-earns :label "Firm earns per hour, shared fee" :unit :usd-per-hour :expr (/ shared worked)}]
+  {:id shared :label "Client pays, shared fee" :unit :usd
+   :expr (+ (- flat (* saved rate client-share)) (* over rate over-share))}
+  {:id firm-cost :label "What the case costs the firm" :unit :usd :expr (* worked cost)}
+  {:id plan-keeps :label "Firm keeps if all goes to plan" :unit :usd :expr (* planned (- rate cost))}
+  {:id hourly-keeps :label "Firm keeps, hourly" :unit :usd :expr (- hourly firm-cost)}
+  {:id flat-keeps :label "Firm keeps, flat fee" :unit :usd :expr (- flat firm-cost)}
+  {:id shared-keeps :label "Firm keeps, shared fee" :unit :usd :expr (- shared firm-cost)}
+  {:id hourly-change :label "Firm's change from plan, hourly" :unit :usd :expr (- hourly-keeps plan-keeps)}
+  {:id shared-change :label "Firm's change from plan, shared fee" :unit :usd :expr (- shared-keeps plan-keeps)}
+  {:id top-share :label "Client's share at which the firm stops gaining" :unit :percent :expr (min (/ cost rate) 1)}]
 
  :calc/conclusions
  [{:when (> gap 0)
    :say ["The case took " worked ". It was planned for " planned ". By the hour the client pays " hourly ", for a flat fee " flat ", and for a shared fee " shared "."]}
   {:say ["The case went to plan, so the client pays " flat " whichever way you charge."]}]
- :calc/figures [hourly flat shared]
- :calc/bars-title "What the client pays"
+ :calc/figures [shared shared-change top-share]
+ :calc/bars-title "What each side ends up with"
  :calc/bars
- [{:label "This case" :bars [{:label "Hourly" :id hourly :tone :payer} {:label "Flat fee" :id flat :tone :payer} {:label "Shared fee" :id shared :tone :payer}]}]
- :calc/watch shared
+ [{:label "Client pays" :bars [{:label "Hourly" :id hourly :tone :payer} {:label "Flat fee" :id flat :tone :payer} {:label "Shared fee" :id shared :tone :payer}]}
+  {:label "Firm keeps after its costs" :bars [{:label "Hourly" :id hourly-keeps :tone :firm} {:label "Flat fee" :id flat-keeps :tone :firm} {:label "Shared fee" :id shared-keeps :tone :firm}]}]
+ :calc/watch shared-keeps
 
  :calc/presets
  [{:label "AI saves time" :inputs {pace 0.8}}
   {:label "Goes to plan" :inputs {pace 1}}
-  {:label "Drags on" :inputs {pace 2}}]
+  {:label "Drags on" :inputs {pace 2}}
+  {:label "Even split of savings" :inputs {client-share 0.5}}]
 
  :calc/cautions
- ["What the firm earns per hour isn't profit. Salaries and overhead come out of it."
+ ["A shared fee only rewards the firm for saving time if the client's share is smaller than what an hour costs the firm divided by its rate."
+  "This assumes the firm fills the hours it saves with other work. If they sit idle its costs don't fall, and none of these deals leaves it better off."
+  "The price of the AI tools isn't included."
   "A shared fee still needs timesheets, because both sides have to agree on how long the case took."
   "A flat fee on one case is a bet. Over many similar cases the short ones help pay for the long ones."]}

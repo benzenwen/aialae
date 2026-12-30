@@ -121,6 +121,7 @@
 
 (deftest the-front-page-tells-the-story-for-each-case
   (let [page (fn [pace] (site/render (views/page {:mode :site} :home (:state (state/handle state/initial [:input/set :fee-deal 'pace pace])))))]
-    (is (str/includes? (page "80") "that costs the firm <strong>$4,000</strong>"))
+    (is (str/includes? (page "80") "the client saves all <strong>$4,000</strong> and the firm makes <strong>$2,000</strong> less"))
+    (is (str/includes? (page "80") "the client saves <strong>$1,000</strong> and the firm makes <strong>$1,000</strong> more"))
     (is (str/includes? (page "100") "Everything went to plan"))
     (is (str/includes? (page "200") "the client pays the extra <strong>$20,000</strong>"))))

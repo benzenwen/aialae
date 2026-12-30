@@ -630,15 +630,20 @@
 (def contact "benwen@aialae.com")
 
 (defn- deal-story
-  "What the numbers mean for each side, in one or two sentences."
-  [{:syms [saved over gap]}]
-  (cond
-    (nil? gap)   "Fix the marked fields to see a result."
-    (zero? gap)  "Everything went to plan, so every deal costs the same. The choice matters when it doesn't."
-    (pos? saved) (list "The firm finished " [:strong (fmt/number :hours saved)] " early. By the hour, that costs the firm " [:strong (fmt/number :usd gap)]
-                       ". A flat fee lets the firm keep it. A shared fee splits it.")
-    :else        (list "The case ran " [:strong (fmt/number :hours over)] " over. By the hour, the client pays the extra " [:strong (fmt/number :usd gap)]
-                       ". With a flat fee, the firm absorbs it. A shared fee splits it.")))
+  "What the numbers mean for each side, in a few plain sentences."
+  [{:syms [saved over gap hourly-change shared-change client-share]}]
+  (let [usd  (fn [x] [:strong (fmt/number :usd (abs x))])
+        firm (fn [x] (cond (pos? x) (list "the firm makes " (usd x) " more")
+                           (neg? x) (list "the firm makes " (usd x) " less")
+                           :else    "the firm makes no more than before"))]
+    (cond
+      (some nil? [gap hourly-change shared-change client-share]) "Fix the marked fields to see a result."
+      (zero? gap)  "Everything went to plan, so every deal comes out the same. The choice matters when it doesn't."
+      (pos? saved) (list "The firm finished " [:strong (fmt/number :hours saved)] " early. By the hour, the client saves all "
+                         (usd gap) " and " (firm hourly-change) ". With a shared fee, the client saves " (usd (* gap client-share))
+                         " and " (firm shared-change) ".")
+      :else        (list "The case ran " [:strong (fmt/number :hours over)] " over. By the hour, the client pays the extra "
+                         (usd gap) " and " (firm hourly-change) ". With a flat fee, the firm absorbs it. A shared fee splits it."))))
 
 (defn- deal-tool [state]
   (let [{:calc/keys [id inputs presets] :as calc} (catalog/by-id :fee-deal)
@@ -653,7 +658,7 @@
                      (let [typed (fmt/field :percent ('pace inputs))]
                        [:button {:type "button" :replicant/key i :aria-pressed (str (= typed pace))
                                  :on {:click [:input/set id 'pace typed]}} label]))
-                   presets)]
+                   (filter (comp 'pace :inputs) presets))]
      [:label.slide {:for "pace"} "How long the case really takes"
       [:output {:for "pace"} (fmt/number :hours (env 'worked))]]
      [:input#pace {:type "range" :min "40" :max "250" :step "5" :value pace
@@ -661,16 +666,21 @@
                    :on {:input [:input/set id 'pace :event/value]}}]
      [:p.story {:aria-live "polite"} (deal-story env)]
      [:table.deals
-      [:thead [:tr [:th "The deal"] [:th "Client pays"] [:th "Firm earns"]]]
+      [:thead [:tr [:th "The deal"] [:th "Client pays"] [:th "Firm keeps"]]]
       [:tbody
-       (for [[label pays earns] [["Hourly" 'hourly 'hourly-earns] ["Flat fee" 'flat 'flat-earns] ["Shared fee" 'shared 'shared-earns]]]
+       (for [[label pays keeps] [["Hourly" 'hourly 'hourly-keeps] ["Flat fee" 'flat 'flat-keeps] ["Shared fee" 'shared 'shared-keeps]]]
          [:tr {:replicant/key label}
-          [:th {:scope "row"} label] [:td (fmt/number :usd (env pays))] [:td (fmt/number :usd-per-hour (env earns))]])]]
+          [:th {:scope "row"} label] [:td (fmt/number :usd (env pays))] [:td (fmt/number :usd (env keeps))]])]]
      [:details.own
       [:summary "Use your own numbers"]
       [:form.fields.short {:on {:submit [:form/ignore id]}}
-       (for [input ['planned 'rate]] (input-field calc entry errors (spec input)))]]
-     [:p.source "An example, not an average. The shared fee splits the difference evenly. What the firm earns is before salaries and overhead."]]))
+       (for [input '[planned rate cost client-share]] (input-field calc entry errors (dissoc (spec input) :hint)))]]
+     (when-let [top (env 'top-share)]
+       [:p.source "With these numbers, a shared fee rewards the firm for saving time only if the client takes less than "
+        [:strong (fmt/number :percent top)] " of the savings."])
+     [:p.source "The starting numbers are made up. Here the firm bills " (fmt/number :usd-per-hour (env 'rate)) " and its cost is " (fmt/number :usd-per-hour (env 'cost))
+      ". In the shared fee the client gets " (fmt/number :percent (env 'client-share)) " of savings and pays "
+      (fmt/number :percent (env 'over-share)) " of an overrun. \"Firm keeps\" is after its costs, but before paying for AI. It assumes saved hours go to other work. If they sit idle, no deal here leaves the firm better off."]]))
 
 (defn- front-page [state]
   [:main.front
@@ -689,7 +699,7 @@
             [["Flat fee by stage" "One agreed price for each stage of a case, such as the first response, fact-finding, mediation and trial."
               "Routine cases you've both seen many times." "Don't fold trial into one price. Few cases get there, and one long trial can sink the deal."]
              ["Shared fee" "Agree on a target price. If the case costs less, split the savings. If it costs more, split the overrun. Lawyers often call this a collar."
-              "Cases that could surprise you." "You still need timesheets, and a clear rule for what counts."]
+              "Cases that could surprise you." "The firm has to keep enough of the savings to come out ahead. An even split may not do it. You still need timesheets."]
              ["One fee for a group" "A set monthly or yearly price for a steady flow of similar cases."
               "Clients who send many small cases." "Set a limit on how many cases and what kind, and a date to look at the price again."]]]
         [:section {:replicant/key title}
@@ -700,14 +710,14 @@
      [:section
       [:h2 "If you run the firm"]
       [:ul
-       [:li "Faster work stops shrinking your bill."]
+       [:li "Faster work can raise your profit instead of cutting it."]
        [:li "You know what's coming in before the work starts."]
        [:li [:strong "The risk is the long case. "] "One of them can eat the gain from many short ones. Price by stage, or share the overrun."]]]
      [:section
       [:h2 "If you pay the bill"]
       [:ul
        [:li "You know the price when a case opens, not when it closes."]
-       [:li "When AI saves time, an hourly bill looks cheapest. But it gives your firm no reason to find that time. Sharing the savings does."]
+       [:li "When AI saves time, an hourly bill looks cheapest. But it gives your firm no reason to find that time. A shared fee can, if the firm keeps enough of the savings to come out ahead."]
        [:li [:strong "The risk is corner-cutting. "] "A firm on a flat fee also earns more by doing less. Agree on what good work looks like, and check results as well as price."]]]]]
    [:div.band
     [:div.inner

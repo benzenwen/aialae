@@ -19,14 +19,23 @@
     (is (near? (env id) want) (str id " was " (env id) ", expected " want))))
 
 (deftest fee-deal
-  ;; Planned: 100 h x $200 = $20,000. Done in 80 h: hourly $16,000, shared halfway, $18,000.
+  ;; Planned: 100 h x $200 = $20,000, costing the firm $100 an hour, so it keeps $10,000.
+  ;; Done in 80 h: hourly $16,000 less $8,000 of cost. Shared: the client gets 25% of the $4,000.
   (check (answers :fee-deal {})
-         '{worked 80 saved 20 over 0 gap 4000 hourly 16000 flat 20000 shared 18000
-           hourly-earns 200 flat-earns 250 shared-earns 225})
-  ;; Twice as long: hourly $40,000, shared $30,000, over 200 h.
+         '{worked 80 saved 20 over 0 gap 4000 hourly 16000 flat 20000 shared 19000 plan-keeps 10000
+           hourly-keeps 8000 flat-keeps 12000 shared-keeps 11000 hourly-change -2000 shared-change 1000 top-share 0.5})
+  ;; An even split gives the firm nothing for being faster.
+  (check (answers :fee-deal '{client-share "50"}) '{shared 18000 shared-change 0})
+  ;; Twice as long: hourly $40,000. Shared, the client pays half of the extra $20,000. Cost is $20,000.
   (check (answers :fee-deal '{pace "200"})
-         '{over 100 gap 20000 hourly 40000 flat 20000 shared 30000 flat-earns 100 shared-earns 150})
-  (check (answers :fee-deal '{pace "100"}) '{gap 0 hourly 20000 flat 20000 shared 20000}))
+         '{over 100 gap 20000 hourly 40000 flat 20000 shared 30000 hourly-keeps 20000 flat-keeps 0 shared-keeps 10000})
+  (check (answers :fee-deal '{pace "100"}) '{gap 0 hourly 20000 flat 20000 shared 20000 hourly-change 0 shared-change 0}))
+
+(defspec the-firm-gains-from-speed-only-below-the-top-share 200
+  (prop/for-all [cost (gen/choose 1 199) share (gen/choose 0 100)]
+    (let [{:syms [shared-change top-share]} (answers :fee-deal {'cost (str cost) 'client-share (str share)})
+          room (- top-share (/ share 100.0))]
+      (or (< (abs room) 1e-6) (= (pos? room) (pos? shared-change))))))
 
 (deftest who-gains
   ;; 100 h x $200 = $20,000 beside a $60,000 payment, so defense is 25%. 15 h saved = $3,000.

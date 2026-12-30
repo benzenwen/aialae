@@ -7,6 +7,9 @@ Judgment calls made while building the site, newest first. Each one can be rever
 - **The front page is now one short page about alternative fee arrangements.** It's written for managing partners who don't work with numbers all day and for the clients who pay them. The version before it is commit 007f440, meant to be tagged v0.1.
 - **One slider carries the message.** Move how long the case takes, and see who gains and who pays under an hourly, a flat and a shared fee. The numbers are made up and chosen to be easy to follow.
 - **It says out loud that hourly looks cheapest to the client when AI saves time.** A careful client will see that in the table. The answer is that an hourly bill gives the firm no reason to find the time.
+- **The shared fee starts with the client getting 25% of the savings, not half.** An even split can leave the firm no better off for being faster, so our first version overclaimed. The firm gains only when the client's share is below what an hour costs the firm divided by its rate. The page now shows that number.
+- **Overruns are still split evenly.** With the example numbers, that covers the firm's cost for the extra hours and leaves no profit on them. The two shares are separate inputs.
+- **The $100 an hour cost is made up,** and the page says what it leaves out: the price of AI, and hours that sit idle.
 - **It doesn't sell flat fees as the answer.** One long case can sink a flat fee, so the page suggests a flat fee for the predictable part and a shared one for the rest.
 - **It speaks to both sides and names each side's risk:** the long case for the firm, corner-cutting for the client.
 - **Plain names first.** "Shared fee" is our name for what lawyers often call a collar.
