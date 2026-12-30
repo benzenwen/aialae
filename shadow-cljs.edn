@@ -8,4 +8,4 @@
   ;; The same engine tests, run on JavaScript numbers instead of JVM ones.
   :test {:target :node-test
          :output-to "target/node-test.js"
-         :ns-regexp "aialae\\.(expr|engine|codec|golden)-test$"}}}
+         :ns-regexp "aialae\\.(expr|engine|codec|golden|deals)-test$"}}}

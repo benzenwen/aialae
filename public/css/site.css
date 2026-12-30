@@ -216,3 +216,56 @@ h2+.point{margin-top:0}
   .numbers th:not(:first-child),.numbers td:not(:first-child){padding-left:8px}
 }
 @media print{.toolbar,nav,.remove,.quiet{display:none}.blue,footer{background:none;color:inherit}}
+
+/* The walkthrough at /deals/ */
+.walk .blue{padding-top:14px;padding-bottom:28px}
+.walk .stage{padding-top:26px}
+.steps{display:flex;gap:4px;overflow-x:auto;margin-bottom:22px}
+.steps button{flex:1 0 auto;background:none;border:0;border-bottom:3px solid rgb(255 255 255/.35);min-height:44px;padding:0 10px;font-size:15px}
+.steps button:hover{border-color:#fff}
+.steps button[aria-current]{border-color:#fff;font-weight:700}
+.idea{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px clamp(24px,4vw,56px);align-items:center}
+.idea h1{font-size:clamp(28px,3.4vw,42px)}
+.walk .sheet{padding-block:18px 12px}
+.range{width:100%;height:44px;margin:0;accent-color:var(--payer);cursor:pointer}
+.ask{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0}
+.ask p{margin:0;line-height:1.35}
+.scenes.yes-no{flex:none;grid-template-columns:58px 58px;margin:0}
+.controls .ask p{font-size:14.5px;font-weight:560}
+.takeaway{font:560 clamp(18px,2vw,22px)/1.4 Besley,Georgia,serif;max-width:62ch;min-height:2.8em;margin-bottom:18px}
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.single .plots{grid-template-columns:minmax(0,1fr)}
+.show.single{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0 clamp(24px,4vw,56px);align-items:center}
+.chart{margin:0}
+.chart figcaption{font-weight:640;margin-bottom:4px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font-size:13.5px;fill:var(--soft)}
+.chart .grid{stroke:var(--line);stroke-width:.7}
+.chart .axis{stroke:var(--soft);stroke-width:1.2}
+.chart .mark{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 4}
+.chart{--tone:var(--firm);--other:var(--total)}
+.chart.for-payer{--tone:var(--payer)}
+.chart.for-both{--other:var(--payer)}
+.chart polyline{fill:none;stroke:var(--other);stroke-width:2}
+.chart circle{fill:var(--other);stroke:var(--paper);stroke-width:2}
+.chart .on polyline{stroke:var(--tone);stroke-width:4}
+.chart .on circle{fill:var(--tone)}
+.chart .on text{fill:var(--ink);font-weight:700}
+.chart .span{stroke:var(--tone);stroke-width:12;stroke-linecap:round;opacity:.35}
+.turn{display:flex;justify-content:space-between;gap:12px;margin:24px 0 4px}
+.quiet.forward{margin-left:auto;background:var(--blue);border-color:var(--blue);color:#fff;font-weight:640;padding:0 20px}
+.stage .math{margin:20px 0 0}
+.stage .math+.math{margin:0;border-top:0}
+.stage .math .quiet{margin-bottom:16px}
+.own-case{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 36px}
+.doubts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:28px 44px;font-size:17px}
+.doubts section{border-top:3px solid var(--rule);padding-top:14px}
+.doubts h3,.advice h3{font-size:22px;line-height:1.2;font-weight:640;margin:0 0 10px}
+.doubts ul,.advice ul{margin:0 0 14px;padding-left:20px}
+.doubts li,.advice li{margin-bottom:8px}
+.decide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(24px,4vw,56px);align-items:start}
+.asks .ask{border-bottom:1px solid var(--line);font-size:17px}
+.advice{border:1px solid var(--line);font-size:17px}
+.advice h3{font-size:26px}
+@media(max-width:860px){.idea,.decide,.show.single{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.plots{grid-template-columns:minmax(0,1fr)}.chart text{font-size:16px}}

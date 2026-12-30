@@ -31,6 +31,10 @@
 
 (defn- run-effect! [[effect arg]]
   (case effect
+    :show-step (do (when (= :site (mode)) (.replaceState js/history nil "" (str "#" arg)))
+                   (js/window.scrollTo 0 0)
+                   (some-> (js/document.querySelector "[aria-current=step]")
+                           (.scrollIntoView #js {:inline "center" :block "nearest"})))
     :copy-text (copy! arg "Result copied.")
     :copy-link (copy! (str js/location.origin js/location.pathname (when (seq arg) (str "#" arg)))
                       "Link copied. It contains the numbers you entered.")))
@@ -44,7 +48,16 @@
   (when (= "submit" (.-type dom-event)) (.preventDefault dom-event))
   (dispatch! (mapv #(if (= :event/value %) (.. dom-event -target -value) %) event)))
 
+(defn- turn-page!
+  "Left and right arrows turn the walkthrough, unless a slider has them."
+  [^js e]
+  (when (and (= :deals (page-id)) (not (.-metaKey e)) (not (.-ctrlKey e)) (not (.-altKey e))
+             (not (.matches (.-target e) "input,textarea,select")))
+    (case (.-key e) "ArrowRight" (dispatch! [:walk/move 1]) "ArrowLeft" (dispatch! [:walk/move -1]) nil)))
+
 (defn- open-link! []
+  (when (and (= :site (mode)) (= :deals (page-id)) (seq (fragment)))
+    (dispatch! [:walk/go (keyword (fragment))]))
   (when (and (= :site (mode)) (catalog/by-id (page-id)) (seq (fragment)))
     (dispatch! [:link/open (page-id) (fragment)])))
 
@@ -61,14 +74,17 @@
 
 (defn init! []
   (r/set-dispatch! on-dom-event)
-  (open-link!)
   ;; The build already put this page's HTML here. Replace it with a live copy.
   (set! (.-textContent (root)) "")
   (add-watch !state ::render (fn [_ _ before after] (when (not= before after) (render!))))
   (.addEventListener js/window "hashchange"
                      (fn [_]
                        (if (= :preview (mode))
-                         (do (render!) (js/window.scrollTo 0 0))
+                         (do (render!) (js/window.scrollTo 0 0)
+                   (some-> (js/document.querySelector "[aria-current=step]")
+                           (.scrollIntoView #js {:inline "center" :block "nearest"})))
                          (open-link!))))
+  (.addEventListener js/document "keydown" turn-page!)
   (render!)
+  (open-link!)
   (when (= :preview (mode)) (keep-through-reload!)))

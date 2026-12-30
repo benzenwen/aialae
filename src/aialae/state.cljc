@@ -3,16 +3,19 @@
   state and an event and returns the next state plus a list of effects for
   `aialae.app` to carry out.
 
-  State is {:entries {calc-id entry} :past {calc-id [entry ...]} :notice text}."
+  State is {:entries {calc-id entry} :past {calc-id [entry ...]} :notice text
+  :walk the walkthrough at /deals/}."
   (:require [aialae.catalog :as catalog]
             [aialae.codec :as codec]
+            [aialae.deals.views :as deals]
             [aialae.engine :as engine]
             [aialae.format :as fmt]
             [clojure.string :as str]))
 
 (def initial
   {:entries (update-vals catalog/by-id engine/default-entry)
-   :past {}})
+   :past {}
+   :walk deals/initial})
 
 (def ^:private undo-depth 50)
 
@@ -55,7 +58,11 @@
   "-> {:state next :effects [[effect & args] ...]}"
   [state [event calc-id & args]]
   (let [calc (catalog/by-id calc-id)
-        edit (fn [f] {:state (change state calc-id f)})]
+        edit (fn [f] {:state (change state calc-id f)})
+        walk (fn [f & args]
+               (let [next (apply update state :walk f args)]
+                 {:state next :effects (when (not= (get-in state [:walk :step]) (get-in next [:walk :step]))
+                                         [[:show-step (name (get-in next [:walk :step]))]])}))]
     (case event
       :input/set    (let [[id text] args] (edit #(assoc-in % [:inputs id] text)))
       :cell/set     (let [[table i id text] args] (edit #(assoc-in % [:tables table i id] text)))
@@ -76,5 +83,10 @@
       :summary/copy {:state state
                      :effects [[:copy-text (summary calc (get-in state [:entries calc-id]))]]}
       :link/open    {:state (assoc-in state [:entries calc-id] (codec/decode calc (first args)))}
+      :walk/go      (walk deals/go calc-id)
+      :walk/move    (walk deals/move calc-id)
+      :walk/set     (walk deals/set-value calc-id (first args))
+      :walk/toggle  (walk deals/toggle calc-id)
+      :walk/reset   {:state (assoc state :walk (deals/go deals/initial (get-in state [:walk :step])))}
       :form/ignore  {:state state}
       :notice/show  {:state (assoc state :notice (first args))})))
