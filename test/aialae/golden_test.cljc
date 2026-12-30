@@ -18,6 +18,16 @@
   (doseq [[id want] expected]
     (is (near? (env id) want) (str id " was " (env id) ", expected " want))))
 
+(deftest fee-deal
+  ;; Planned: 100 h x $200 = $20,000. Done in 80 h: hourly $16,000, shared halfway, $18,000.
+  (check (answers :fee-deal {})
+         '{worked 80 saved 20 over 0 gap 4000 hourly 16000 flat 20000 shared 18000
+           hourly-earns 200 flat-earns 250 shared-earns 225})
+  ;; Twice as long: hourly $40,000, shared $30,000, over 200 h.
+  (check (answers :fee-deal '{pace "200"})
+         '{over 100 gap 20000 hourly 40000 flat 20000 shared 30000 flat-earns 100 shared-earns 150})
+  (check (answers :fee-deal '{pace "100"}) '{gap 0 hourly 20000 flat 20000 shared 20000}))
+
 (deftest who-gains
   ;; 100 h x $200 = $20,000 beside a $60,000 payment, so defense is 25%. 15 h saved = $3,000.
   ;; Defense firm: half of 15 x $130 = $975 of labor moved, less $3,000 of fees and the $500 tool.

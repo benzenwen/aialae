@@ -38,10 +38,11 @@
        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
        head "\n</head>\n<body>\n" body "\n" scripts "\n</body>\n</html>\n"))
 
-(defn page-html [{:keys [id path title description]}]
+(defn page-html [{:keys [id path title description unlisted?]}]
   (html
-   {:head (str "<title>" (escape (if (= :home id) title (str title " | AIALAE"))) "</title>\n"
+   {:head (str "<title>" (escape (str title " | AIALAE")) "</title>\n"
                "<meta name=\"description\" content=\"" (escape description) "\">\n"
+               (when (or unlisted? (= :not-found id)) "<meta name=\"robots\" content=\"noindex\">\n")
                "<link rel=\"canonical\" href=\"" origin path "\">\n"
                "<meta property=\"og:title\" content=\"" (escape title) "\">\n"
                "<meta property=\"og:description\" content=\"" (escape description) "\">\n"
@@ -51,9 +52,18 @@
                (render (views/page {:mode :site} id state/initial)) "</div>")
     :scripts (when (views/interactive? id) "<script src=\"/js/app.js\" defer></script>")}))
 
+(defn moved-html
+  "Sends an old address to the new one. The script keeps the part after #,
+  because shared calculator links hold their numbers there."
+  [{:keys [path title]}]
+  (html {:head (str "<title>" (escape title) " | AIALAE</title>\n<meta name=\"robots\" content=\"noindex\">\n"
+                    "<script>location.replace(\"" path "\"+location.hash)</script>\n"
+                    "<noscript><meta http-equiv=\"refresh\" content=\"0;url=" path "\"></noscript>")
+         :body (str "<p>This page moved to <a href=\"" path "\">" path "</a>.</p>")}))
+
 (defn sitemap []
   (str "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
-       (str/join (map #(str "<url><loc>" origin (:path %) "</loc></url>\n") views/pages))
+       (str/join (map #(str "<url><loc>" origin (:path %) "</loc></url>\n") (remove :unlisted? views/pages)))
        "</urlset>\n"))
 
 (defn preview-html
@@ -61,7 +71,7 @@
   [{:keys [css js font-uri]}]
   (html
    {:head (str "<title>AIALAE site preview</title>\n"
-               "<meta name=\"claude:search\" content=\"A working preview of a website about AI and allocated loss adjustment expense (ALAE), the cost of defending insurance claims. Calculators cover who gains from AI, fee splits, matter budgets, settlement, shared defense cost and eroding limits, with state pages, a rules tracker and a tracker of outside money in defense firms. White pages with a blue band, like court paper.\">\n"
+               "<meta name=\"claude:search\" content=\"A working preview of a website about alternative fee arrangements (AFAs) for defense cases: a short front page with a slider that compares hourly, flat and shared fees, and an unlisted notebook of calculators, state pages and rules behind it.\">\n"
                "<style>" (str/replace css #"url\(\"?/fonts/([^)\"]+)\"?\)" (fn [[_ f]] (str "url(" (font-uri f) ")"))) "</style>")
     :body (str "<div id=\"app\" data-mode=\"preview\" data-page=\"home\">"
                (render (views/page {:mode :preview} :home state/initial)) "</div>")
@@ -88,7 +98,8 @@
 (defn build! []
   (copy-tree! "public" "dist")
   (doseq [p views/pages]
-    (write! (str "dist" (:path p) "index.html") (page-html p)))
+    (write! (str "dist" (:path p) "index.html") (page-html p))
+    (when-let [old (:old-path p)] (write! (str "dist" old "index.html") (moved-html p))))
   (write! "dist/404.html" (page-html {:id :not-found :path "/" :title "Page not found" :description "That page isn't here."}))
   (write! "dist/sitemap.xml" (sitemap))
   (write! "dist/robots.txt" (str "User-agent: *\nAllow: /\nSitemap: " origin "/sitemap.xml\n")))

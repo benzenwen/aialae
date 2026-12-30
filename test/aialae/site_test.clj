@@ -44,7 +44,7 @@
     (is (str/includes? page "Fix the marked fields"))))
 
 (deftest florida-shows-its-numbers-and-every-florida-rule
-  (let [page (html "/states/florida/")]
+  (let [page (html "/inside/states/florida/")]
     (is (str/includes? page "$309,626,446"))
     (is (str/includes? page "$271,873,825"))
     (is (str/includes? page "13.5%"))
@@ -55,7 +55,7 @@
       (is (= (= "FL" state) (str/includes? page (str "id=\"law-" (name id) "\""))) id))))
 
 (deftest rules-are-grouped-by-state-and-reachable
-  (let [page (html "/rules/")]
+  (let [page (html "/inside/rules/")]
     (doseq [{:rule/keys [id]} catalog/rules]
       (is (= 1 (count (re-seq (re-pattern (str "id=\"rule-" (name id) "\"")) page))) id))
     (is (= (set (all #"href=\"#(state-[a-z]+)\"" page))
@@ -63,7 +63,7 @@
            (set (map #(str "state-" (str/lower-case (:rule/state %))) catalog/rules))))))
 
 (deftest a-dead-bill-or-a-proposal-is-never-called-a-law
-  (let [page  (html "/rules/")
+  (let [page  (html "/inside/rules/")
         label (fn [id] (second (re-find (re-pattern (str "id=\"rule-" (name id) "\".*?<strong>([^<]+)</strong>")) page)))]
     (is (= "Dead bill" (label :fl-hb-527)))
     (is (= "Law" (label :fl-rule-2-515)))
@@ -71,16 +71,16 @@
       (is (#{"Dead bill" "Under discussion"} (label id)) id))))
 
 (deftest every-page-reaches-every-state-from-the-menu
-  (doseq [[path page] html
+  (doseq [[path page] html :when (not= "/" path)
           :let [menu (second (re-find #"(?s)<details[^>]* class=\"menu\"[^>]*>(.*?)</details>" page))]]
-    (is (= (cons "/states/" (map #(str "/states/" (name (:id %)) "/") views/state-pages))
+    (is (= (cons "/inside/states/" (map #(str "/inside/states/" (name (:id %)) "/") views/state-pages))
            (all #"href=\"([^\"]+)\"" menu))
         path)
-    (is (= (str/starts-with? path "/states/") (str/includes? menu "aria-current")) path)))
+    (is (= (str/starts-with? path "/inside/states/") (str/includes? menu "aria-current")) path)))
 
 (deftest every-state-rule-and-figure-is-on-its-page
   (doseq [{:keys [id state]} views/state-pages
-          :let [page (html (str "/states/" (name id) "/"))]]
+          :let [page (html (str "/inside/states/" (name id) "/"))]]
     (testing state
       (doseq [law jurisdiction/laws :when (= state (:law/state law))]
         (is (str/includes? page (str "id=\"law-" (name (:law/id law)) "\"")) (:law/id law)))
@@ -90,7 +90,7 @@
 (deftest naic-numbers-show-only-where-agreed-and-never-without-the-warning
   ;; Florida first, then ten more on 2026-12-23. The other rows in the file stay off the site.
   (let [agreed #{"FL" "GA" "LA" "MA" "NC" "NJ" "OH" "SC" "TN" "VA" "WA"}
-        slug   (into {} (map (juxt :state #(str "/states/" (name (:id %)) "/"))) views/state-pages)
+        slug   (into {} (map (juxt :state #(str "/inside/states/" (name (:id %)) "/"))) views/state-pages)
         times  (fn [s page] (dec (count (str/split page (re-pattern (java.util.regex.Pattern/quote s)) -1))))
         {:keys [source disclaimer]} jurisdiction/naic]
     (is (= (set (map slug agreed))
@@ -102,4 +102,25 @@
   (is (m/validate schema/Checked catalog/checked))
   (doseq [[state found] (:states catalog/checked)
           :when (not-any? #(= state (:rule/state %)) catalog/rules)]
-    (is (str/includes? (html "/states/") (jurisdiction/state-names state)) found)))
+    (is (str/includes? (html "/inside/states/") (jurisdiction/state-names state)) found)))
+
+(deftest only-the-front-page-is-listed
+  (is (= ["https://aialae.com/"] (all #"<loc>([^<]+)</loc>" (site/sitemap))))
+  (doseq [[path page] html]
+    (is (= (not= "/" path) (str/includes? page "content=\"noindex\"")) path))
+  (is (not (str/includes? (html "/") "/inside")) "the front page doesn't point to the notebook")
+  (is (not (str/includes? (site/page-html {:id :not-found :path "/" :title "x" :description "x"}) "/inside"))))
+
+(deftest every-address-from-v0-1-still-works
+  (let [old (into {} (keep #(when (:old-path %) [(:old-path %) %])) views/pages)]
+    (is (= 60 (count (set (keys old)))))
+    (doseq [[path page] old]
+      (is (= (:path page) (str "/inside" path)))
+      (is (contains? html (:path page)))
+      (is (str/includes? (site/moved-html page) (str "location.replace(\"" (:path page) "\"+location.hash)"))))))
+
+(deftest the-front-page-tells-the-story-for-each-case
+  (let [page (fn [pace] (site/render (views/page {:mode :site} :home (:state (state/handle state/initial [:input/set :fee-deal 'pace pace])))))]
+    (is (str/includes? (page "80") "that costs the firm <strong>$4,000</strong>"))
+    (is (str/includes? (page "100") "Everything went to plan"))
+    (is (str/includes? (page "200") "the client pays the extra <strong>$20,000</strong>"))))

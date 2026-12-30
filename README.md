@@ -1,8 +1,13 @@
 # AIALAE.com
 
-Calculators and notes on what AI does to allocated loss adjustment expense
-(ALAE), the cost of defending insurance claims, in workers' comp, general
-liability and construction defect.
+A short public page about alternative fee arrangements (AFAs) for defense
+cases, for law firms and the clients who pay them.
+
+Behind it, under `/inside/`, is the working notebook: calculators and notes on
+what AI does to allocated loss adjustment expense (ALAE), the cost of defending
+insurance claims. It's unlisted, not private. The front page doesn't link to it
+and search engines are asked to skip it, but anyone with the address can read it.
+Addresses from before the move forward to the new ones.
 
 It's a static site. There is no server and nothing a visitor types is sent anywhere.
 
