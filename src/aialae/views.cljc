@@ -48,9 +48,15 @@
 (def ^:private line-page? #{:workers-comp :general-liability :construction-defect})
 
 (def pages
-  "Every page: its id, path, title and the description search engines show."
-  (vec (concat
-        [{:id :home :path "/" :title "AIALAE: who pays and who gains from AI in claims"
+  "Every page: its id, path, title and the description search engines show.
+  The front page is public. Everything under /inside/ is unlisted, and carries
+  the path it had before the move so that old links still work."
+  (into
+   [{:id :home :path "/" :title "Alternative fee arrangements for defense cases"
+     :description "AI is making defense work faster. Alternative fee arrangements (AFAs) let law firms and their clients share the gain and the risk. A plain guide."}]
+   (map #(assoc % :unlisted? true :path (str "/inside" (:path %)) :old-path (when-not (#{:inside :fee-deal} (:id %)) (:path %))))
+   (concat
+        [{:id :inside :path "/" :title "The AIALAE notebook: AI and defense cost"
           :description "Free calculators and plain-language notes on what AI does to defense cost and claim payments in workers' comp, general liability and construction defect."}]
         (for [{:calc/keys [id title question]} catalog/calculators]
           {:id id :path (str "/calculators/" (name id) "/") :title title :description question})
@@ -564,7 +570,7 @@
      (ai-rules "FL")]]
    [:div.band [:div.inner [:article.reading (resolve-links ctx (seq more))]]]])
 
-(defn- home-page [ctx state]
+(defn- inside-page [ctx state]
   (let [calc    (catalog/by-id :who-gains)
         id      (:calc/id calc)
         entry   (get-in state [:entries id])
@@ -616,10 +622,126 @@
         [:p "The same AI work can show up as defense cost, firm overhead or a carrier's technology budget. Only one of those is ALAE."]
         [:p (link ctx :where-it-lands "See where an AI dollar lands")]]]]]))
 
+;; --- The front page ----------------------------------------------------------
+
+(def ^:private clm-study
+  "https://static1.squarespace.com/static/5c2a1aceaa49a1c4beb75645/t/69c012102b5c1a4793a3445d/1774195216992/2026+CLM+Litigation+Management+Study_Report+of+Findings_vfinal_03.23.26.pdf")
+
+(def contact "benwen@aialae.com")
+
+(defn- deal-story
+  "What the numbers mean for each side, in one or two sentences."
+  [{:syms [saved over gap]}]
+  (cond
+    (nil? gap)   "Fix the marked fields to see a result."
+    (zero? gap)  "Everything went to plan, so every deal costs the same. The choice matters when it doesn't."
+    (pos? saved) (list "The firm finished " [:strong (fmt/number :hours saved)] " early. By the hour, that costs the firm " [:strong (fmt/number :usd gap)]
+                       ". A flat fee lets the firm keep it. A shared fee splits it.")
+    :else        (list "The case ran " [:strong (fmt/number :hours over)] " over. By the hour, the client pays the extra " [:strong (fmt/number :usd gap)]
+                       ". With a flat fee, the firm absorbs it. A shared fee splits it.")))
+
+(defn- deal-tool [state]
+  (let [{:calc/keys [id inputs presets] :as calc} (catalog/by-id :fee-deal)
+        entry  (get-in state [:entries id])
+        {:keys [env errors]} (engine/run calc entry)
+        spec   (into {} (map (juxt :id identity)) inputs)
+        pace   (get-in entry [:inputs 'pace])]
+    [:div.sheet.deal
+     [:h2 "Same case, three deals"]
+     [:div.scenes {:role "group" :aria-label "Pick what happens"}
+      (map-indexed (fn [i {:keys [label inputs]}]
+                     (let [typed (fmt/field :percent ('pace inputs))]
+                       [:button {:type "button" :replicant/key i :aria-pressed (str (= typed pace))
+                                 :on {:click [:input/set id 'pace typed]}} label]))
+                   presets)]
+     [:label.slide {:for "pace"} "How long the case really takes"
+      [:output {:for "pace"} (fmt/number :hours (env 'worked))]]
+     [:input#pace {:type "range" :min "40" :max "250" :step "5" :value pace
+                   :aria-valuetext (str (fmt/number :hours (env 'worked)) ", planned for " (fmt/number :hours (env 'planned)))
+                   :on {:input [:input/set id 'pace :event/value]}}]
+     [:p.story {:aria-live "polite"} (deal-story env)]
+     [:table.deals
+      [:thead [:tr [:th "The deal"] [:th "Client pays"] [:th "Firm earns"]]]
+      [:tbody
+       (for [[label pays earns] [["Hourly" 'hourly 'hourly-earns] ["Flat fee" 'flat 'flat-earns] ["Shared fee" 'shared 'shared-earns]]]
+         [:tr {:replicant/key label}
+          [:th {:scope "row"} label] [:td (fmt/number :usd (env pays))] [:td (fmt/number :usd-per-hour (env earns))]])]]
+     [:details.own
+      [:summary "Use your own numbers"]
+      [:form.fields.short {:on {:submit [:form/ignore id]}}
+       (for [input ['planned 'rate]] (input-field calc entry errors (spec input)))]]
+     [:p.source "An example, not an average. The shared fee splits the difference evenly. What the firm earns is before salaries and overhead."]]))
+
+(defn- front-page [state]
+  [:main.front
+   [:div.band.blue
+    [:div.inner.hero
+     [:div
+      [:h1 "Agree on the price, not the hours."]
+      [:p.lead "AI is making defense work faster. When a law firm bills by the hour, getting faster means getting paid less."]
+      [:p.lead "An alternative fee arrangement, or AFA, sets the price another way. Done well, both sides gain when a case goes smoothly and neither is wiped out when it doesn't."]]
+     (deal-tool state)]]
+   [:div.band
+    [:div.inner
+     [:h2 "Three deals to know"]
+     [:div.trio
+      (for [[title what fits watch]
+            [["Flat fee by stage" "One agreed price for each stage of a case, such as the first response, fact-finding, mediation and trial."
+              "Routine cases you've both seen many times." "Don't fold trial into one price. Few cases get there, and one long trial can sink the deal."]
+             ["Shared fee" "Agree on a target price. If the case costs less, split the savings. If it costs more, split the overrun. Lawyers often call this a collar."
+              "Cases that could surprise you." "You still need timesheets, and a clear rule for what counts."]
+             ["One fee for a group" "A set monthly or yearly price for a steady flow of similar cases."
+              "Clients who send many small cases." "Set a limit on how many cases and what kind, and a date to look at the price again."]]]
+        [:section {:replicant/key title}
+         [:h3 title] [:p what] [:p [:strong "Good for: "] fits] [:p [:strong "Watch for: "] watch]])]
+     [:p.point "You can mix them. Use a flat fee for the part you can predict, and share the risk on the part you can't."]]]
+   [:div.band.lines
+    [:div.inner.two
+     [:section
+      [:h2 "If you run the firm"]
+      [:ul
+       [:li "Faster work stops shrinking your bill."]
+       [:li "You know what's coming in before the work starts."]
+       [:li [:strong "The risk is the long case. "] "One of them can eat the gain from many short ones. Price by stage, or share the overrun."]]]
+     [:section
+      [:h2 "If you pay the bill"]
+      [:ul
+       [:li "You know the price when a case opens, not when it closes."]
+       [:li "When AI saves time, an hourly bill looks cheapest. But it gives your firm no reason to find that time. Sharing the savings does."]
+       [:li [:strong "The risk is corner-cutting. "] "A firm on a flat fee also earns more by doing less. Agree on what good work looks like, and check results as well as price."]]]]]
+   [:div.band
+    [:div.inner
+     [:h2 "Many clients are open to this. Firms rarely offer."]
+     [:dl.facts-row
+      [:div [:dt "90%"] [:dd "of claims executives say firms very rarely propose anything but hourly billing"]]
+      [:div [:dt "70%"] [:dd "are open, or open on the right terms, to tying part of the fee to results"]]
+      [:div [:dt "3%"] [:dd "of cases at the typical company use anything but a purely hourly bill"]]]
+     [:p.source "Source: " [:a {:href clm-study} "2026 CLM Litigation Management Study"] ", pages 67 to 70. A survey of more than 70 claims executives. Its sponsors include companies that sell AI."]]]
+   [:div.band.lines
+    [:div.inner.two
+     [:section
+      [:h2 "Before the first conversation"]
+      [:ol
+       [:li [:strong "Pick one kind of case. "] "Choose one you both see often."]
+       [:li [:strong "Look at the last 20 that closed. "] "What did each cost, and which ones went wrong?"]
+       [:li [:strong "Set a price for a normal one. "] "Write down what normal means."]
+       [:li [:strong "Decide who carries the surprise. "] "Agree now on what happens when a case isn't normal."]
+       [:li [:strong "Pick a date to look again. "] "Change the price if it isn't fair to either side."]]]
+     [:section
+      [:h2 "Is it allowed?"]
+      [:p "It depends on the state. In insurance defense, the person being sued is the lawyer's client even though the insurer pays."]
+      [:p "The " [:a {:href "https://www.floridabar.org/etopinions/etopinion-98-2/"} "Florida Bar"]
+       " says a set fee from an insurer isn't barred in itself. The person being defended must be told, and the fee can't be so low that it affects the lawyer's judgment. Kentucky's highest court went the other way in 1996 and upheld a ban."]
+      [:p "Check your own state's rules first."]]]]
+   [:div.band
+    [:div.inner
+     [:h2 "Working out a fee deal?"]
+     [:p.point "Tell us what you're trying to solve: " [:a {:href (str "mailto:" contact)} contact] "."]]]])
+
 (defn- not-found-page [ctx]
   [:main
    [:div.band.blue [:div.inner [:h1 "That page isn't here"] [:p.lead "The link may be old or mistyped."]]]
-   [:div.band [:div.inner [:h2 "Try a calculator"] (calculators-for ctx nil)]]])
+   [:div.band [:div.inner [:p (link ctx :home "Go to the front page")]]]])
 
 ;; --- Frame ------------------------------------------------------------------
 
@@ -636,26 +758,33 @@
     (for [{:keys [id nav]} items]
       (nav-link ctx id nav (= id page-id)))]])
 
+(def ^:private front? #{:home :not-found})
+
 (defn- header [ctx page-id]
   [:header.top
    [:div.inner
-    [:a.brand {:href (href ctx :home)} "AIALAE"]
-    [:nav {:aria-label "Main"}
-     (nav-link ctx :home "Calculators" (or (= :home page-id) (catalog/by-id page-id)))
+    [:a.brand {:href (href ctx (if (front? page-id) :home :inside))} "AIALAE"]
+    (when-not (front? page-id) [:nav {:aria-label "Main"}
+     (nav-link ctx :inside "Calculators" (or (= :inside page-id) (catalog/by-id page-id)))
      (nav-link ctx :rules "Rules" (= :rules page-id))
      (nav-link ctx :defense-msos "MSO tracker" (= :defense-msos page-id))
      (menu ctx page-id "States" (state-page? page-id) (cons {:id :states :nav "All states"} state-pages))
      (menu ctx page-id "Lines" (line-page? page-id) (filter (comp line-page? :id) reading-pages))
      (for [{:keys [id nav]} (remove (comp line-page? :id) reading-pages)]
-       (nav-link ctx id nav (= id page-id)))]]])
+       (nav-link ctx id nav (= id page-id)))])]])
 
-(defn- footer [ctx]
+(defn- footer [ctx page-id]
   [:footer
+   (if (front? page-id)
    [:div.inner
+    [:p "AIALAE explains how paying for legal defense is changing. It isn't legal or accounting advice, and using it doesn't make anyone your lawyer."]
+    [:p "The numbers you enter stay in your browser."]]
+   [:div.inner
+    [:p "This is the working notebook behind " (link ctx :home "the front page") ". It's unlisted, not private."]
     [:p "AIALAE is a public working notebook. It isn't legal, actuarial or accounting advice, and using it doesn't make anyone your lawyer."]
     [:p "What you type stays in your browser. " (link ctx :method "How the calculators work")
      ". " [:a {:href repo-url} "Source code"]
-     ". " [:a {:href (str repo-url "/issues")} "Report a mistake"] "."]]])
+     ". " [:a {:href (str repo-url "/issues")} "Report a mistake"] "."]])])
 
 (defn page
   "The whole page body for `page-id`. Unknown ids get the home page."
@@ -674,9 +803,10 @@
         (state-page? page-id)   (state-page ctx (some #(when (= page-id (:id %)) %) state-pages))
         doc                     (reading-page ctx doc)
         (= :not-found page-id)  (not-found-page ctx)
-        :else                   (home-page ctx state))]
-     (footer ctx)]))
+        (= :inside page-id)     (inside-page ctx state)
+        :else                   (front-page state))]
+     (footer ctx page-id)]))
 
 (def interactive?
   "Pages that need the script. The rest are plain HTML."
-  (into #{:home} (keys catalog/by-id)))
+  (into #{:home :inside} (keys catalog/by-id)))

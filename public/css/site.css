@@ -167,6 +167,37 @@ footer{background:var(--blue);color:var(--on-blue);padding:32px max(16px,4vw);fo
 footer p{margin-bottom:8px}
 footer a{color:inherit}
 
+.deal{padding-bottom:20px}
+.deal h2{margin-bottom:14px}
+.scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px;border:1px solid var(--soft)}
+.scenes button{background:none;border:0;min-height:44px;padding:4px 6px;font-size:15px;line-height:1.2}
+.scenes button+button{border-left:1px solid var(--soft)}
+.scenes button[aria-pressed=true]{background:var(--payer);color:light-dark(#fff,#0e1319);font-weight:640}
+.sheet :focus-visible{outline-color:var(--firm)}
+.slide{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:560}
+.slide output{font-weight:700;white-space:nowrap}
+#pace{width:100%;height:44px;margin:0;accent-color:var(--payer);cursor:pointer}
+.story{font-size:17px;line-height:1.45;min-height:4.4em;margin:6px 0 10px}
+.deals{font-size:16px}
+.deals th[scope]{color:var(--ink);font-size:16px;font-weight:560;line-height:inherit;vertical-align:top}
+.deals td{font-weight:700;white-space:nowrap}
+.own summary{cursor:pointer;line-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.own .fields{margin:4px 0 14px}
+.front h2{font-size:27px}
+.front .deal h2{font-size:23px}
+.front .hero .lead+.lead{margin-top:14px}
+.front ul,.front ol{margin:0;padding-left:22px;max-width:62ch}
+.front .lines li,.front .lines p{font-size:17px}
+.front li{margin-bottom:12px}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 44px}
+.trio section{border-top:3px solid var(--rule);padding-top:14px}
+.trio h3{font-size:21px;line-height:1.2;font-weight:640;margin:0 0 10px}
+.point{font-size:19px;margin:26px 0 0}
+h2+.point{margin-top:0}
+.facts-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px 44px;margin:8px 0 18px}
+.facts-row dt{font:700 46px/1.1 Besley,Georgia,serif;color:var(--link)}
+.facts-row dd{margin:6px 0 0;font-size:17px;max-width:30ch}
+
 @media(max-width:860px){.hero,.bench{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
   nav{position:relative}

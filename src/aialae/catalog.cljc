@@ -9,7 +9,8 @@
 
 (def calculators
   (mapv edn/read-string
-        #?(:clj  (map text ["calculators/who-gains.edn"
+        #?(:clj  (map text ["calculators/fee-deal.edn"
+                            "calculators/who-gains.edn"
                             "calculators/savings-split.edn"
                             "calculators/matter-budget.edn"
                             "calculators/task-check.edn"
@@ -17,7 +18,8 @@
                             "calculators/plaintiff-growth.edn"
                             "calculators/defense-share.edn"
                             "calculators/eroding-limits.edn"])
-           :cljs [(rc/inline "calculators/who-gains.edn")
+           :cljs [(rc/inline "calculators/fee-deal.edn")
+                  (rc/inline "calculators/who-gains.edn")
                   (rc/inline "calculators/savings-split.edn")
                   (rc/inline "calculators/matter-budget.edn")
                   (rc/inline "calculators/task-check.edn")

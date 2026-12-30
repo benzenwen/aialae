@@ -2,6 +2,17 @@
 
 Judgment calls made while building the site, newest first. Each one can be reversed. If you disagree with one, [open an issue](https://github.com/benzenwen/aialae/issues).
 
+## 2026-12-30
+
+- **The front page is now one short page about alternative fee arrangements.** It's written for managing partners who don't work with numbers all day and for the clients who pay them. The version before it is commit 007f440, meant to be tagged v0.1.
+- **One slider carries the message.** Move how long the case takes, and see who gains and who pays under an hourly, a flat and a shared fee. The numbers are made up and chosen to be easy to follow.
+- **It says out loud that hourly looks cheapest to the client when AI saves time.** A careful client will see that in the table. The answer is that an hourly bill gives the firm no reason to find the time.
+- **It doesn't sell flat fees as the answer.** One long case can sink a flat fee, so the page suggests a flat fee for the predictable part and a shared one for the rest.
+- **It speaks to both sides and names each side's risk:** the long case for the firm, corner-cutting for the client.
+- **Plain names first.** "Shared fee" is our name for what lawyers often call a collar.
+- **The notebook moved to `/inside/`,** unlisted, with a tag asking search engines to skip it. `robots.txt` doesn't mention it, because that would announce the address. Old links forward, including shared calculator links.
+- **Kentucky's ban comes from excerpts.** We read the Florida Bar opinion that discusses it, not the Kentucky case itself.
+
 ## 2026-12-23
 
 ### The message
