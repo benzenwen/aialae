@@ -71,7 +71,7 @@
       (is (#{"Dead bill" "Under discussion"} (label id)) id))))
 
 (deftest every-page-reaches-every-state-from-the-menu
-  (doseq [[path page] html :when (not= "/" path)
+  (doseq [[path page] html :when (not (#{"/" "/deals/"} path))
           :let [menu (second (re-find #"(?s)<details[^>]* class=\"menu\"[^>]*>(.*?)</details>" page))]]
     (is (= (cons "/inside/states/" (map #(str "/inside/states/" (name (:id %)) "/") views/state-pages))
            (all #"href=\"([^\"]+)\"" menu))

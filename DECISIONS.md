@@ -4,6 +4,11 @@ Judgment calls made while building the site, newest first. Each one can be rever
 
 ## 2026-12-30
 
+- **The walkthrough at `/deals/` is live but unlisted.** It turns a debate between two AIs into nine steps with sliders, charts and a set of yes or no questions. Search engines are asked to skip it and the front page doesn't link to it yet.
+- **It gives the same answers as the front page for the same case.** A test compares the two. The walkthrough adds one thing: hours saved that no other work fills.
+- **When the price resets, we assume the client takes all the savings** and the firm goes back to its old profit. A real reset could be kinder or harsher.
+- **How much faster work gets on an hourly bill is a guess the reader makes.** We found nobody who has measured it, and the client's case for a new deal turns on it.
+
 - **The front page is now one short page about alternative fee arrangements.** It's written for managing partners who don't work with numbers all day and for the clients who pay them. The version before it is commit 007f440, meant to be tagged v0.1.
 - **One slider carries the message.** Move how long the case takes, and see who gains and who pays under an hourly, a flat and a shared fee. The numbers are made up and chosen to be easy to follow.
 - **It says out loud that hourly looks cheapest to the client when AI saves time.** A careful client will see that in the table. The answer is that an hourly bill gives the firm no reason to find the time.

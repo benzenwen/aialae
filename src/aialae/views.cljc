@@ -7,6 +7,7 @@
   file, so its links are hashes instead of paths."
   (:require [aialae.catalog :as catalog]
             [aialae.content :as content]
+            [aialae.deals.views :as deals]
             [aialae.engine :as engine]
             [aialae.expr :as expr]
             [aialae.format :as fmt]
@@ -53,7 +54,9 @@
   the path it had before the move so that old links still work."
   (into
    [{:id :home :path "/" :title "Alternative fee arrangements for defense cases"
-     :description "AI is making defense work faster. Alternative fee arrangements (AFAs) let law firms and their clients share the gain and the risk. A plain guide."}]
+     :description "AI is making defense work faster. Alternative fee arrangements (AFAs) let law firms and their clients share the gain and the risk. A plain guide."}
+    {:id :deals :path "/deals/" :unlisted? true :title "Choose a fee deal, step by step"
+     :description "A short walkthrough with sliders and charts: who gains and who carries the risk under hourly, flat and shared legal fees, and which one fits your cases."}]
    (map #(assoc % :unlisted? true :path (str "/inside" (:path %)) :old-path (when-not (#{:inside :fee-deal} (:id %)) (:path %))))
    (concat
         [{:id :inside :path "/" :title "The AIALAE notebook: AI and defense cost"
@@ -768,7 +771,7 @@
     (for [{:keys [id nav]} items]
       (nav-link ctx id nav (= id page-id)))]])
 
-(def ^:private front? #{:home :not-found})
+(def ^:private front? #{:home :deals :not-found})
 
 (defn- header [ctx page-id]
   [:header.top
@@ -813,10 +816,11 @@
         (state-page? page-id)   (state-page ctx (some #(when (= page-id (:id %)) %) state-pages))
         doc                     (reading-page ctx doc)
         (= :not-found page-id)  (not-found-page ctx)
+        (= :deals page-id)      (deals/page (:walk state))
         (= :inside page-id)     (inside-page ctx state)
         :else                   (front-page state))]
      (footer ctx page-id)]))
 
 (def interactive?
   "Pages that need the script. The rest are plain HTML."
-  (into #{:home :inside} (keys catalog/by-id)))
+  (into #{:home :deals :inside} (keys catalog/by-id)))
